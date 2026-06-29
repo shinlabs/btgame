@@ -1,7 +1,8 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1"]
 [ext_resource type="Script" path="res://scripts/generic_background.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/cloud.gd" id="3"]
 
 [sub_resource type="RectangleShape2D" id="GroundShape"]
 size = Vector2(20000, 60)
@@ -38,3 +39,22 @@ shape = SubResource("GroundShape")
 
 [node name="Player" parent="." instance=ExtResource("1")]
 position = Vector2(100, 0)
+
+[node name="Cloud" type="Node2D" parent="."]
+position = Vector2(900, -300)
+script = ExtResource("3")
+drift_distance = -900.0
+
+[node name="Puff1" type="Polygon2D" parent="Cloud"]
+color = Color(0.97, 0.97, 1, 1)
+polygon = PackedVector2Array(20, 0, 14.14, 14.14, 0, 20, -14.14, 14.14, -20, 0, -14.14, -14.14, 0, -20, 14.14, -14.14)
+
+[node name="Puff2" type="Polygon2D" parent="Cloud"]
+position = Vector2(22, 4)
+color = Color(0.97, 0.97, 1, 1)
+polygon = PackedVector2Array(16, 0, 11.3, 11.3, 0, 16, -11.3, 11.3, -16, 0, -11.3, -11.3, 0, -16, 11.3, -11.3)
+
+[node name="Puff3" type="Polygon2D" parent="Cloud"]
+position = Vector2(-20, 5)
+color = Color(0.97, 0.97, 1, 1)
+polygon = PackedVector2Array(14, 0, 9.9, 9.9, 0, 14, -9.9, 9.9, -14, 0, -9.9, -9.9, 0, -14, 9.9, -9.9)
