@@ -5,7 +5,7 @@
 [sub_resource type="RectangleShape2D" id="GroundShape"]
 size = Vector2(20000, 60)
 
-[node name="Environment" type="Node2D"]
+[node name="Level01" type="Node2D"]
 
 [node name="SkyLayer" type="CanvasLayer" parent="."]
 layer = -10
