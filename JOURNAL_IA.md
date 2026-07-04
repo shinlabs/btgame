@@ -46,4 +46,12 @@ Used Claude Code for code alongside a dedicated image generation tool (Ludo AI) 
 
 ---
 
+## Using AI to choose the right AI model
+
+Set up a ComfyUI pipeline to generate visual assets locally. A first model gave unsatisfying results. Instead of trying models at random, I described the problems to Claude — what looked wrong, what I wanted to avoid — and let it recommend a better-suited model from Hugging Face.
+
+**Key takeaway:** AI can help you navigate the AI tooling landscape itself. Describing failure modes is often more effective than describing desired outcomes. It turns model selection from trial-and-error into a more informed decision.
+
+---
+
 <!-- More entries to come -->
