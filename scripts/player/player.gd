@@ -3,8 +3,10 @@ extends CharacterBody2D
 @export var forward_speed: float = 220.0
 @export var gravity: float = 1400.0
 
+var _is_walking: bool = false
+
 func _ready() -> void:
-	$CharacterVisual.play("walk")
+	$CharacterVisual.play("idle")
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
@@ -12,6 +14,12 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.y = 0.0
 
-	velocity.x = forward_speed
+	var move_strength := Input.get_action_strength("move_right")
+	velocity.x = move_strength * forward_speed
+
+	var walking := move_strength > 0.0
+	if walking != _is_walking:
+		_is_walking = walking
+		$CharacterVisual.play("walk" if walking else "idle")
 
 	move_and_slide()
