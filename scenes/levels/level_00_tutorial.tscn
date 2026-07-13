@@ -1,0 +1,319 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/environment/ground_pattern.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/enemy.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/environment/moving_platform.tscn" id="3"]
+
+[sub_resource type="RectangleShape2D" id="GroundShape1300"]
+size = Vector2(1300, 200)
+
+[sub_resource type="RectangleShape2D" id="GroundShape4300"]
+size = Vector2(4300, 200)
+
+[sub_resource type="RectangleShape2D" id="GroundShape250"]
+size = Vector2(250, 200)
+
+[sub_resource type="RectangleShape2D" id="GroundShape1200"]
+size = Vector2(1200, 200)
+
+[sub_resource type="RectangleShape2D" id="WallShape"]
+size = Vector2(100, 4000)
+
+[sub_resource type="RectangleShape2D" id="BridgeShape600"]
+size = Vector2(600, 40)
+
+[sub_resource type="RectangleShape2D" id="BridgeShape800"]
+size = Vector2(800, 40)
+
+[sub_resource type="RectangleShape2D" id="GateShape"]
+size = Vector2(30, 280)
+
+[node name="Level00Tutorial" type="Node2D"]
+
+[node name="SkyLayer" type="CanvasLayer" parent="."]
+layer = -200
+
+[node name="Sky" type="ColorRect" parent="SkyLayer"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.11, 0.12, 0.15, 1)
+
+[node name="LeftWall" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall"]
+position = Vector2(-50, 0)
+shape = SubResource("WallShape")
+
+[node name="RightWall" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall"]
+position = Vector2(13800, 0)
+shape = SubResource("WallShape")
+
+[node name="Ground0" type="StaticBody2D" parent="."]
+
+[node name="GroundVisual" type="Sprite2D" parent="Ground0"]
+script = ExtResource("1")
+ground_size = Vector2(1300, 200)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground0"]
+position = Vector2(650, 100)
+shape = SubResource("GroundShape1300")
+
+[node name="Ground1" type="StaticBody2D" parent="."]
+position = Vector2(1900, 0)
+
+[node name="GroundVisual" type="Sprite2D" parent="Ground1"]
+script = ExtResource("1")
+ground_size = Vector2(4300, 200)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground1"]
+position = Vector2(2150, 100)
+shape = SubResource("GroundShape4300")
+
+[node name="Ground2" type="StaticBody2D" parent="."]
+position = Vector2(7000, 0)
+
+[node name="GroundVisual" type="Sprite2D" parent="Ground2"]
+script = ExtResource("1")
+ground_size = Vector2(4300, 200)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground2"]
+position = Vector2(2150, 100)
+shape = SubResource("GroundShape4300")
+
+[node name="MidPlatform" type="StaticBody2D" parent="."]
+position = Vector2(11800, 0)
+
+[node name="GroundVisual" type="Sprite2D" parent="MidPlatform"]
+script = ExtResource("1")
+ground_size = Vector2(250, 200)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MidPlatform"]
+position = Vector2(125, 100)
+shape = SubResource("GroundShape250")
+
+[node name="Ground3" type="StaticBody2D" parent="."]
+position = Vector2(12550, 0)
+
+[node name="GroundVisual" type="Sprite2D" parent="Ground3"]
+script = ExtResource("1")
+ground_size = Vector2(1200, 200)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground3"]
+position = Vector2(600, 100)
+shape = SubResource("GroundShape1200")
+
+[node name="Bridge1" type="StaticBody2D" parent="."]
+position = Vector2(1300, 0)
+
+[node name="Visual" type="ColorRect" parent="Bridge1"]
+visible = false
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 600.0
+offset_bottom = 40.0
+color = Color(0.5, 0.47, 0.42, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bridge1"]
+position = Vector2(300, 20)
+shape = SubResource("BridgeShape600")
+disabled = true
+
+[node name="Bridge2" type="StaticBody2D" parent="."]
+position = Vector2(6200, 0)
+
+[node name="Visual" type="ColorRect" parent="Bridge2"]
+visible = false
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 800.0
+offset_bottom = 40.0
+color = Color(0.5, 0.47, 0.42, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bridge2"]
+position = Vector2(400, 20)
+shape = SubResource("BridgeShape800")
+disabled = true
+
+[node name="Phase1" type="Node2D" parent="."]
+
+[node name="Enemy" parent="Phase1" instance=ExtResource("2")]
+position = Vector2(650, 0)
+
+[node name="Label" type="Label" parent="Phase1"]
+position = Vector2(400, -260)
+size = Vector2(500, 40)
+text = "PHASE 1 — Corps-à-corps"
+horizontal_alignment = 1
+modulate = Color(0.85, 0.85, 0.85, 1)
+theme_override_font_sizes/font_size = 28
+
+[node name="Phase2" type="Node2D" parent="."]
+
+[node name="Enemy" parent="Phase2" instance=ExtResource("2")]
+position = Vector2(2300, 0)
+
+[node name="Label" type="Label" parent="Phase2"]
+position = Vector2(2050, -260)
+size = Vector2(500, 40)
+text = "PHASE 2 — Arc (ravin infranchissable)"
+horizontal_alignment = 1
+modulate = Color(0.85, 0.85, 0.85, 1)
+theme_override_font_sizes/font_size = 28
+
+[node name="Phase3" type="Node2D" parent="."]
+
+[node name="Enemy" parent="Phase3" instance=ExtResource("2")]
+position = Vector2(3400, 0)
+
+[node name="Label" type="Label" parent="Phase3"]
+position = Vector2(3150, -260)
+size = Vector2(500, 40)
+text = "PHASE 3 — Glissade"
+horizontal_alignment = 1
+modulate = Color(0.85, 0.85, 0.85, 1)
+theme_override_font_sizes/font_size = 28
+
+[node name="Phase4" type="Node2D" parent="."]
+
+[node name="GateLeft" type="StaticBody2D" parent="Phase4"]
+position = Vector2(4000, -300)
+
+[node name="Visual" type="ColorRect" parent="Phase4/GateLeft"]
+offset_left = -15.0
+offset_top = -280.0
+offset_right = 15.0
+offset_bottom = 0.0
+color = Color(0.55, 0.55, 0.58, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Phase4/GateLeft"]
+position = Vector2(0, -140)
+shape = SubResource("GateShape")
+disabled = true
+
+[node name="GateRight" type="StaticBody2D" parent="Phase4"]
+position = Vector2(4700, -300)
+
+[node name="Visual" type="ColorRect" parent="Phase4/GateRight"]
+offset_left = -15.0
+offset_top = -280.0
+offset_right = 15.0
+offset_bottom = 0.0
+color = Color(0.55, 0.55, 0.58, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Phase4/GateRight"]
+position = Vector2(0, -140)
+shape = SubResource("GateShape")
+disabled = true
+
+[node name="Enemy" parent="Phase4" instance=ExtResource("2")]
+position = Vector2(4350, 0)
+
+[node name="Label" type="Label" parent="Phase4"]
+position = Vector2(4100, -340)
+size = Vector2(500, 40)
+text = "PHASE 4 — Esquive + coup dans le dos"
+horizontal_alignment = 1
+modulate = Color(0.85, 0.85, 0.85, 1)
+theme_override_font_sizes/font_size = 28
+
+[node name="Phase5" type="Node2D" parent="."]
+
+[node name="Enemy" parent="Phase5" instance=ExtResource("2")]
+position = Vector2(5600, 0)
+
+[node name="Label" type="Label" parent="Phase5"]
+position = Vector2(5350, -260)
+size = Vector2(500, 40)
+text = "PHASE 5 — Corps-à-corps (bullet time)"
+horizontal_alignment = 1
+modulate = Color(0.85, 0.85, 0.85, 1)
+theme_override_font_sizes/font_size = 28
+
+[node name="Phase6" type="Node2D" parent="."]
+
+[node name="MovingPlatform" parent="Phase6" instance=ExtResource("3")]
+position = Vector2(7300, 0)
+travel_distance = 300.0
+
+[node name="Enemy" parent="Phase6" instance=ExtResource("2")]
+position = Vector2(7300, 0)
+
+[node name="Label" type="Label" parent="Phase6"]
+position = Vector2(7050, -260)
+size = Vector2(500, 40)
+text = "PHASE 6 — Arc, plateforme mobile (bullet time)"
+horizontal_alignment = 1
+modulate = Color(0.85, 0.85, 0.85, 1)
+theme_override_font_sizes/font_size = 28
+
+[node name="Phase7" type="Node2D" parent="."]
+
+[node name="Enemy" parent="Phase7" instance=ExtResource("2")]
+position = Vector2(8300, 0)
+scale = Vector2(1.4, 1.4)
+
+[node name="Label" type="Label" parent="Phase7"]
+position = Vector2(8050, -300)
+size = Vector2(500, 40)
+text = "PHASE 7 — Glissade sous l'ennemi (bullet time)"
+horizontal_alignment = 1
+modulate = Color(0.85, 0.85, 0.85, 1)
+theme_override_font_sizes/font_size = 28
+
+[node name="Phase8" type="Node2D" parent="."]
+
+[node name="GateLeft" type="StaticBody2D" parent="Phase8"]
+position = Vector2(8900, -300)
+
+[node name="Visual" type="ColorRect" parent="Phase8/GateLeft"]
+offset_left = -15.0
+offset_top = -280.0
+offset_right = 15.0
+offset_bottom = 0.0
+color = Color(0.55, 0.55, 0.58, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Phase8/GateLeft"]
+position = Vector2(0, -140)
+shape = SubResource("GateShape")
+disabled = true
+
+[node name="GateRight" type="StaticBody2D" parent="Phase8"]
+position = Vector2(9600, -300)
+
+[node name="Visual" type="ColorRect" parent="Phase8/GateRight"]
+offset_left = -15.0
+offset_top = -280.0
+offset_right = 15.0
+offset_bottom = 0.0
+color = Color(0.55, 0.55, 0.58, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Phase8/GateRight"]
+position = Vector2(0, -140)
+shape = SubResource("GateShape")
+disabled = true
+
+[node name="Enemy" parent="Phase8" instance=ExtResource("2")]
+position = Vector2(9250, 0)
+
+[node name="Label" type="Label" parent="Phase8"]
+position = Vector2(9000, -340)
+size = Vector2(500, 40)
+text = "PHASE 8 — Esquive + coup dans le dos (bullet time)"
+horizontal_alignment = 1
+modulate = Color(0.85, 0.85, 0.85, 1)
+theme_override_font_sizes/font_size = 28
+
+[node name="Phase9" type="Node2D" parent="."]
+
+[node name="Enemy" parent="Phase9" instance=ExtResource("2")]
+position = Vector2(13100, 0)
+
+[node name="Label" type="Label" parent="Phase9"]
+position = Vector2(12850, -260)
+size = Vector2(500, 40)
+text = "PHASE 9 — Archerie au-dessus du ravin (bullet time)"
+horizontal_alignment = 1
+modulate = Color(0.85, 0.85, 0.85, 1)
+theme_override_font_sizes/font_size = 28

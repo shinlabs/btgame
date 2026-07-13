@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 @export var forward_speed: float = 220.0
 @export var gravity: float = 1400.0
+@export var jump_velocity: float = -650.0
 
 var _is_walking: bool = false
 
@@ -13,6 +14,8 @@ func _physics_process(delta: float) -> void:
 		velocity.y += gravity * delta
 	else:
 		velocity.y = 0.0
+		if Input.is_action_just_pressed("jump"):
+			velocity.y = jump_velocity
 
 	var move_strength := Input.get_axis("move_left", "move_right")
 	velocity.x = move_strength * forward_speed
