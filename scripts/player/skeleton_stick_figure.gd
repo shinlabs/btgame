@@ -6,10 +6,14 @@ extends Skeleton2D
 @export var bone_width: float = 4.0
 @export var joint_radius: float = 5.0
 
+@export var walk_cycles_per_second: float = 1.6
+@export var leg_swing_degrees: float = 25.0
+@export var arm_swing_degrees: float = 15.0
+
 # Rotation (degrees) applied on top of the neutral rest pose defined in
-# character_visual.tscn, so the rig reads as a 3/4-turned idle stance
-# instead of a flat front-facing silhouette. Front/back = near/far side
-# relative to the character facing +X.
+# character_visual.tscn, so the rig reads as a 3/4-turned stance instead
+# of a flat front-facing silhouette. Front/back = near/far side relative
+# to the character facing +X.
 const IDLE_POSE_DEGREES := {
 	"Hips/LegBack": 10.0,
 	"Hips/LegFront": -22.0,
@@ -19,15 +23,48 @@ const IDLE_POSE_DEGREES := {
 	"Hips/Torso/ArmFront_Upper/ArmFront_Fore": -35.0,
 }
 
+# Elbow bend held fixed while walking; the shoulders swing procedurally.
+const WALK_FOREARM_DEGREES := {
+	"Hips/Torso/ArmBack_Upper/ArmBack_Fore": 10.0,
+	"Hips/Torso/ArmFront_Upper/ArmFront_Fore": -20.0,
+}
+
+var _leg_back: Bone2D
+var _leg_front: Bone2D
+var _arm_back_upper: Bone2D
+var _arm_front_upper: Bone2D
+
+var _animation: String = "idle"
+var _walk_time: float = 0.0
+
 func _ready() -> void:
-	apply_pose(IDLE_POSE_DEGREES)
+	_leg_back = get_node("Hips/LegBack")
+	_leg_front = get_node("Hips/LegFront")
+	_arm_back_upper = get_node("Hips/Torso/ArmBack_Upper")
+	_arm_front_upper = get_node("Hips/Torso/ArmFront_Upper")
+	play("idle")
+
+func play(anim_name: String) -> void:
+	_animation = anim_name
+	_walk_time = 0.0
+	if anim_name == "walk":
+		apply_pose(WALK_FOREARM_DEGREES)
+	else:
+		apply_pose(IDLE_POSE_DEGREES)
 
 func apply_pose(pose_degrees: Dictionary) -> void:
 	for bone_path in pose_degrees:
 		var bone := get_node(NodePath(bone_path)) as Bone2D
 		bone.rotation = deg_to_rad(pose_degrees[bone_path])
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	if _animation == "walk":
+		_walk_time += delta
+		var swing := sin(_walk_time * walk_cycles_per_second * TAU)
+		_leg_front.rotation = deg_to_rad(-swing * leg_swing_degrees)
+		_leg_back.rotation = deg_to_rad(swing * leg_swing_degrees)
+		_arm_front_upper.rotation = deg_to_rad(swing * arm_swing_degrees)
+		_arm_back_upper.rotation = deg_to_rad(-swing * arm_swing_degrees)
 	queue_redraw()
 
 func _draw() -> void:

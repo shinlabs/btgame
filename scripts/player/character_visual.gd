@@ -4,4 +4,4 @@ extends Node2D
 # for a DragonBones (or any other) rig, reimplement this method's body only.
 # Nothing outside character_visual.tscn should need to change.
 func play(anim_name: String) -> void:
-	pass
+	$Skeleton2D.play(anim_name)

@@ -4,7 +4,7 @@ extends CharacterBody2D
 @export var gravity: float = 1400.0
 
 func _ready() -> void:
-	$CharacterVisual.play("idle")
+	$CharacterVisual.play("walk")
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
@@ -12,6 +12,6 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.y = 0.0
 
-	velocity.x = 0.0
+	velocity.x = forward_speed
 
 	move_and_slide()
