@@ -62,4 +62,12 @@ Created two specialized Claude Code sub-agents for recurring tasks — one to dr
 
 ---
 
+## Scoping AI permissions with hooks
+
+Wired up a hook that temporarily grants full tool permissions for a single prompt, then automatically revokes them once the agent finishes processing. This lets me unblock trusted, low-risk tasks without leaving broad access open by default — and I deliberately keep this off for sensitive operations like production deployments.
+
+**Key takeaway:** Elevated AI permissions should be scoped and time-boxed, not a standing setting, with sensitive operations explicitly excluded.
+
+---
+
 <!-- More entries to come -->
