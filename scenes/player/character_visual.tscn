@@ -13,25 +13,37 @@ script = ExtResource("2")
 position = Vector2(0, -38)
 rest = Transform2D(1, 0, 0, 1, 0, -38)
 
-[node name="LegL" type="Bone2D" parent="Skeleton2D/Hips"]
+[node name="LegBack" type="Bone2D" parent="Skeleton2D/Hips"]
 position = Vector2(-8, 0)
 rest = Transform2D(1, 0, 0, 1, -8, 0)
 
-[node name="End" type="Bone2D" parent="Skeleton2D/Hips/LegL"]
+[node name="End" type="Bone2D" parent="Skeleton2D/Hips/LegBack"]
 position = Vector2(0, 38)
 rest = Transform2D(1, 0, 0, 1, 0, 38)
 
-[node name="LegR" type="Bone2D" parent="Skeleton2D/Hips"]
+[node name="LegFront" type="Bone2D" parent="Skeleton2D/Hips"]
 position = Vector2(8, 0)
 rest = Transform2D(1, 0, 0, 1, 8, 0)
 
-[node name="End" type="Bone2D" parent="Skeleton2D/Hips/LegR"]
+[node name="End" type="Bone2D" parent="Skeleton2D/Hips/LegFront"]
 position = Vector2(0, 38)
 rest = Transform2D(1, 0, 0, 1, 0, 38)
 
 [node name="Torso" type="Bone2D" parent="Skeleton2D/Hips"]
 position = Vector2(0, -30)
 rest = Transform2D(1, 0, 0, 1, 0, -30)
+
+[node name="ArmBack_Upper" type="Bone2D" parent="Skeleton2D/Hips/Torso"]
+position = Vector2(-13, 4)
+rest = Transform2D(1, 0, 0, 1, -13, 4)
+
+[node name="ArmBack_Fore" type="Bone2D" parent="Skeleton2D/Hips/Torso/ArmBack_Upper"]
+position = Vector2(0, 20)
+rest = Transform2D(1, 0, 0, 1, 0, 20)
+
+[node name="End" type="Bone2D" parent="Skeleton2D/Hips/Torso/ArmBack_Upper/ArmBack_Fore"]
+position = Vector2(0, 17)
+rest = Transform2D(1, 0, 0, 1, 0, 17)
 
 [node name="Head" type="Bone2D" parent="Skeleton2D/Hips/Torso"]
 position = Vector2(0, 0)
@@ -41,30 +53,14 @@ rest = Transform2D(1, 0, 0, 1, 0, 0)
 position = Vector2(0, -22)
 rest = Transform2D(1, 0, 0, 1, 0, -22)
 
-[node name="ArmR_Upper" type="Bone2D" parent="Skeleton2D/Hips/Torso"]
+[node name="ArmFront_Upper" type="Bone2D" parent="Skeleton2D/Hips/Torso"]
 position = Vector2(13, 4)
-rotation = 0.15
-rest = Transform2D(0.9888, 0.1494, -0.1494, 0.9888, 13, 4)
+rest = Transform2D(1, 0, 0, 1, 13, 4)
 
-[node name="ArmR_Fore" type="Bone2D" parent="Skeleton2D/Hips/Torso/ArmR_Upper"]
+[node name="ArmFront_Fore" type="Bone2D" parent="Skeleton2D/Hips/Torso/ArmFront_Upper"]
 position = Vector2(0, 20)
-rotation = 0.2
-rest = Transform2D(0.9801, 0.1987, -0.1987, 0.9801, 0, 20)
+rest = Transform2D(1, 0, 0, 1, 0, 20)
 
-[node name="End" type="Bone2D" parent="Skeleton2D/Hips/Torso/ArmR_Upper/ArmR_Fore"]
-position = Vector2(0, 16)
-rest = Transform2D(1, 0, 0, 1, 0, 16)
-
-[node name="ArmL_Upper" type="Bone2D" parent="Skeleton2D/Hips/Torso"]
-position = Vector2(-13, 4)
-rotation = -0.15
-rest = Transform2D(0.9888, -0.1494, 0.1494, 0.9888, -13, 4)
-
-[node name="ArmL_Fore" type="Bone2D" parent="Skeleton2D/Hips/Torso/ArmL_Upper"]
-position = Vector2(0, 20)
-rotation = -0.1
-rest = Transform2D(0.995, -0.0998, 0.0998, 0.995, 0, 20)
-
-[node name="End" type="Bone2D" parent="Skeleton2D/Hips/Torso/ArmL_Upper/ArmL_Fore"]
-position = Vector2(0, 18)
-rest = Transform2D(1, 0, 0, 1, 0, 18)
+[node name="End" type="Bone2D" parent="Skeleton2D/Hips/Torso/ArmFront_Upper/ArmFront_Fore"]
+position = Vector2(0, 17)
+rest = Transform2D(1, 0, 0, 1, 0, 17)
