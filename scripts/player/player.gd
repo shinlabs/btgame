@@ -14,10 +14,11 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.y = 0.0
 
-	var move_strength := Input.get_action_strength("move_right")
+	var move_strength := Input.get_axis("move_left", "move_right")
 	velocity.x = move_strength * forward_speed
+	$CharacterVisual.face(move_strength)
 
-	var walking := move_strength > 0.0
+	var walking := move_strength != 0.0
 	if walking != _is_walking:
 		_is_walking = walking
 		$CharacterVisual.play("walk" if walking else "idle")
