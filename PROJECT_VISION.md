@@ -28,6 +28,11 @@ This document is the canonical, evolving statement of the game vision for btgame
 
 - No further detail captured yet beyond the three named phases (combat, chase, archery) and the shared bullet-time core.
 
+## Bullet-time mechanic
+
+- Bullet time slows everything, but not uniformly: player + player projectiles run at roughly real-time / 2, while enemies + enemy projectiles run at roughly real-time / 10. This keeps the player feeling comparatively fast/sharp (the classic "you are still quick, the world is molasses" read) while giving enough real-time window to aim, dodge, or land a hit. Exact ratios are a starting point, tune by feel.
+- Jump physics stay snappy on their own (asymmetric gravity: falling faster than rising) — bullet time itself is what creates the window for mid-air actions (e.g. jump → trigger bullet time near the apex → draw bow and shoot, or dodge an incoming arrow → resume/land), not a floaty base jump. The two concerns are deliberately decoupled: tune the jump for good feel outside bullet time, let the time-scale do the work of stretching a moment for in-air actions.
+
 ## Development process
 
 - User works iteratively: states the overall target vision first, then implements one small step at a time.
