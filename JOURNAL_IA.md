@@ -54,4 +54,12 @@ Set up a ComfyUI pipeline to generate visual assets locally. A first model gave 
 
 ---
 
+## Building custom AI sub-agents
+
+Created two specialized Claude Code sub-agents for recurring tasks — one to draft journal entries, another to review code architecture. Rather than wiring them to trigger automatically on codebase changes, I'm invoking them manually for now, to observe how they behave before deciding whether to automate them.
+
+**Key takeaway:** When introducing autonomous AI agents into a workflow, running them on-demand first builds trust and surfaces edge cases before handing over the trigger.
+
+---
+
 <!-- More entries to come -->
