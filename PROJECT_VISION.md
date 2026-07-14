@@ -21,8 +21,8 @@ This document is the canonical, evolving statement of the game vision for btgame
 ## Asset pipeline (prototyping phase)
 
 - Environment art: generated via ChatGPT (static images/sprites), replacing current procedural placeholders.
-- Character/enemy animation: rigged and animated externally in DragonBones, then exported and integrated into Godot.
-- Godot-side skeletal/animation code must be built to receive an externally authored rig + animation set, not just the current placeholder stick-figure.
+- Character/enemy animation: **decided against DragonBones** (investigated and found to be in a rebrand/uncertain-maintenance state as "LoongBones", mixed community reports on compatibility). Rigging is done natively in Godot instead: `Skeleton2D`/`Bone2D` (already in place for the placeholder stick-figure) with cut-out art (separate PNG per body part, sourced free/cheap or self-made) attached as `Sprite2D` children on the matching bones — no external rigging tool, no import/export bridge to maintain. First full integration done with Moonstar2D's free "Skeleton Army" demo character; reference implementation lives in `scripts/player/cutout_sprite_visual.gd` + `scenes/player/character_visual_cutout_test.tscn`. The `skeleton-asset-integrator` agent (`.claude/agents/skeleton-asset-integrator.md`) encodes the integration workflow and known pitfalls for doing this again with new art.
+- Posing/animation logic (`skeleton_stick_figure.gd`) stays separate from rendering (`stick_figure_visual.gd` / `cutout_sprite_visual.gd`) — this is the swap seam, and it's already proven to work across two different renderers on the same rig.
 
 ## Phase details
 
