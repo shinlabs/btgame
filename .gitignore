@@ -2,3 +2,6 @@
 .godot/
 /android/
 *.log
+
+# Ephemeral state for project-local Codex hooks
+.codex/.hook-state/

@@ -1,0 +1,38 @@
+{
+  "hooks": {
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const f=require('node:fs'),p=require('node:path'),u=require('node:url');let d=process.cwd(),s;for(;;){s=p.join(d,'.codex','hooks','elevate-allow.mjs');if(f.existsSync(s))break;const n=p.dirname(d);if(n===d)process.exit(1);d=n}import(u.pathToFileURL(s).href).catch(e=>{console.error(e);process.exitCode=1})\"",
+            "timeout": 10,
+            "statusMessage": "Checking turn-scoped permission override"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const f=require('node:fs'),p=require('node:path'),u=require('node:url');let d=process.cwd(),s;for(;;){s=p.join(d,'.codex','hooks','elevate-check.mjs');if(f.existsSync(s))break;const n=p.dirname(d);if(n===d)process.exit(1);d=n}import(u.pathToFileURL(s).href).catch(e=>{console.error(e);process.exitCode=1})\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const f=require('node:fs'),p=require('node:path'),u=require('node:url');let d=process.cwd(),s;for(;;){s=p.join(d,'.codex','hooks','elevate-clear.mjs');if(f.existsSync(s))break;const n=p.dirname(d);if(n===d)process.exit(1);d=n}import(u.pathToFileURL(s).href).catch(e=>{console.error(e);process.exitCode=1})\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
