@@ -21,12 +21,17 @@ This document is the canonical, evolving statement of the game vision for btgame
 ## Asset pipeline (prototyping phase)
 
 - Environment art: generated via ChatGPT (static images/sprites), replacing current procedural placeholders.
-- Character/enemy animation: **decided against DragonBones** (investigated and found to be in a rebrand/uncertain-maintenance state as "LoongBones", mixed community reports on compatibility). Rigging is done natively in Godot instead: `Skeleton2D`/`Bone2D` (already in place for the placeholder stick-figure) with cut-out art (separate PNG per body part, sourced free/cheap or self-made) attached as `Sprite2D` children on the matching bones — no external rigging tool, no import/export bridge to maintain. First full integration done with Moonstar2D's free "Skeleton Army" demo character; reference implementation lives in `scripts/player/cutout_sprite_visual.gd` + `scenes/player/character_visual_cutout_test.tscn`. The `skeleton-asset-integrator` agent (`.claude/agents/skeleton-asset-integrator.md`) encodes the integration workflow and known pitfalls for doing this again with new art.
-- Posing/animation logic (`skeleton_stick_figure.gd`) stays separate from rendering (`stick_figure_visual.gd` / `cutout_sprite_visual.gd`) — this is the swap seam, and it's already proven to work across two different renderers on the same rig.
+- Character/enemy animation: **decided against DragonBones** (investigated and found to be in a rebrand/uncertain-maintenance state as "LoongBones", mixed community reports on compatibility). The intended direction is a native Godot rig using `Skeleton2D`/`Bone2D`, avoiding an external rigging tool and import/export bridge.
+- Current proven baseline: the player and enemies use the native placeholder stick-figure rig in `scenes/player/character_visual.tscn`, with procedural posing and drawing handled by `scripts/player/skeleton_stick_figure.gd`.
+- Several cut-out character integration tests were attempted with separated PNG body parts, but none was conclusive. Those experimental scripts, scenes, and generated parts were removed; no cut-out renderer should currently be considered validated or part of the active codebase.
+- The stable swap seam is `scripts/player/character_visual.gd`, which exposes the small `play()` / `face()` interface used by gameplay. A future visual implementation should preserve that interface so the rendering can change without rewriting player or enemy logic.
+- Next asset milestone: select or create one suitable cut-out character, integrate it on the native rig, and validate idle/walk animation and in-game readability before treating the pipeline as established. The `skeleton-asset-integrator` agent (`.claude/agents/skeleton-asset-integrator.md`) remains a workflow guide, not proof that an integration has succeeded.
 
 ## Phase details
 
-- No further detail captured yet beyond the three named phases (combat, chase, archery) and the shared bullet-time core.
+- `level_00_tutorial.tscn` currently lays out nine labelled encounter zones covering melee, archery, sliding, dodging/backstabs, and later bullet-time variants of those ideas.
+- These zones are a spatial/design scaffold only: most associated mechanics are not implemented or validated yet, and their order or contents may change as each interaction is prototyped.
+- The broader game structure remains centred on the three main families named above: combat, chase/pursuit, and archery, all tied together by bullet time.
 
 ## Bullet-time mechanic
 
