@@ -8,12 +8,14 @@ extends CharacterBody2D
 @export var coyote_time: float = 0.1
 @export var jump_buffer_time: float = 0.12
 
-var _is_walking: bool = false
+var _visual_state: String = "idle"
 var _coyote_timer: float = 0.0
 var _jump_buffer_timer: float = 0.0
 
+@onready var _character_visual: CharacterVisual = $CharacterVisual
+
 func _ready() -> void:
-	$CharacterVisual.play("idle")
+	_character_visual.play("idle")
 
 func _physics_process(delta: float) -> void:
 	var grounded := is_on_floor()
@@ -41,11 +43,19 @@ func _physics_process(delta: float) -> void:
 
 	var move_strength := Input.get_axis("move_left", "move_right")
 	velocity.x = move_strength * forward_speed
-	$CharacterVisual.face(move_strength)
-
-	var walking := move_strength != 0.0
-	if walking != _is_walking:
-		_is_walking = walking
-		$CharacterVisual.play("walk" if walking else "idle")
+	_character_visual.face(move_strength)
 
 	move_and_slide()
+	_update_visual_state(move_strength)
+
+
+func _update_visual_state(move_strength: float) -> void:
+	var next_state: String
+	if not is_on_floor():
+		next_state = "jump" if velocity.y < 0.0 else "fall"
+	else:
+		next_state = "walk" if not is_zero_approx(move_strength) else "idle"
+
+	if next_state != _visual_state:
+		_visual_state = next_state
+		_character_visual.play(next_state)

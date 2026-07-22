@@ -15,6 +15,8 @@ shape = SubResource("RectangleShape2D_1")
 
 [node name="CharacterVisual" parent="." instance=ExtResource("2")]
 
-[node name="Skeleton2D" parent="CharacterVisual" index="0"]
-near_color = Color(0.62, 0.58, 0.55, 1)
-far_color = Color(0.32, 0.3, 0.28, 1)
+[node name="Renderer" parent="CharacterVisual" index="1"]
+shell_color = Color(0.62, 0.58, 0.55, 1)
+shell_shadow = Color(0.32, 0.3, 0.28, 1)
+accent_color = Color(0.55, 0.2, 0.16, 1)
+eye_color = Color(1, 0.35, 0.25, 1)
