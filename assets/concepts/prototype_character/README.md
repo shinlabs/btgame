@@ -4,7 +4,9 @@ Generated with the built-in image generation tool on 2026-07-21. These are visua
 
 ## Selected direction
 
-Variant 02 (faceted mannequin) was selected as the structural reference because it keeps joints and limb segments readable without pretending to be final art. The runtime palette also borrows the navy/coral warmth of Variant 01; the simple mask/visor idea is shared with Variant 03.
+The later `simplified_variant_01_rounded_feet.png` direction is the active design. It was integrated as a body-only procedural renderer: no scarf, belt, clothing panels, armor, visor, weapons, or aura. The rear arm and rear leg keep a distinct gray tone, and the feet are shorter with a heel/toe silhouette. `current_character_idle.png` is the current code-derived render.
+
+The original three variants below are retained as exploration history; they are no longer the active direction.
 
 ## Prompt set
 
