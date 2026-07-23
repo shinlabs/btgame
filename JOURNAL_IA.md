@@ -1,73 +1,261 @@
 # AI-Assisted Development — Learning Journal
 
-A personal log of my hands-on learning with Claude Code, using a side project (a Godot game) as a sandbox.
+I am a Node.js and TypeScript engineer with experience across full-stack development, architecture, security, CRM, and AI applications. I use this small Godot game as a low-risk sandbox for learning how to work with coding agents on unfamiliar technology while retaining responsibility for the design and the result.
 
-My background: Node.js / TypeScript engineer. This journal focuses on **how I learned to work with AI tooling**, not on the game itself.
+This journal is about using Claude Code, Codex, and image-generation tools to build software. The game does not embed an AI model at runtime. Generated images and model-selection advice are inputs to the development process, not product features.
 
----
+## Working principles
 
-## Getting started — defining a project with AI
+- I start with a bounded task and provide the broader product constraint separately. I prefer short implementation and review loops over asking an agent to build a complete system in one pass.
+- I treat agent output as a proposal. I inspect the code and rendered behavior, challenge assumptions, and reject technically functional work when it does not meet the intended behavior or visual standard.
+- I verify at the appropriate boundary: running the Godot project, testing with a controller, comparing screenshots, reviewing diffs, or checking hook state and cleanup logic.
+- I use small commits as checkpoints. This makes regressions easier to isolate and unsuccessful experiments easier to remove or keep recoverable.
+- I keep elevated permissions deliberate and temporary. Sensitive operations such as production deployment and credential-related work remain outside this convenience mechanism by policy.
+- I introduce specialized agents manually before considering automation. A documentation assistant prepares an initial draft from development notes and repository context; I review and revise every entry so that it accurately reflects the technical decisions, limitations, and lessons learned.
 
-Used Claude Code to articulate and structure a project vision from scratch. Learned that the quality of the output depends heavily on how clearly you express intent upfront.
+## Learning entries
 
-**Key takeaway:** AI is a good thinking partner for scoping — it pushes you to be precise about what you actually want.
+## 2026-06-25 — Turning a product vision into bounded increments
 
----
+### Context
 
-## Iterative code generation
+I described a cross-platform game centred on bullet time, but deliberately asked for a much smaller first deliverable: a geometric character moving through a simple 2D scene. This separated the long-term constraint from the immediate implementation.
 
-Used Claude Code to generate code step by step, one small feature at a time rather than asking for a full system at once.
+### How I used Claude Code
 
-**Key takeaway:** Small, focused prompts produce better results than large, open-ended ones. The iterative loop (generate → review → adjust) feels close to pair programming.
+Claude Code created the initial player, scene, and procedural background. I then narrowed the behavior through successive requests: the player should start idle, only a cloud should move, and scene responsibilities should be separated into player, environment, and camera modules.
 
----
+### My review and decision
 
-## Debugging and fixing with AI
+I did not accept the first behavior unchanged. I reported that the player and platform were still moving, corrected the cloud direction, and later requested a structural refactor when the main and player scenes accumulated unrelated responsibilities.
 
-Used Claude Code to diagnose and fix bugs (positioning, camera behavior). The model can read context, spot the issue, and propose a targeted fix.
+### Verification
 
-**Key takeaway:** AI-assisted debugging is effective when you give it the right context. Learned to include error messages, relevant code snippets, and the expected behavior in my prompts.
+I checked each behavior in the running project before moving on. The Git history records the accepted minimal slice first, then the idle-state correction and the separation-of-concerns refactor.
 
----
+### Evidence
 
-## Refactoring and architecture
+- Commits: `eb92434`, `728a36e`, `3590069`
+- Files: [player controller](scripts/player/player.gd), [main scene](scenes/main.tscn), [cloud behavior](scripts/environment/cloud.gd)
 
-Used Claude Code to refactor code toward better separation of concerns — splitting responsibilities across files and modules.
+### Takeaway
 
-**Key takeaway:** AI can suggest structural improvements, but you still need to understand the codebase to validate them. It doesn't replace architectural judgment, it accelerates it.
+A broad vision is useful context, but a small observable slice gives both the developer and the agent a clearer acceptance boundary.
 
----
+## 2026-07-03 — Debugging a camera from observable states
 
-## Combining multiple AI tools
+### Context
 
-Used Claude Code for code alongside a dedicated image generation tool (Ludo AI) for assets. Had to adapt the architecture to integrate externally generated content.
+The first camera changes relied on offsets and did not match the platforming behavior I wanted. I needed the player to begin near the left edge, move toward the centre as the camera started following, and eventually move toward the right edge when the camera reached the level boundary.
 
-**Key takeaway:** Real-world AI workflows often combine specialized tools. The integration work — making different AI outputs fit together — is still a developer responsibility.
+### How I used Claude Code
 
----
+I described those three screen states instead of prescribing an implementation. Claude Code translated them into viewport-derived camera bounds and later replaced smoothing behavior that caused the player and platform to slide after input stopped.
 
-## Using AI to choose the right AI model
+### My review and decision
 
-Set up a ComfyUI pipeline to generate visual assets locally. A first model gave unsatisfying results. Instead of trying models at random, I described the problems to Claude — what looked wrong, what I wanted to avoid — and let it recommend a better-suited model from Hugging Face.
+I rejected the offset-based approach and supplied a more precise behavioral model. On a later playtest, I reported the centre-crossing and post-stop drift rather than trying to patch the coordinates myself.
 
-**Key takeaway:** AI can help you navigate the AI tooling landscape itself. Describing failure modes is often more effective than describing desired outcomes. It turns model selection from trial-and-error into a more informed decision.
+### Verification
 
----
+The changes were isolated in the camera script across three small fixes: horizontal start, vertical framing, and clamped following. I manually confirmed the final correction before asking for movement in both directions.
 
-## Building custom AI sub-agents
+### Evidence
 
-Created two specialized Claude Code sub-agents for recurring tasks — one to draft journal entries, another to review code architecture. Rather than wiring them to trigger automatically on codebase changes, I'm invoking them manually for now, to observe how they behave before deciding whether to automate them.
+- Commits: `2ddb60b`, `175544c`, `d6a3301`
+- File: [bounded camera controller](scripts/camera/game_camera.gd)
 
-**Key takeaway:** When introducing autonomous AI agents into a workflow, running them on-demand first builds trust and surfaces edge cases before handing over the trigger.
+### Takeaway
 
----
+For UI, camera, and interaction bugs, a sequence of visible states can be more useful to an agent than an implementation guess.
 
-## Scoping AI permissions with hooks
+## 2026-07-04 — Selecting an image model by describing failure modes
 
-Wired up a hook that temporarily grants full tool permissions for a single prompt, then automatically revokes them once the agent finishes processing. This lets me unblock trusted, low-risk tasks without leaving broad access open by default — and I deliberately keep this off for sensitive operations like production deployments.
+### Context
 
-**Key takeaway:** Elevated AI permissions should be scoped and time-boxed, not a standing setting, with sensitive operations explicitly excluded.
+I was assembling a local ComfyUI workflow for visual assets. The first model produced results I considered unsatisfactory, and random model switching would not have given me a clear evaluation method.
 
----
+### How I used Claude Code
+
+I described what was wrong and what I wanted to avoid. Claude used those constraints to recommend another model available from Hugging Face, which I then tried in the local workflow.
+
+### My review and decision
+
+I treated the recommendation as a candidate, not as a validated asset pipeline. The repository does not contain the ComfyUI workflow, model files, a comparison set, or a recorded final model decision, so I do not claim a measured improvement here.
+
+### Verification
+
+The durable evidence is limited to the journal update made at the time. No generated game asset in the repository can be attributed to this experiment with confidence.
+
+### Evidence
+
+- Commit: `083965f`
+- File history: [learning journal](JOURNAL_IA.md)
+
+### Takeaway
+
+Failure-mode descriptions can make tool selection more directed, but recommendations still need a recorded comparison before they become an engineering decision.
+
+## 2026-07-13 — Correcting generated rig design and validating real input
+
+### Context
+
+I asked Claude Code to replace the geometric body with a simple articulated prototype and to support an idle three-quarter pose. The first implementation started changing bone positions directly in the scene.
+
+### How I used Claude Code
+
+I interrupted that approach and asked to keep a neutral bind pose, with the three-quarter stance calculated by a posing function. Claude moved the rotations into named pose data, added procedural walking, and separated near and far limbs by colour. It then connected horizontal movement to an Xbox controller.
+
+### My review and decision
+
+The important correction was architectural: pose state should not be baked into the skeleton’s base coordinates. I also questioned the proposed arm placement, accepted it only as a temporary prototype choice, and specified the depth cue for front and rear limbs.
+
+### Verification
+
+I tested the controller myself and confirmed that releasing the stick returned the character to idle. The accepted implementation was split into small commits for the rig, pose, walk cycle, and input binding.
+
+### Evidence
+
+- Commits: `1adce81`, `5b4be1c`, `cc4b5fa`, `58bf09a`
+- Files: [character scene](scenes/player/character_visual.tscn), [input and locomotion](scripts/player/player.gd)
+
+### Takeaway
+
+Knowing the engine’s invariants makes review materially better: generated coordinates may look plausible while weakening the distinction between bind data and runtime state.
+
+## 2026-07-13 — Using specialized agents without delegating decisions
+
+### Context
+
+Recurring architecture and documentation tasks were beginning to compete with feature work. I wanted reusable context without assuming that an agent should run automatically or make final decisions.
+
+### How I used Claude Code
+
+I created an architecture reviewer grounded in `PROJECT_VISION.md` and a journal assistant grounded in repository history. The architecture reviewer identified the visual swap boundary, missing bullet-time control, input limitations, and the need for a seamless ground-art strategy.
+
+### My review and decision
+
+I declined its keyboard-binding recommendation at that stage and asked it to explain ground tiling instead. I accepted only the asset-ready texture fallback and matching collision-height change. I also kept both agents manually invoked. The next day I removed a separate agent-directory helper because the existing agent picker already covered that function.
+
+### Verification
+
+The reviewer definition, vision document, and ground-loading fallback are versioned. The redundant helper’s removal is a separate commit, making the rejected automation visible rather than rewriting the history.
+
+### Evidence
+
+- Commits: `e09a421`, `26be15f`, `49ce804`
+- Files: [architecture reviewer](.claude/agents/godot-architecture-reviewer.md), [project vision](PROJECT_VISION.md), [ground renderer](scripts/environment/ground_pattern.gd)
+
+### Takeaway
+
+Specialization improves context reuse, but usefulness depends on selective adoption and removing workflow components that do not earn their maintenance cost.
+
+## 2026-07-13 — Scoping permission elevation with lifecycle hooks
+
+### Context
+
+Repeated approval prompts were slowing selected local experiments, but making broad permission bypass a standing default would have weakened the project’s safety boundary.
+
+### How I used Claude Code
+
+Claude implemented a prefix-triggered hook flow that arms an elevation flag for one turn and clears it when processing stops. When the workflow was later ported to Codex, I explicitly asked whether the files had been adapted or merely copied. After an audit, the Codex version was rewritten around `PermissionRequest`, session and turn identifiers, state expiry, and cleanup.
+
+### My review and decision
+
+Activation remains a deliberate choice in the prompt. I reserve it for reviewed, low-risk work; production deployment, credential handling, and similarly sensitive actions remain excluded by my operating policy. The mechanism is convenience, not a substitute for reviewing the requested operation.
+
+### Verification
+
+The implementation can be inspected end to end: prompt matching arms state, approval checks the same session and turn, stale state is rejected, and the stop hook removes it.
+
+### Evidence
+
+- Commits: `e07c26e`, `2b67d0c`
+- Files: [Codex hook configuration](.codex/hooks.json), [scoped state handling](.codex/hooks/elevate-state.mjs), [approval check](.codex/hooks/elevate-allow.mjs), [cleanup](.codex/hooks/elevate-clear.mjs)
+
+### Takeaway
+
+Permission automation should have an explicit trigger, narrow identity and lifetime checks, and an observable cleanup path.
+
+## 2026-07-14 — Tuning movement through playtest feedback
+
+### Context
+
+Claude Code had scaffolded nine tutorial encounter zones, but most combat and bullet-time mechanics were still labels and placeholders. Jumping was the first interaction needed to traverse and evaluate that space.
+
+### How I used Claude Code
+
+The agent added jumping, controller and keyboard actions, asymmetric gravity, variable jump height, coyote time, and jump buffering. These were proposed as tunable movement primitives rather than as a claim that a complete bullet-time system existed.
+
+### My review and decision
+
+I corrected the controller mapping from stick-up to the Xbox X button, reported that the first jump felt weightless, and explained the planned mid-air bullet-time sequences. I also challenged where the suggested reference values came from. After playtesting, I accepted the variable-height and faster-fall compromise as a temporary baseline, then added keyboard controls for easier testing.
+
+### Verification
+
+The accepted values and input actions are versioned in the player script and project configuration. The tutorial scene records the nine-zone scaffold, while the codebase still makes clear that the associated combat mechanics are not implemented.
+
+### Evidence
+
+- Commits: `14423a4`, `70a1e60`, `97ff87e`
+- Files: [movement implementation](scripts/player/player.gd), [input map](project.godot), [tutorial scaffold](scenes/levels/level_00_tutorial.tscn)
+
+### Takeaway
+
+Reference-game language can accelerate tuning, but runtime feel and project-specific constraints must decide which parameters survive.
+
+## 2026-07-18 — Rejecting a technically working visual integration
+
+### Context
+
+I chose a native Godot skeletal path and created a specialist agent to attach separated body-part art to it. The goal was not only correct joints and loading, but a prototype that was comfortable to look at during repeated gameplay testing.
+
+### How I used Claude Code
+
+The specialist produced a cut-out mannequin, test scenes, a screenshot harness, and separate idle and walk renders. Its technical report found connected joints and no missing parts, and the integration could be wired into the player and enemy scenes.
+
+### My review and decision
+
+I rejected the result after seeing it in context: it was technically coherent but the proportions and overall visual read still felt wrong. I asked to clean the experiment while preserving the source image, then changed the integration rule: measure the artwork first, adapt the skeleton to those proportions, and apply one uniform scale instead of stretching parts to an inherited rig.
+
+### Verification
+
+The failed experiment was kept as a recoverable Git stash rather than presented as a successful milestone. The specialist’s current instructions preserve the resulting review gates: test in a fork, inspect renders, and require visual acceptance before production wiring.
+
+### Evidence
+
+- Commits: `61df962`; recoverable stash snapshot `f6ebb7a`
+- Files: [asset-integration agent](.claude/agents/skeleton-asset-integrator.md), [preserved source image](assets/player/mannequin.png)
+
+### Takeaway
+
+Technical correctness and product acceptance are separate gates; screenshots and user review can invalidate an implementation that passes structural checks.
+
+## 2026-07-22 — Closing the gap between a concept image and runtime output
+
+### Context
+
+After several unsatisfactory character attempts, I asked Codex for a prototype that was readable across idle, movement, combat, archery, dodge, and bullet-time poses while remaining replaceable by final art.
+
+### How I used Codex and image generation
+
+Codex generated three reference directions, built a native rig, separated posing from rendering behind `CharacterVisual`, and added an eight-state animation lab. It also created a standalone PNG renderer so visual iterations could happen without launching Godot.
+
+### My review and decision
+
+I selected a simplified concept, then rejected the first runtime translation because it did not resemble the generated image. Codex acknowledged concrete mismatches in outline weight, proportions, head, limbs, and feet and revised both the renderer and rig. The committed state remained a procedural approximation; I subsequently asked to use real separated image parts instead of continuing to redraw the concept as capsules.
+
+### Verification
+
+The lab and main scene were run with Godot 4.7, and render previews were committed for comparison. Those checks established that the code ran and all poses rendered; my visual comparison established that runtime fidelity was still an unresolved requirement.
+
+### Evidence
+
+- Commits: `7d0ae78`, `a2d0f91`, `5547900`
+- Files: [visual façade](scripts/player/character_visual.gd), [pose controller](scripts/player/prototype_character_rig.gd), [procedural renderer](scripts/player/prototype_character_renderer.gd), [animation lab](scenes/dev/character_animation_lab.tscn), [offline renderer](tools/render_prototype_character.py), [concept notes](assets/concepts/prototype_character/README.md)
+
+### Takeaway
+
+An executable, reusable architecture does not guarantee fidelity to a visual reference; the acceptance loop must compare the actual runtime output with the chosen concept.
 
 <!-- More entries to come -->
