@@ -13,6 +13,13 @@ This journal is about using Claude Code, Codex, and image-generation tools to bu
 - I keep elevated permissions deliberate and temporary. Sensitive operations such as production deployment and credential-related work remain outside this convenience mechanism by policy.
 - I introduce specialized agents manually before considering automation. A documentation assistant prepares an initial draft from development notes and repository context; I review and revise every entry so that it accurately reflects the technical decisions, limitations, and lessons learned.
 
+## Recommended entries for reviewers
+
+- Correcting generated rig design and validating real input
+- Using specialized agents without delegating decisions
+- Scoping permission elevation with lifecycle hooks
+- Rejecting a technically working visual integration
+
 ## Learning entries
 
 ## 2026-06-25 — Turning a product vision into bounded increments
