@@ -220,11 +220,11 @@ I rejected the result after seeing it in context: it was technically coherent bu
 
 ### Verification
 
-The failed experiment was kept as a recoverable Git stash rather than presented as a successful milestone. The specialist’s current instructions preserve the resulting review gates: test in a fork, inspect renders, and require visual acceptance before production wiring.
+The rejected integration was removed from the active codebase rather than presented as a successful milestone. Its lasting outcome is captured in the specialist’s versioned review gates: test in isolation, inspect renders, and require visual acceptance before production wiring.
 
 ### Evidence
 
-- Commits: `c658fb4`; recoverable stash snapshot `14e071a`
+- Commit: `c658fb4`
 - Files: [asset-integration agent](.claude/agents/skeleton-asset-integrator.md), [preserved source image](assets/player/mannequin.png)
 
 ### Takeaway
