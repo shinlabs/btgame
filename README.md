@@ -120,4 +120,4 @@ tools/     offline visual-iteration utilities
 
 ## Portfolio notice
 
-This repository is shared for portfolio review. No open-source licence has been selected at this stage.
+This repository is published for portfolio review only. All rights reserved. No permission is granted to use, copy, modify, or redistribute its source code or assets.
