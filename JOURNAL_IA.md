@@ -62,7 +62,7 @@ The changes were isolated in the camera script across three small fixes: horizon
 
 ### Evidence
 
-- Commits: `2ddb60b`, `175544c`, `d6a3301`
+- Commits: `2ddb60b`, `175544c`, `70e867e`
 - File: [bounded camera controller](scripts/camera/game_camera.gd)
 
 ### Takeaway
@@ -116,7 +116,7 @@ I tested the controller myself and confirmed that releasing the stick returned t
 
 ### Evidence
 
-- Commits: `1adce81`, `5b4be1c`, `cc4b5fa`, `58bf09a`
+- Commits: `1adce81`, `888c4bd`, `9fa05d7`, `9eaed98`
 - Files: [character scene](scenes/player/character_visual.tscn), [input and locomotion](scripts/player/player.gd)
 
 ### Takeaway
@@ -143,7 +143,7 @@ The reviewer definition, vision document, and ground-loading fallback are versio
 
 ### Evidence
 
-- Commits: `e09a421`, `26be15f`, `49ce804`
+- Commits: `04b9deb`, `21966e5`, `ae842b7`
 - Files: [architecture reviewer](.claude/agents/godot-architecture-reviewer.md), [project vision](PROJECT_VISION.md), [ground renderer](scripts/environment/ground_pattern.gd)
 
 ### Takeaway
@@ -170,7 +170,7 @@ The implementation can be inspected end to end: prompt matching arms state, appr
 
 ### Evidence
 
-- Commits: `e07c26e`, `2b67d0c`
+- Commits: `b746b19`, `bd66787`
 - Files: [Codex hook configuration](.codex/hooks.json), [scoped state handling](.codex/hooks/elevate-state.mjs), [approval check](.codex/hooks/elevate-allow.mjs), [cleanup](.codex/hooks/elevate-clear.mjs)
 
 ### Takeaway
@@ -197,7 +197,7 @@ The accepted values and input actions are versioned in the player script and pro
 
 ### Evidence
 
-- Commits: `14423a4`, `70a1e60`, `97ff87e`
+- Commits: `a1ba969`, `24592b7`, `ac05353`
 - Files: [movement implementation](scripts/player/player.gd), [input map](project.godot), [tutorial scaffold](scenes/levels/level_00_tutorial.tscn)
 
 ### Takeaway
@@ -224,7 +224,7 @@ The failed experiment was kept as a recoverable Git stash rather than presented 
 
 ### Evidence
 
-- Commits: `61df962`; recoverable stash snapshot `f6ebb7a`
+- Commits: `c658fb4`; recoverable stash snapshot `14e071a`
 - Files: [asset-integration agent](.claude/agents/skeleton-asset-integrator.md), [preserved source image](assets/player/mannequin.png)
 
 ### Takeaway
@@ -251,7 +251,7 @@ The lab and main scene were run with Godot 4.7, and render previews were committ
 
 ### Evidence
 
-- Commits: `7d0ae78`, `a2d0f91`, `5547900`
+- Commits: `a24d638`, `7bb74a0`, `764a329`
 - Files: [visual façade](scripts/player/character_visual.gd), [pose controller](scripts/player/prototype_character_rig.gd), [procedural renderer](scripts/player/prototype_character_renderer.gd), [animation lab](scenes/dev/character_animation_lab.tscn), [offline renderer](tools/render_prototype_character.py), [concept notes](assets/concepts/prototype_character/README.md)
 
 ### Takeaway
