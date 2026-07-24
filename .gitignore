@@ -5,3 +5,7 @@
 
 # Ephemeral state for project-local Codex hooks
 .codex/.hook-state/
+
+# Machine-local Claude Code configuration and hook state
+.claude/settings.local.json
+.claude/.elevated-permissions
