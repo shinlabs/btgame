@@ -24,12 +24,13 @@ This document is the canonical, evolving statement of the game vision for btgame
 - Character/enemy animation: **decided against DragonBones** (investigated and found to be in a rebrand/uncertain-maintenance state as "LoongBones", mixed community reports on compatibility). The intended direction is a native Godot rig using `Skeleton2D`/`Bone2D`, avoiding an external rigging tool and import/export bridge.
 - Production-art workflow: a structured SVG remains editable in Inkscape; Inkscape CLI exports named transparent body parts; a versioned manifest maps each part and pivot onto the native Godot bones. Blender/GLB is retained only as an archived proof of concept on the `poc-blender` branch, not as the active character pipeline.
 - `ANIMATION_WORKFLOW.md` is mandatory for every new character animation, including work resumed in a new conversation. Visual ideation stays exclusively in Inkscape until the key poses are explicitly approved; motion is then reviewed as a vector GIF generated from the shared rig and keyframes. Godot must not be launched before that GIF is explicitly approved.
-- Current production baseline: the player and enemies instantiate the approved
-  fifteen-part Inkscape cut-out through
-  `scenes/player/character_visual.tscn`. Its native
-  `Skeleton2D`/`Bone2D` rig reads `idle_combat.animation.json`; the former
-  procedural mannequin and its rejected walk/jump/fall/combat poses have been
-  removed.
+- Current production baseline: the player and enemies currently display the
+  same approved fifteen-part Inkscape cut-out, but through independent visual
+  scenes and independent collision profiles. The shared rendering machinery is
+  generic; future enemy anatomy, animation and gameplay must not depend on the
+  player scene. The native `Skeleton2D`/`Bone2D` rigs read
+  `idle_combat.animation.json`; the former procedural mannequin and its rejected
+  walk/jump/fall/combat poses have been removed.
 - Locomotion and rendering are deliberately independent. The player can move
   left, move right and jump, but until a new animation passes the canonical
   review workflow the visual remains in the approved idle animation throughout

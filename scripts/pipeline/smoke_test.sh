@@ -111,6 +111,15 @@ run_logged \
 grep -q "BTGAME_PRODUCTION_IDLE_OK" "$LOG_DIR/godot_production_idle.log" \
     || fail "Le personnage de production n’a pas émis son marqueur de succès."
 
+run_logged \
+    "Validation des profils et scènes séparés joueur/ennemi" \
+    "$LOG_DIR/godot_actor_profiles.log" \
+    "$GODOT_PATH" --headless --path "$REPO_ROOT" \
+    --script res://scripts/pipeline/validate_actor_profiles.gd
+
+grep -q "BTGAME_ACTOR_PROFILES_OK" "$LOG_DIR/godot_actor_profiles.log" \
+    || fail "La séparation joueur/ennemi n’a pas émis son marqueur de succès."
+
 GIF_STATUS="non demandé"
 if [[ "$CAPTURE_GIF" == true ]]; then
     "$SCRIPT_DIR/godot_animation_fidelity.sh" "$ANIMATION_REL"
@@ -127,6 +136,7 @@ fi
     echo "  Renderer production      : OK"
     echo "  Déplacements gauche/droite: OK"
     echo "  Saut avec pose idle      : OK"
+    echo "  Profils joueur/ennemi    : OK, séparés"
     echo "  GIF de fidélité          : $GIF_STATUS"
     echo
     echo "STATUT : SUCCÈS"

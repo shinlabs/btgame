@@ -22,11 +22,15 @@ current fifteen-part Inkscape idle rig and its gameplay-facing contract.
    have explicit approval for their Inkscape poses, vector GIF and isolated
    Godot fidelity result before production wiring. Never use this integrator
    for visual ideation.
-2. The existing production rig, read in full before touching anything:
-   - `scenes/player/character_visual.tscn` — the approved fifteen-part Inkscape
-     cut-out, native bone hierarchy and production renderer. Preserve its bone
-     names and hierarchy unless supplied art genuinely requires a reviewed
-     change.
+2. The existing production rigs, read in full before touching anything:
+   - `scenes/player/character_visual.tscn` — the player-owned approved
+     fifteen-part Inkscape cut-out, native bone hierarchy and production
+     renderer.
+   - `scenes/enemies/enemy_visual.tscn` — the independent enemy-owned visual
+     scene. It currently reuses the approved stickman art and generic renderer
+     scripts, but it must evolve separately from the player.
+   Preserve the targeted actor's bone names and hierarchy unless supplied art
+   genuinely requires a reviewed change.
    - `scripts/player/keyframed_cutout_rig.gd` — the shared keyframe reader. The
      current production baseline contains only the approved `idle_combat`
      animation.
@@ -34,7 +38,11 @@ current fifteen-part Inkscape idle rig and its gameplay-facing contract.
      that attaches exported parts to the rig.
    - `scripts/player/character_visual.gd` — the stable gameplay adapter.
    - A sprite-attachment reference implementation *may* exist from a prior integration (past examples have been named things like `scripts/player/cutout_sprite_visual.gd` / `cutout_mannequin_visual.gd` + a matching forked `.tscn`) — discover the actual files with `rg --files`/`rg` before assuming a specific filename; prior attempts may have been set aside. If one exists, read it for the general shape (a sibling `Node2D` next to `Skeleton2D` that attaches `Sprite2D` children onto bones by path, driven by a data table) — but the *proportions/lengths* in an old one are specific to that old asset's own pixel dimensions and must not be copied forward; re-derive them per Step 5 for the new asset every time.
-3. `scenes/enemies/enemy.tscn` and `scenes/player/player.tscn` — where a finished rig eventually gets wired in (production scenes). Do not touch these during the isolated build/verification phase.
+3. `scenes/enemies/enemy_visual.tscn` and
+   `scenes/player/character_visual.tscn` — independent production visual
+   targets. `enemy.tscn` and `player.tscn` own separate collision profiles and
+   must not be coupled through visual integration. Do not touch production
+   scenes during the isolated build/verification phase.
 
 ## The workflow, in order
 
@@ -73,7 +81,11 @@ Early integrations did this backwards: they kept the existing (somewhat arbitrar
 Instead:
 1. **Measure the art's own true proportions first.** Get exact pixel dimensions of every part (PowerShell `[System.Drawing.Image]`) and derive bone lengths from *those*, in a consistent ratio, before worrying about the project's unit scale at all. If the source sheet includes an assembled reference pose and/or explicit joint-marker dots (some generated sheets do — a huge time-saver when present), use those directly as ground truth for both proportions and pivot points instead of only inferring from each isolated part's silhouette.
 2. **Normalize with exactly one multiplier at the end**, not per-limb. Once bone lengths reflect the art's real proportions (in raw pixel-derived units), pick a single scale factor that brings total character height back to the project's current reference (~90 units, matching the existing collision shape) and apply it uniformly to every bone length and every sprite scale together. Never stretch width vs. length differently to force a mismatched joint spacing — if a limb still looks short after correct proportional derivation, that's a real proportion difference worth flagging to the user, not something to paper over with anisotropic scale.
-3. **Keep exactly one reusable scale multiplier** for the imported art instead of baking different corrective scales into individual limbs. Keep the assembled visual near the existing ~95-unit prototype height so the `Player`/`Enemy` collision shapes remain representative; flag any deliberate size mismatch.
+3. **Keep exactly one reusable scale multiplier** for the imported art instead
+   of baking different corrective scales into individual limbs. Compare the
+   assembled visual with the targeted actor's own collision profile; player and
+   enemy collision dimensions are independent, and a deliberate size mismatch
+   must be flagged.
 
 ### Step 5 — Extend the bone rig if the art has more joints than the current rig
 The current rig already has upper/lower arms and legs, hands, feet, wrists, knees, and ankles. Extend it only if the supplied art has a materially different anatomy, sized per Step 4's measure-then-normalize approach. Every attachment offset must be derived from where the parent's art actually ends, never guessed or copied from a previous asset.
@@ -100,4 +112,7 @@ the license/attribution requirement from Step 1, and any remaining pose-specific
 rough edges in the generic animation lab. Confirm whether the imported art can
 reuse every existing joint or requires a rig change.
 
-Only replace the production `Renderer` node after the user accepts the lab comparison. `player.tscn` and `enemy.tscn` already consume `character_visual.tscn`, so they should not need gameplay-facing changes."""
+Only replace a production `Renderer` node after the user accepts the lab
+comparison. The player and enemy own different visual scenes: integrate only
+the actor explicitly requested, and never assume that changing one must change
+the other."""

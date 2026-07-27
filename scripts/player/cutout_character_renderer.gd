@@ -11,6 +11,7 @@ extends Node2D
 
 var load_errors: PackedStringArray = []
 var part_count: int = 0
+var expected_part_count: int = 0
 var _skeleton: Skeleton2D
 
 
@@ -28,7 +29,11 @@ func set_animation(_anim_name: String) -> void:
 
 
 func is_valid() -> bool:
-	return load_errors.is_empty() and part_count > 0
+	return (
+		load_errors.is_empty()
+		and expected_part_count > 0
+		and part_count == expected_part_count
+	)
 
 
 func _load_manifest() -> void:
@@ -49,6 +54,7 @@ func _load_manifest() -> void:
 	var manifest := parsed as Dictionary
 	var generated_root := "res://%s" % String(manifest.get("generated_root", ""))
 	var parts: Array = manifest.get("parts", [])
+	expected_part_count = parts.size()
 	for value in parts:
 		if not value is Dictionary:
 			_record_error("Entrée de pièce invalide dans %s" % manifest_path)

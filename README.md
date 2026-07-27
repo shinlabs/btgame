@@ -27,9 +27,9 @@ The game contains no AI model at runtime. Claude Code, Codex, and image-generati
 | [Learning journal](JOURNAL_IA.md) | Evidence-based accounts of prompting, review, debugging, verification, and rejected work |
 | [Project vision](PROJECT_VISION.md) | Product constraints and the boundary between the current prototype and the intended game |
 | [Character visual façade](scripts/player/character_visual.gd) | Stable gameplay-facing API that keeps the prototype renderer replaceable |
-| [Rig and pose controller](scripts/player/prototype_character_rig.gd) | Native `Skeleton2D`/`Bone2D` hierarchy and named animation states |
-| [Procedural renderer](scripts/player/prototype_character_renderer.gd) | Temporary body renderer deliberately separated from rig and gameplay logic |
-| [Animation lab](scenes/dev/character_animation_lab.tscn) | Side-by-side visual validation of eight character states |
+| [Rig and pose controller](scripts/player/keyframed_cutout_rig.gd) | Native `Skeleton2D`/`Bone2D` hierarchy driven by approved shared keyframes |
+| [Cut-out renderer](scripts/player/cutout_character_renderer.gd) | Manifest-driven Inkscape body-part attachment kept separate from gameplay |
+| [Animation lab](scenes/dev/stickman_animation_lab.tscn) | Isolated Godot fidelity review after vector approval |
 | [Inkscape pipeline](scripts/pipeline/pipeline_smoke_test.md) | Structured SVG export, cut-out rig validation, slow-motion check, and review GIF |
 
 ## Current state
@@ -39,9 +39,9 @@ The game contains no AI model at runtime. Claude Code, Codex, and image-generati
 - Horizontal movement with keyboard and controller input
 - Variable-height jumping, asymmetric gravity, coyote time, and jump buffering
 - A bounded camera that follows the player through the level
-- A native articulated character rig with idle, walk, jump, fall, melee, dodge, archery, and bullet-time poses
-- A replaceable procedural character renderer
-- An automated Inkscape CLI → Godot `Skeleton2D` cut-out proof of concept
+- An approved native articulated cut-out rig playing the shared `idle_combat` keyframes
+- Independent player and enemy visual scenes and collision profiles
+- An automated Inkscape CLI → vector GIF → Godot `Skeleton2D` fidelity pipeline
 - A nine-zone tutorial layout used as a spatial and design scaffold
 - A standalone Python renderer for faster visual iteration outside Godot
 
@@ -49,29 +49,33 @@ The game contains no AI model at runtime. Claude Code, Codex, and image-generati
 
 - The actual bullet-time system
 - Combat, archery, dodge, projectiles, and enemy behaviour
-- Production cut-out character art
+- Additional approved locomotion and action animations
 - Touch controls
 - Validated browser and mobile exports
 - A complete playable level or release-ready build
 
-The melee, dodge, archery, and bullet-time states shown in the motion lab are pose prototypes, not completed gameplay mechanics.
+The production character deliberately remains in the approved idle animation
+while moving and jumping until additional animations pass the staged review
+workflow.
 
 ## Architecture
 
 Gameplay talks to `CharacterVisual`, a small façade exposing named animation, facing direction, animation speed, and attachment lookup. Behind that boundary:
 
 ```text
-Player / gameplay
-       |
-       v
-CharacterVisual
-       |
-       +-- PrototypeCharacterRig       bones and poses
-       |
-       +-- PrototypeCharacterRenderer  temporary body drawing
+Player gameplay                  Enemy gameplay
+       |                                |
+       v                                v
+Player CharacterVisual          Enemy CharacterVisual
+       |                                |
+       +-- KeyframedCutoutRig           +-- independent rig
+       +-- CutoutCharacterRenderer      +-- independent renderer
 ```
 
-This allows the temporary renderer to be replaced by cut-out art without changing player movement. If necessary, both the rig and renderer can later be replaced while preserving the gameplay-facing API.
+The two actors currently reuse the same approved stickman art and generic
+rendering scripts, but they own separate visual scenes and collision profiles.
+Either anatomy can therefore diverge without coupling enemy gameplay to the
+player scene.
 
 ## Run locally
 
@@ -101,7 +105,7 @@ godot --path .
 Open and run:
 
 ```text
-scenes/dev/character_animation_lab.tscn
+scenes/dev/stickman_animation_lab.tscn
 ```
 
 ### Test the Inkscape cut-out pipeline
@@ -116,8 +120,9 @@ bash scripts/pipeline/smoke_test.sh --capture-gif
 
 The first command produces an Inkscape-source preview for human review. The
 second path imports the separated parts into the native Godot rig, validates
-the walk animation at slow speed, and produces a GIF. Production player and
-enemy scenes remain unchanged until that isolated result is accepted.
+the approved shared animation at slow speed, and produces a GIF. Production
+player and enemy scenes remain unchanged until that isolated result is
+accepted.
 
 To render the current idle character without starting Godot:
 

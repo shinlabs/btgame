@@ -27,8 +27,11 @@ func _validate() -> void:
 		push_error("Renderer cut-out invalide : %s" % renderer.load_errors)
 		quit(51)
 		return
-	if renderer.part_count != 15:
-		push_error("Nombre de pièces incorrect : %d au lieu de 15" % renderer.part_count)
+	if renderer.part_count != renderer.expected_part_count:
+		push_error(
+			"Nombre de pièces incorrect : %d au lieu de %d"
+			% [renderer.part_count, renderer.expected_part_count]
+		)
 		quit(52)
 		return
 	if not rig.is_valid():
@@ -44,11 +47,21 @@ func _validate() -> void:
 		push_error("L’animation %s n’a pas été activée." % animation_name)
 		quit(54)
 		return
+	for attachment_name: StringName in [
+		&"weapon_hand",
+		&"off_hand",
+		&"head",
+		&"hips",
+	]:
+		if visual.get_attachment(attachment_name) == null:
+			push_error("Attache déclarative introuvable : %s" % attachment_name)
+			quit(55)
+			return
 
 	print(
 		"BTGAME_GODOT_KEYFRAMED_ANIMATION_OK "
-		+ "parts=%d animation=%s source=shared_keyframes"
-		% [renderer.part_count, animation_name]
+		+ "parts=%d/%d attachments=4 animation=%s source=shared_keyframes"
+		% [renderer.part_count, renderer.expected_part_count, animation_name]
 	)
 	visual.free()
 	quit(0)

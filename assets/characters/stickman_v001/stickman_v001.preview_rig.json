@@ -6,6 +6,12 @@
     "width": 320,
     "height": 320
   },
+  "attachments": {
+    "weapon_hand": "HandNear",
+    "off_hand": "HandFar",
+    "head": "Head",
+    "hips": "Root"
+  },
   "bones": [
     {
       "name": "Root",

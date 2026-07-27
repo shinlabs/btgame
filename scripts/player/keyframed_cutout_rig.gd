@@ -18,6 +18,7 @@ var _fps := 24
 var _loop := true
 var _tracks: Dictionary = {}
 var _bones: Dictionary = {}
+var _attachments: Dictionary = {}
 var _base_positions: Dictionary = {}
 var _base_rotations: Dictionary = {}
 
@@ -35,6 +36,7 @@ func load_animation(path: String) -> bool:
 	_loop = true
 	_tracks.clear()
 	_bones.clear()
+	_attachments.clear()
 	_base_positions.clear()
 	_base_rotations.clear()
 	load_errors.clear()
@@ -72,20 +74,7 @@ func set_animation_speed(speed: float) -> void:
 
 
 func get_attachment(attachment_name: StringName) -> Node2D:
-	match attachment_name:
-		&"weapon_hand":
-			return get_node_or_null(
-				"Hips/Spine/ArmFrontUpper/ArmFrontFore/HandFront"
-			) as Node2D
-		&"off_hand":
-			return get_node_or_null(
-				"Hips/Spine/ArmBackUpper/ArmBackFore/HandBack"
-			) as Node2D
-		&"head":
-			return get_node_or_null("Hips/Spine/Head") as Node2D
-		&"hips":
-			return get_node_or_null("Hips") as Node2D
-	return null
+	return _attachments.get(attachment_name) as Node2D
 
 
 func is_valid() -> bool:
@@ -145,6 +134,18 @@ func _load_animation() -> void:
 		_bones[preview_name] = bone
 		_base_positions[preview_name] = bone.position
 		_base_rotations[preview_name] = bone.rotation
+
+	var attachments := rig.get("attachments", {}) as Dictionary
+	for attachment_name_value in attachments:
+		var attachment_name := StringName(attachment_name_value)
+		var preview_name := String(attachments[attachment_name_value])
+		var target := _bones.get(preview_name) as Bone2D
+		if target == null:
+			_record_error(
+				"Attache invalide : %s → %s" % [attachment_name, preview_name]
+			)
+			continue
+		_attachments[attachment_name] = target
 
 
 func _load_json(path: String) -> Dictionary:

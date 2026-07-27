@@ -24,6 +24,8 @@ Godot.
   `assets/characters/stickman_v001/stickman_v001.combat.character.json`
 - rig Godot de production :
   `scenes/player/character_visual.tscn`
+- rig ennemi indépendant :
+  `scenes/enemies/enemy_visual.tscn`
 - laboratoire Godot :
   `scenes/dev/stickman_animation_lab.tscn`
 
@@ -127,6 +129,11 @@ La référence de production actuelle est l’animation `idle_combat` dans
 `scenes/player/character_visual.tscn`. Tant qu’une animation supplémentaire
 n’a pas franchi les trois validations, les déplacements et le saut conservent
 visuellement cette pose idle.
+
+Le joueur et l’ennemi possèdent des scènes visuelles et des profils de
+collision indépendants. Une intégration de production doit cibler explicitement
+le joueur, l’ennemi ou les deux ; elle ne doit jamais supposer qu’une
+modification du joueur se propage automatiquement aux ennemis.
 
 Préserver l’interface de `scripts/player/character_visual.gd`, les pièces
 d’attachement et la compatibilité bullet time. Vérifier au minimum :

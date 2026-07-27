@@ -7,13 +7,17 @@ extends CharacterBody2D
 @export var short_hop_cut: float = 0.45
 @export var coyote_time: float = 0.1
 @export var jump_buffer_time: float = 0.12
+@export var collision_profile: CharacterCollisionProfile
 
 var _coyote_timer: float = 0.0
 var _jump_buffer_timer: float = 0.0
 
 @onready var _character_visual: CharacterVisual = $CharacterVisual
+@onready var _collision_shape: CollisionShape2D = $CollisionShape2D
 
 func _ready() -> void:
+	if collision_profile == null or not collision_profile.apply_to(_collision_shape):
+		push_error("Le profil de collision du joueur est invalide.")
 	_character_visual.play("idle")
 
 func _physics_process(delta: float) -> void:

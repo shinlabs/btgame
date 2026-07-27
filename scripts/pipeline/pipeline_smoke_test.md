@@ -138,10 +138,12 @@ Cette commande utilise le personnage idle approuvé :
 assets/characters/stickman_v001/stickman_v001.combat.character.json
 ```
 
-Elle valide l’export CLI, l’import Godot, les quinze pièces, le rig natif,
-l’intégration dans `scenes/player/character_visual.tscn`, les déplacements
-gauche/droite et le saut. Le visuel doit rester en `idle` pendant les trois
-actions.
+Elle valide l’export CLI, l’import Godot, le nombre de pièces déclaré par le
+manifeste, le rig natif, les attaches déclaratives, l’intégration dans
+`scenes/player/character_visual.tscn`, les déplacements gauche/droite et le
+saut. Elle vérifie aussi que le joueur et l’ennemi possèdent des profils de
+collision et des scènes visuelles distincts. Le visuel doit rester en `idle`
+pendant les trois actions.
 
 ## Validation avec GIF
 

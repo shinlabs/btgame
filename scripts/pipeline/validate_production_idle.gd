@@ -27,10 +27,17 @@ func _validate() -> void:
 	if not rig.is_valid():
 		_fail("Rig idle de production invalide : %s" % rig.load_errors, 60)
 		return
-	if not renderer.is_valid() or renderer.part_count != 15:
+	if (
+		not renderer.is_valid()
+		or renderer.part_count != renderer.expected_part_count
+	):
 		_fail(
-			"Renderer de production invalide : parts=%d errors=%s"
-			% [renderer.part_count, renderer.load_errors],
+			"Renderer de production invalide : parts=%d/%d errors=%s"
+			% [
+				renderer.part_count,
+				renderer.expected_part_count,
+				renderer.load_errors,
+			],
 			61,
 		)
 		return
@@ -74,8 +81,8 @@ func _validate() -> void:
 
 	print(
 		"BTGAME_PRODUCTION_IDLE_OK "
-		+ "parts=%d movement=left_right jump=true animation=idle"
-		% renderer.part_count
+		+ "parts=%d/%d movement=left_right jump=true animation=idle"
+		% [renderer.part_count, renderer.expected_part_count]
 	)
 	player.free()
 	floor_body.free()
