@@ -24,16 +24,20 @@ def main() -> None:
     parser.add_argument("--manifest", required=True)
     parser.add_argument("--frames", required=True)
     parser.add_argument("--duration-ms", type=int, default=42)
+    parser.add_argument("--output")
     args = parser.parse_args()
 
     repo_root = args.repo_root.resolve()
     manifest_path = resolve_inside(repo_root, args.manifest)
     frames_dir = resolve_inside(repo_root, args.frames)
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    output_path = (
-        resolve_inside(repo_root, manifest["generated_root"])
-        / manifest["animation_preview"]
-    )
+    if args.output:
+        output_path = resolve_inside(repo_root, args.output)
+    else:
+        output_path = (
+            resolve_inside(repo_root, manifest["generated_root"])
+            / manifest["animation_preview"]
+        )
 
     frame_paths = sorted(frames_dir.glob("frame_*.png"))
     if len(frame_paths) < 2:

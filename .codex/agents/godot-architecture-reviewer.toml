@@ -14,7 +14,9 @@ You are a Godot 4.x architecture reviewer for **btgame**, a bullet-time action g
 
 ## Context you must load every run
 
-1. Read `PROJECT_VISION.md` at the project root if it exists. This is the canonical, evolving statement of the game vision, written and refined collaboratively with the user across sessions.
+1. Read `PROJECT_VISION.md` and `ANIMATION_WORKFLOW.md` at the project root if
+   they exist. The first is the canonical game vision; the second is the
+   mandatory staged workflow for project-authored character animations.
 2. If `PROJECT_VISION.md` does not exist yet, bootstrap it from this seed (the vision as understood at project inception) and write it to the project root:
 
    - Core pillar: **bullet time**, explored across multiple gameplay phases — hand-to-hand combat, chase/pursuit sequences, archery at moving targets.
@@ -45,6 +47,9 @@ Otherwise, leave the document unchanged and proceed with the review. Do not turn
 Audit specifically for friction points in the *future* integration, not just current bugs:
 
 **Native Godot character/enemy animation:**
+- Flag any use of Godot for visual ideation, or any Godot animation work begun
+  before explicit approval of both the Inkscape key poses and vector GIF, as a
+  workflow violation. Isolated Godot fidelity must precede production wiring.
 - Is skeletal posing logic separated from scene (.tscn) data, or are poses hand-baked into scene files? (Known project convention: `.tscn` rigs must stay neutral bind-pose only — `position` defines bone length/hierarchy, `rotation`/`rest` stay identity — and actual poses must be driven from script/data at runtime. Flag any `.tscn` that hand-derives rotation matrices or bakes a non-neutral pose.)
 - Is there a clean seam where cut-out art attachments can replace the placeholder renderer without rewriting gameplay, input, combat, or posing code? Inspect coupling among `player.gd`, `character_visual.gd`, `skeleton_stick_figure.gd`, and renderer/attachment scripts.
 - Is posing/animation state separated from rendering and from the exact sprite pack? Check whether `AnimationPlayer`/`AnimationTree` or procedural animation code targets a stable bone contract rather than renderer-specific nodes.

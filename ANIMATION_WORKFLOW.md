@@ -1,0 +1,146 @@
+# Workflow canonique d’animation 2D
+
+Ce document est la référence obligatoire pour toute création ou modification
+d’animation de personnage dans BTGame.
+
+Exemple de demande concernée :
+
+> Je veux faire de l’idéation sur une nouvelle animation : la glissade.
+
+Le workflow validé avec `idle_combat` est la référence. Une nouvelle
+conversation doit reprendre les fichiers approuvés existants ; elle ne doit ni
+redessiner le personnage, ni recommencer le rig, ni passer directement dans
+Godot.
+
+## Sources de référence
+
+- silhouette et pose idle approuvées :
+  `assets/characters/stickman_v001/source/poses/stickman_v001_idle_combat.svg`
+- rig de prévisualisation et pivots :
+  `assets/characters/stickman_v001/stickman_v001.preview_rig.json`
+- format de keyframes de référence :
+  `assets/characters/stickman_v001/animations/idle_combat.animation.json`
+- manifeste des pièces Godot :
+  `assets/characters/stickman_v001/stickman_v001.combat.character.json`
+- rig Godot isolé :
+  `scenes/dev/stickman_combat_visual.tscn`
+- laboratoire Godot :
+  `scenes/dev/stickman_animation_lab.tscn`
+
+`Near` désigne toujours le côté proche du joueur et `Far` le côté éloigné.
+Dans le rig Godot historique, `Near` se mappe vers `*Front*` et `Far` vers
+`*Back*`.
+
+## Phase 1 — Idéation visuelle dans Inkscape uniquement
+
+Objectif : valider la silhouette et les poses clés avant de penser à
+l’animation technique.
+
+1. repartir du SVG idle approuvé ;
+2. créer un SVG de travail séparé pour l’animation demandée ;
+3. conserver les groupes de membres et les pivots Near/Far ;
+4. modifier uniquement le SVG ;
+5. exporter une image PNG avec Inkscape CLI ;
+6. montrer cette image à l’utilisateur et itérer.
+
+Pour une animation possédant plusieurs poses déterminantes, présenter
+séparément les poses utiles : anticipation, contact, passage, extension,
+récupération, etc.
+
+Pendant cette phase, il est interdit de :
+
+- lancer Godot ;
+- modifier un fichier `.gd` ou `.tscn` ;
+- intégrer le personnage dans une scène ;
+- utiliser le rendu Godot comme outil de dessin ;
+- écraser le SVG idle approuvé.
+
+### Validation obligatoire 1
+
+Ne passer à la phase 2 qu’après une validation explicite de l’utilisateur sur
+la ou les poses Inkscape. Une absence de remarque n’est pas une validation.
+
+## Phase 2 — Animation vectorielle rapide
+
+Objectif : valider le mouvement sans lancer Godot.
+
+1. créer ou modifier
+   `assets/characters/stickman_v001/animations/<animation>.animation.json` ;
+2. réutiliser `stickman_v001.preview_rig.json` et ses pivots ;
+3. traduire les poses approuvées en rotations et translations hiérarchiques ;
+4. générer le GIF avec :
+
+```bash
+bash scripts/pipeline/preview_animation.sh \
+  assets/characters/stickman_v001/animations/<animation>.animation.json
+```
+
+Le générateur place toutes les images dans un sprite sheet SVG, appelle
+Inkscape une seule fois, puis assemble le GIF. C’est la boucle normale
+d’itération sur le timing, les arcs, les appuis et les poses intermédiaires.
+
+Pendant cette phase, il est interdit de lancer Godot. Une modification du GIF
+se fait dans le SVG, le rig de prévisualisation ou le fichier de keyframes, pas
+dans une scène Godot.
+
+### Validation obligatoire 2
+
+Ne passer à la phase 3 qu’après validation explicite du GIF vectoriel par
+l’utilisateur.
+
+## Phase 3 — Fidélité dans le laboratoire Godot
+
+Objectif : confirmer l’import, les pivots, les couches et l’interpolation dans
+le moteur réel.
+
+Le rig Godot doit lire le même fichier `.animation.json` que le GIF vectoriel.
+Il ne faut pas réécrire l’animation une seconde fois en GDScript.
+
+Commande générique :
+
+```bash
+bash scripts/pipeline/godot_animation_fidelity.sh \
+  assets/characters/stickman_v001/animations/<animation>.animation.json
+```
+
+Cette étape peut :
+
+- importer les textures dans Godot ;
+- valider le `Skeleton2D`/`Bone2D` en headless ;
+- ouvrir brièvement le laboratoire graphique ;
+- capturer et assembler le GIF Godot.
+
+Elle reste confinée aux scènes `scenes/dev/`. Elle ne remplace pas le
+personnage du joueur ou des ennemis.
+
+### Validation obligatoire 3
+
+Le GIF Godot et, si nécessaire, le laboratoire interactif doivent être validés
+explicitement par l’utilisateur avant toute intégration dans les scènes de jeu.
+
+## Phase 4 — Intégration de production
+
+Cette phase n’est autorisée que si l’utilisateur demande explicitement de
+brancher l’animation ou le nouveau renderer dans le jeu.
+
+Préserver l’interface de `scripts/player/character_visual.gd`, les pièces
+d’attachement et la compatibilité bullet time. Vérifier au minimum :
+
+- pause et reprise ;
+- interpolation à vitesse normale ;
+- lisibilité d’une pose intermédiaire ;
+- lecture à vitesse `0.1` ;
+- absence de glissement ou de rupture aux articulations.
+
+## Règles de reprise dans une nouvelle conversation
+
+Lorsqu’une conversation commence par « idéation sur une nouvelle animation » :
+
+1. lire ce document et `PROJECT_VISION.md` ;
+2. vérifier `git status --short --branch` ;
+3. identifier la dernière pose et le dernier rig approuvés ;
+4. commencer en phase 1 avec Inkscape uniquement ;
+5. annoncer clairement la phase active et la prochaine validation humaine ;
+6. ne jamais franchir automatiquement une validation.
+
+Le workflow ne change que sur demande explicite de l’utilisateur.

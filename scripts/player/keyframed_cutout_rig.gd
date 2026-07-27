@@ -14,6 +14,7 @@ var load_errors: PackedStringArray = []
 var _animation_name := ""
 var _animation_time := 0.0
 var _duration := 1.0
+var _fps := 24
 var _loop := true
 var _tracks: Dictionary = {}
 var _bones: Dictionary = {}
@@ -22,9 +23,25 @@ var _base_rotations: Dictionary = {}
 
 
 func _ready() -> void:
+	load_animation(animation_path)
+
+
+func load_animation(path: String) -> bool:
+	animation_path = path
+	_animation_time = 0.0
+	_animation_name = ""
+	_duration = 1.0
+	_fps = 24
+	_loop = true
+	_tracks.clear()
+	_bones.clear()
+	_base_positions.clear()
+	_base_rotations.clear()
+	load_errors.clear()
 	_load_animation()
 	if is_valid():
 		_apply_progress(0.0)
+	return is_valid()
 
 
 func play(anim_name: String, restart: bool = false) -> void:
@@ -40,6 +57,14 @@ func play(anim_name: String, restart: bool = false) -> void:
 
 func current_animation() -> String:
 	return _animation_name
+
+
+func animation_duration() -> float:
+	return _duration
+
+
+func animation_fps() -> int:
+	return _fps
 
 
 func set_animation_speed(speed: float) -> void:
@@ -90,9 +115,10 @@ func _load_animation() -> void:
 
 	_animation_name = String(animation.get("name", ""))
 	_duration = float(animation.get("duration_seconds", 0.0))
+	_fps = int(animation.get("fps", 24))
 	_loop = bool(animation.get("loop", true))
 	_tracks = animation.get("tracks", {}) as Dictionary
-	if _animation_name.is_empty() or _duration <= 0.0:
+	if _animation_name.is_empty() or _duration <= 0.0 or _fps <= 0:
 		_record_error("Animation invalide : %s" % animation_path)
 		return
 

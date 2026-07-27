@@ -1,26 +1,5 @@
 [gd_scene load_steps=2 format=3]
 
-[ext_resource type="Script" path="res://scripts/dev/stickman_combat_idle_lab.gd" id="1_lab"]
+[ext_resource type="PackedScene" path="res://scenes/dev/stickman_animation_lab.tscn" id="1_lab"]
 
-[node name="StickmanCombatIdleLab" type="Node2D"]
-script = ExtResource("1_lab")
-
-[node name="Title" type="Label" parent="."]
-offset_left = 390.0
-offset_top = 52.0
-offset_right = 890.0
-offset_bottom = 92.0
-text = "INKSCAPE → GODOT — IDLE COMBAT"
-horizontal_alignment = 1
-theme_override_colors/font_color = Color(0.9, 0.92, 0.95, 1)
-theme_override_font_sizes/font_size = 24
-
-[node name="Subtitle" type="Label" parent="."]
-offset_left = 390.0
-offset_top = 88.0
-offset_right = 890.0
-offset_bottom = 116.0
-text = "Same SVG · Same keyframes · Native Skeleton2D/Bone2D"
-horizontal_alignment = 1
-theme_override_colors/font_color = Color(0.5, 0.62, 0.74, 1)
-theme_override_font_sizes/font_size = 14
+[node name="StickmanCombatIdleLab" instance=ExtResource("1_lab")]

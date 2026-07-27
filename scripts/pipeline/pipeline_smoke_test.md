@@ -1,5 +1,9 @@
 # Pipeline locale Inkscape CLI → Godot 2D
 
+Le déroulé humain obligatoire est défini dans
+[`ANIMATION_WORKFLOW.md`](../../ANIMATION_WORKFLOW.md). Les commandes ci-dessous
+ne remplacent jamais ses trois validations explicites.
+
 ## Objectif
 
 Automatiser la production d’un personnage cut-out sans Blender :
@@ -31,7 +35,20 @@ la valeur configurée, puis le Python distribué avec Inkscape, `python3` et
 `python`. Python doit fournir Pillow pour contrôler les PNG et construire le
 GIF.
 
-## Première validation : source Inkscape
+## Phase 1 : idéation Inkscape uniquement
+
+Pour commencer une animation à partir de la pose idle approuvée :
+
+```bash
+bash scripts/pipeline/start_animation_ideation.sh slide
+```
+
+Cette commande crée un SVG de travail séparé et son PNG de revue sous
+`build/inkscape_character/ideation/slide/`. Il faut ensuite modifier uniquement
+ce SVG et régénérer son aperçu avec Inkscape CLI. Ne lancez pas Godot avant
+validation explicite de la ou des poses puis du GIF vectoriel.
+
+Pour vérifier l’export complet de la source :
 
 ```bash
 bash scripts/pipeline/smoke_test.sh --export-only
@@ -81,24 +98,33 @@ l’interpolation et les transformations squelettiques. Il ne valide toutefois
 pas encore l’import des textures, le filtrage, le renderer ni l’exécution réelle
 dans Godot. La capture Godot reste donc la validation de fidélité finale.
 
-Pour l’idle de combat validé, le laboratoire de fidélité se trouve dans :
+Après validation explicite du GIF vectoriel, le laboratoire générique de
+fidélité se trouve dans :
 
 ```text
-scenes/dev/stickman_combat_idle_lab.tscn
+scenes/dev/stickman_animation_lab.tscn
 ```
 
-Son rig lit directement le même fichier `idle_combat.animation.json` que le
-prévisualiseur SVG. La validation headless attend le marqueur :
+Son rig lit directement le même fichier `.animation.json` que le prévisualiseur
+SVG. Le parcours complet de fidélité se lance avec :
 
-```text
-BTGAME_GODOT_COMBAT_IDLE_OK
+```bash
+bash scripts/pipeline/godot_animation_fidelity.sh \
+  assets/characters/stickman_v001/animations/<animation>.animation.json
 ```
+
+La validation attend les marqueurs
+`BTGAME_GODOT_KEYFRAMED_ANIMATION_OK`,
+`BTGAME_GODOT_ANIMATION_CAPTURE_OK`, puis `BTGAME_GIF_OK`.
 
 Le GIF capturé par Godot est conservé sous :
 
 ```text
-assets/generated/characters/stickman_v001/combat/previews/idle_combat_godot.gif
+assets/generated/characters/stickman_v001/combat/previews/<animation>_godot.gif
 ```
+
+L’ancien chemin `scenes/dev/stickman_combat_idle_lab.tscn` est conservé comme
+alias de compatibilité pour l’idle déjà validé.
 
 ## Validation du rig
 
@@ -155,22 +181,21 @@ boxes variables.
 
 Pour une demande telle que :
 
-> Fais-moi un stickman simple, en pose idle, avec une seule animation marche.
+> Je veux faire de l’idéation sur une nouvelle animation : la glissade.
 
 la boucle attendue est :
 
-1. générer une nouvelle version du SVG et de son manifeste ;
-2. produire et présenter la pose Inkscape pour validation ;
-3. après validation de la pose, créer le `.preview_rig.json` et le fichier
-   `.animation.json` ;
-4. lancer `preview_animation.sh`, présenter le GIF vectoriel et itérer sans
-   Godot jusqu’à validation du mouvement ;
-5. après validation du mouvement, lancer le rig Godot isolé et produire le GIF
-   de fidélité ;
-6. après validation de fidélité, ouvrir
-   `scenes/dev/inkscape_character_lab.tscn` dans Godot ;
-7. ne remplacer le renderer du joueur ou des ennemis qu’après validation
-   explicite.
+1. réutiliser le SVG idle, les groupes Near/Far et les pivots approuvés ;
+2. créer un brouillon avec `start_animation_ideation.sh`, produire et présenter
+   les poses Inkscape, sans lancer Godot ;
+3. attendre la validation explicite des poses ;
+4. créer le `.animation.json`, lancer `preview_animation.sh`, présenter le GIF
+   vectoriel et itérer sans Godot ;
+5. attendre la validation explicite du GIF vectoriel ;
+6. lancer `godot_animation_fidelity.sh` et présenter le GIF Godot isolé ;
+7. attendre la validation explicite du résultat Godot ;
+8. ne remplacer le renderer du joueur ou des ennemis que sur demande explicite
+   d’intégration.
 
 Le renderer générique se trouve dans
 `scripts/player/cutout_character_renderer.gd`. Il réutilise le rig et les poses
