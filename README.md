@@ -30,6 +30,7 @@ The game contains no AI model at runtime. Claude Code, Codex, and image-generati
 | [Rig and pose controller](scripts/player/prototype_character_rig.gd) | Native `Skeleton2D`/`Bone2D` hierarchy and named animation states |
 | [Procedural renderer](scripts/player/prototype_character_renderer.gd) | Temporary body renderer deliberately separated from rig and gameplay logic |
 | [Animation lab](scenes/dev/character_animation_lab.tscn) | Side-by-side visual validation of eight character states |
+| [Inkscape pipeline](scripts/pipeline/pipeline_smoke_test.md) | Structured SVG export, cut-out rig validation, slow-motion check, and review GIF |
 
 ## Current state
 
@@ -40,6 +41,7 @@ The game contains no AI model at runtime. Claude Code, Codex, and image-generati
 - A bounded camera that follows the player through the level
 - A native articulated character rig with idle, walk, jump, fall, melee, dodge, archery, and bullet-time poses
 - A replaceable procedural character renderer
+- An automated Inkscape CLI → Godot `Skeleton2D` cut-out proof of concept
 - A nine-zone tutorial layout used as a spatial and design scaffold
 - A standalone Python renderer for faster visual iteration outside Godot
 
@@ -76,7 +78,8 @@ This allows the temporary renderer to be replaced by cut-out art without changin
 ### Requirements
 
 - [Godot Engine 4.7](https://godotengine.org/)
-- Python 3 with Pillow only if you want to use the optional offline renderer
+- [Inkscape 1.4](https://inkscape.org/) for the automated cut-out asset pipeline
+- Python 3 with Pillow for GIF generation and the optional offline renderer
 
 ### Start the prototype
 
@@ -101,6 +104,21 @@ Open and run:
 scenes/dev/character_animation_lab.tscn
 ```
 
+### Test the Inkscape cut-out pipeline
+
+From Git Bash:
+
+```shell
+bash scripts/pipeline/setup_local.sh
+bash scripts/pipeline/smoke_test.sh --export-only
+bash scripts/pipeline/smoke_test.sh --capture-gif
+```
+
+The first command produces an Inkscape-source preview for human review. The
+second path imports the separated parts into the native Godot rig, validates
+the walk animation at slow speed, and produces a GIF. Production player and
+enemy scenes remain unchanged until that isolated result is accepted.
+
 To render the current idle character without starting Godot:
 
 ```shell
@@ -110,7 +128,7 @@ python tools/render_prototype_character.py
 ## Repository map
 
 ```text
-assets/    generated concepts, retained source art, and comparison renders
+assets/    generated concepts, Inkscape character sources, exports, and comparison renders
 scenes/    main, level, player, environment, and development scenes
 scripts/   gameplay, camera, environment, rig, and renderer code
 tools/     offline visual-iteration utilities

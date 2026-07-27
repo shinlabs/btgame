@@ -2,6 +2,7 @@
 # Ce fichier peut être versionné. Le fichier réel .btgame-tools.local ne doit pas l'être.
 
 export INKSCAPE_BIN='inkscape.com'
-export BLENDER_BIN='blender'
 export GODOT_BIN='Godot_v4.7-stable_win64_console.exe'
-export GIT_BIN='git'
+# Optionnel : Python 3 avec Pillow. Si absent, la pipeline essaie le Python
+# distribué avec Inkscape, puis `python3` et `python`.
+# export PYTHON_BIN='python'

@@ -11,3 +11,5 @@
 .claude/.elevated-permissions
 .btgame-tools.local
 build/
+__pycache__/
+*.pyc
