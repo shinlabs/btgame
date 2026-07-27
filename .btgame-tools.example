@@ -1,0 +1,7 @@
+# Configuration locale du pipeline d'assets.
+# Ce fichier peut être versionné. Le fichier réel .btgame-tools.local ne doit pas l'être.
+
+export INKSCAPE_BIN='inkscape.com'
+export BLENDER_BIN='blender'
+export GODOT_BIN='Godot_v4.7-stable_win64_console.exe'
+export GIT_BIN='git'

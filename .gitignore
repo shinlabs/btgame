@@ -9,3 +9,5 @@
 # Machine-local Claude Code configuration and hook state
 .claude/settings.local.json
 .claude/.elevated-permissions
+.btgame-tools.local
+build/

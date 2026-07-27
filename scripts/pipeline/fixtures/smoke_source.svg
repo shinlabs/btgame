@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="320"
+     height="320"
+     viewBox="0 0 320 320">
+  <title>BTGame pipeline smoke-test mannequin</title>
+  <g id="CHR_SmokeMannequin">
+    <circle id="CHR_Head" cx="160" cy="62" r="38" fill="#9aa9b8"/>
+    <rect id="CHR_Torso" x="105" y="105" width="110" height="105" rx="16" fill="#657789"/>
+    <rect id="CHR_Pelvis" x="118" y="220" width="84" height="48" rx="10" fill="#48596a"/>
+  </g>
+</svg>
