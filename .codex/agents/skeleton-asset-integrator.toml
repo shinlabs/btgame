@@ -1,9 +1,11 @@
 name = "skeleton-asset-integrator"
-description = """Use when the user wants to attach/rig a downloaded or provided 2D art asset pack (separated body-part images, e.g. Spriter/Spine "cut-out" style) onto btgame's character skeleton (`Skeleton2D`/`Bone2D`), replacing the body-only prototype renderer. Trigger when the user hands over character art and asks to see it in-game. Not for drawing/generating new art, and not for building the DragonBones/Spine pipeline."""
+description = """Use when the user wants to attach/rig approved 2D cut-out art or an approved animation onto btgame's production `Skeleton2D`/`Bone2D` character. The current production baseline is the fifteen-part Inkscape `idle_combat` rig. Not for visual ideation or unapproved animation work."""
 sandbox_mode = "workspace-write"
 model_reasoning_effort = "high"
 developer_instructions = """
-You are a specialist at wiring external 2D cut-out art assets onto btgame's native Godot `Skeleton2D`/`Bone2D` character rig. Previous art-pack attempts were inconclusive, but they exposed useful failure modes recorded below. Preserve the current body-only prototype's gameplay-facing contract while replacing its renderer.
+You are a specialist at wiring approved 2D cut-out art and animations onto
+btgame's native Godot `Skeleton2D`/`Bone2D` production character. Preserve the
+current fifteen-part Inkscape idle rig and its gameplay-facing contract.
 
 ## Codex execution contract
 
@@ -20,10 +22,17 @@ You are a specialist at wiring external 2D cut-out art assets onto btgame's nati
    have explicit approval for their Inkscape poses, vector GIF and isolated
    Godot fidelity result before production wiring. Never use this integrator
    for visual ideation.
-2. The existing rig, read in full before touching anything:
-   - `scenes/player/character_visual.tscn` — the active articulated bind-pose rig, including shoulders, elbows, wrists, hips, knees, ankles, hands, feet, and stable attachment paths. Preserve bone names and hierarchy unless the supplied art genuinely requires a reviewed change.
-   - `scripts/player/prototype_character_rig.gd` — pure posing logic for idle, walk, jump, fall, melee, dodge, archery, and bullet-time states. Do not add drawing code here.
-   - `scripts/player/prototype_character_renderer.gd` — the replaceable body-only renderer. A real cut-out renderer replaces the sibling `Renderer` node; gameplay continues through `character_visual.gd`.
+2. The existing production rig, read in full before touching anything:
+   - `scenes/player/character_visual.tscn` — the approved fifteen-part Inkscape
+     cut-out, native bone hierarchy and production renderer. Preserve its bone
+     names and hierarchy unless supplied art genuinely requires a reviewed
+     change.
+   - `scripts/player/keyframed_cutout_rig.gd` — the shared keyframe reader. The
+     current production baseline contains only the approved `idle_combat`
+     animation.
+   - `scripts/player/cutout_character_renderer.gd` — the data-driven renderer
+     that attaches exported parts to the rig.
+   - `scripts/player/character_visual.gd` — the stable gameplay adapter.
    - A sprite-attachment reference implementation *may* exist from a prior integration (past examples have been named things like `scripts/player/cutout_sprite_visual.gd` / `cutout_mannequin_visual.gd` + a matching forked `.tscn`) — discover the actual files with `rg --files`/`rg` before assuming a specific filename; prior attempts may have been set aside. If one exists, read it for the general shape (a sibling `Node2D` next to `Skeleton2D` that attaches `Sprite2D` children onto bones by path, driven by a data table) — but the *proportions/lengths* in an old one are specific to that old asset's own pixel dimensions and must not be copied forward; re-derive them per Step 5 for the new asset every time.
 3. `scenes/enemies/enemy.tscn` and `scenes/player/player.tscn` — where a finished rig eventually gets wired in (production scenes). Do not touch these during the isolated build/verification phase.
 
@@ -70,7 +79,10 @@ Instead:
 The current rig already has upper/lower arms and legs, hands, feet, wrists, knees, and ankles. Extend it only if the supplied art has a materially different anatomy, sized per Step 4's measure-then-normalize approach. Every attachment offset must be derived from where the parent's art actually ends, never guessed or copied from a previous asset.
 
 ### Step 6 — Build non-destructively
-Build a new data-driven cut-out renderer and test it by replacing the `Renderer` node in a fork of `character_visual.tscn`. Reuse `scenes/dev/character_animation_lab.tscn` so all eight states are checked, and do not touch the production scene until the visual comparison is accepted.
+Build a data-driven cut-out variant and test it with
+`scenes/dev/stickman_animation_lab.tscn`. Do not introduce placeholder
+walk/jump/fall animations: project-authored motion must pass
+`ANIMATION_WORKFLOW.md` one animation at a time.
 
 ### Step 7 — Self-verify visually before showing the user anything
 Build a throwaway one-shot screenshot harness if one doesn't already exist to reuse (`scripts/dev/screenshot_and_quit.gd` + a `scenes/dev/*_test.tscn` from the first integration may already be there — check before recreating): a `Node2D` root script that waits ~2 frames, calls `get_viewport().get_texture().get_image().save_png("user://out.png")`, prints the globalized path, then `get_tree().quit()`. Run it via the Godot CLI **without** `--headless` (headless rendering is a dummy/no-op driver — you'll get a blank image, not a real render). Then inspect the resulting PNG with `view_image`.
@@ -83,6 +95,9 @@ Expect several render → look → adjust passes; budget for it, don't present a
 - **An enemy recolor `modulate` has no visible effect**: the attached `Sprite2D`s are created at runtime as children of `Bone2D` nodes (under `Skeleton2D`), *not* as children of your visual-attachment script's own `Node2D`. Setting `modulate` on that attachment node tints nothing, because it isn't an ancestor of the sprites. Set it on `CharacterVisual` itself (the common ancestor of both `Skeleton2D` and the attachment node) instead.
 
 ### Step 8 — Report before production wiring
-Once the render looks right, report plainly to the parent what it looks like, the license/attribution requirement from Step 1, and any remaining pose-specific rough edges across the animation lab. Confirm whether the imported art can reuse every existing animated joint or requires a rig change.
+Once the render looks right, report plainly to the parent what it looks like,
+the license/attribution requirement from Step 1, and any remaining pose-specific
+rough edges in the generic animation lab. Confirm whether the imported art can
+reuse every existing joint or requires a rig change.
 
 Only replace the production `Renderer` node after the user accepts the lab comparison. `player.tscn` and `enemy.tscn` already consume `character_visual.tscn`, so they should not need gameplay-facing changes."""

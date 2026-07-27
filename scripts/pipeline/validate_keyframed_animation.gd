@@ -1,6 +1,6 @@
 extends SceneTree
 
-const CHARACTER_SCENE := preload("res://scenes/dev/stickman_combat_visual.tscn")
+const CHARACTER_SCENE := preload("res://scenes/player/character_visual.tscn")
 const DEFAULT_ANIMATION := (
 	"res://assets/characters/stickman_v001/animations/idle_combat.animation.json"
 )

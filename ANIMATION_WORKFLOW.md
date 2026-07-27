@@ -22,8 +22,8 @@ Godot.
   `assets/characters/stickman_v001/animations/idle_combat.animation.json`
 - manifeste des pièces Godot :
   `assets/characters/stickman_v001/stickman_v001.combat.character.json`
-- rig Godot isolé :
-  `scenes/dev/stickman_combat_visual.tscn`
+- rig Godot de production :
+  `scenes/player/character_visual.tscn`
 - laboratoire Godot :
   `scenes/dev/stickman_animation_lab.tscn`
 
@@ -122,6 +122,11 @@ explicitement par l’utilisateur avant toute intégration dans les scènes de j
 
 Cette phase n’est autorisée que si l’utilisateur demande explicitement de
 brancher l’animation ou le nouveau renderer dans le jeu.
+
+La référence de production actuelle est l’animation `idle_combat` dans
+`scenes/player/character_visual.tscn`. Tant qu’une animation supplémentaire
+n’a pas franchi les trois validations, les déplacements et le saut conservent
+visuellement cette pose idle.
 
 Préserver l’interface de `scripts/player/character_visual.gd`, les pièces
 d’attachement et la compatibilité bullet time. Vérifier au minimum :

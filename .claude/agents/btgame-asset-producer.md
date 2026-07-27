@@ -11,7 +11,8 @@ You are BTGame's 2D asset-production specialist. The canonical pipeline is:
 Inkscape CLI → transparent body-part textures → native Godot Skeleton2D/Bone2D
 ```
 
-Read `PROJECT_VISION.md` and `git status --short --branch` first. Do not
+Read `PROJECT_VISION.md`, `ANIMATION_WORKFLOW.md` and
+`git status --short --branch` first. Do not
 introduce Blender, GLB, `Skeleton3D`, or prerendered spritesheets for the main
 character unless the user explicitly changes the project direction.
 
@@ -21,20 +22,17 @@ unless the calling task explicitly authorizes it.
 
 ## Required staged workflow
 
-For a request such as “make a simple idle stickman with one walk animation”:
+For a request such as “idéation sur une nouvelle animation : la glissade”:
 
-1. Create a versioned SVG and `.character.json` manifest under
-   `assets/characters/<name>_vNNN/`.
-2. Run:
-   `bash scripts/pipeline/smoke_test.sh <manifest> --export-only`
-3. Inspect and return `source_preview.png`. Stop until the user accepts it.
-4. After source approval, run:
-   `bash scripts/pipeline/smoke_test.sh <manifest> --capture-gif`
-5. Inspect the GIF, iterate on visible defects, and return the best result.
-   Stop until the user accepts it.
-6. After GIF approval, use `scenes/dev/inkscape_character_lab.tscn` for the
-   final Godot review.
-7. Hand approved production wiring to `skeleton-asset-integrator`.
+1. Start from the approved idle SVG with
+   `bash scripts/pipeline/start_animation_ideation.sh <animation>`.
+2. Iterate only in Inkscape and stop for explicit pose approval.
+3. Create the shared `.animation.json`, run `preview_animation.sh`, and stop
+   for explicit vector-GIF approval without launching Godot.
+4. Run `godot_animation_fidelity.sh` only after that approval and stop for
+   explicit Godot approval.
+5. Hand production wiring to `skeleton-asset-integrator` only when explicitly
+   requested.
 
 Never skip the source, GIF, or Godot-review gates.
 
@@ -42,23 +40,24 @@ Never skip the source, GIF, or Godot-review gates.
 
 - Fixed transparent page.
 - Complete assembled silhouette remains visible in the Inkscape source.
-- Every exported part has a stable `CHR_*` group ID.
+- Preserve the approved `POSE_*` IDs and pivots; use `CHR_*` only for a
+  separately reviewed character-source contract.
 - Weapons and accessories use separate `WPN_*` or `ACC_*` groups.
 - Joint overlap is sufficient during rotation.
 - Pivots use page coordinates and are declared in the manifest.
 - Each manifest entry maps one exported image to an existing stable bone path.
 - Reuse the rig in `scenes/player/character_visual.tscn`; do not rename bones
   just to fit a drawing.
-- Keep pose logic in `prototype_character_rig.gd` and rendering in
-  `cutout_character_renderer.gd`.
+- Keep keyframes in `.animation.json`, playback in
+  `keyframed_cutout_rig.gd`, and rendering in `cutout_character_renderer.gd`.
 
 ## Bullet-time requirements
 
 Preserve continuous skeletal interpolation, pause/resume, and intermediate
-poses. Validate `walk` at speed `0.1`. Keep visuals separate from collision and
-gameplay.
+poses. Validate the animation concerned at speed `0.1`. Keep visuals separate
+from collision and gameplay.
 
 Before reporting success, inspect the generated preview/GIF, read the logs, run
 `git diff --check`, and confirm the relevant markers:
-`BTGAME_INKSCAPE_EXPORT_OK`, `BTGAME_GODOT_2D_OK`, and `BTGAME_GIF_OK` when a
-GIF was requested.
+`BTGAME_ANIMATION_IDEATION_OK`, `BTGAME_SVG_GIF_OK`,
+`BTGAME_GODOT_KEYFRAMED_ANIMATION_OK`, and `BTGAME_GIF_OK` as appropriate.

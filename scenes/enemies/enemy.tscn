@@ -14,7 +14,4 @@ position = Vector2(0, -45)
 shape = SubResource("RectangleShape2D_1")
 
 [node name="CharacterVisual" parent="." instance=ExtResource("2")]
-
-[node name="Renderer" parent="CharacterVisual" index="1"]
-body_color = Color(0.62, 0.58, 0.55, 1)
-rear_limb_color = Color(0.32, 0.3, 0.28, 1)
+modulate = Color(0.72, 0.67, 0.62, 1)

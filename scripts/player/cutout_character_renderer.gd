@@ -4,7 +4,9 @@ extends Node2D
 ## Loads Inkscape-exported body-part textures and attaches each part to the
 ## existing native Skeleton2D. Gameplay and pose logic stay unchanged.
 
-@export_file("*.json") var manifest_path: String = "res://assets/characters/stickman_v001/stickman_v001.character.json"
+@export_file("*.json") var manifest_path: String = (
+	"res://assets/characters/stickman_v001/stickman_v001.combat.character.json"
+)
 @export_node_path("Skeleton2D") var skeleton_path: NodePath = NodePath("../Rig")
 
 var load_errors: PackedStringArray = []

@@ -11,11 +11,11 @@ Automatiser la production d’un personnage cut-out sans Blender :
 1. conserver un SVG Inkscape éditable et vérifiable ;
 2. prévisualiser les animations avec des transformations hiérarchiques
    compatibles `Bone2D`, sans lancer Godot ;
-3. exporter chaque groupe `CHR_*` avec Inkscape en ligne de commande ;
+3. exporter chaque groupe `POSE_*` avec Inkscape en ligne de commande ;
 4. associer chaque pièce à un `Bone2D` et à un pivot via un manifeste JSON ;
 5. importer les textures dans Godot ;
 6. les attacher au `Skeleton2D` existant ;
-7. vérifier une animation à vitesse ralentie ;
+7. vérifier l’idle dans le personnage de production ;
 8. produire, sur demande, un GIF de fidélité capturé depuis Godot.
 
 Le SVG et le manifeste sont les sources. Les PNG et GIF sous
@@ -132,14 +132,16 @@ alias de compatibilité pour l’idle déjà validé.
 bash scripts/pipeline/smoke_test.sh
 ```
 
-Ces commandes utilisent par défaut le personnage de référence :
+Cette commande utilise le personnage idle approuvé :
 
 ```text
-assets/characters/stickman_v001/stickman_v001.character.json
+assets/characters/stickman_v001/stickman_v001.combat.character.json
 ```
 
-Elle valide l’export CLI, l’import Godot, les quinze pièces, le rig natif et
-l’animation `walk` à une vitesse de `0.1`.
+Elle valide l’export CLI, l’import Godot, les quinze pièces, le rig natif,
+l’intégration dans `scenes/player/character_visual.tscn`, les déplacements
+gauche/droite et le saut. Le visuel doit rester en `idle` pendant les trois
+actions.
 
 ## Validation avec GIF
 
@@ -147,24 +149,18 @@ l’animation `walk` à une vitesse de `0.1`.
 bash scripts/pipeline/smoke_test.sh --capture-gif
 ```
 
-Le GIF est écrit à l’emplacement `animation_preview` du manifeste :
+Le GIF idle Godot est écrit à l’emplacement :
 
 ```text
-assets/generated/characters/stickman_v001/previews/walk.gif
+assets/generated/characters/stickman_v001/combat/previews/idle_combat_godot.gif
 ```
 
 La capture ouvre brièvement une fenêtre Godot, car le rendu graphique réel
 n’est pas disponible avec le mode `--headless`.
 
-## Tester un autre personnage
+## Contrat du manifeste
 
-```bash
-bash scripts/pipeline/smoke_test.sh \
-  assets/characters/my_character_v001/my_character_v001.character.json \
-  --capture-gif
-```
-
-Le manifeste doit fournir :
+Le manifeste idle doit fournir :
 
 - le SVG source ;
 - le dossier de sortie ;
@@ -198,8 +194,8 @@ la boucle attendue est :
    d’intégration.
 
 Le renderer générique se trouve dans
-`scripts/player/cutout_character_renderer.gd`. Il réutilise le rig et les poses
-de `prototype_character_rig.gd`.
+`scripts/player/cutout_character_renderer.gd`. En production, il suit le rig
+keyframé de `scripts/player/keyframed_cutout_rig.gd`.
 
 ## Résultats et logs
 

@@ -24,18 +24,28 @@ This document is the canonical, evolving statement of the game vision for btgame
 - Character/enemy animation: **decided against DragonBones** (investigated and found to be in a rebrand/uncertain-maintenance state as "LoongBones", mixed community reports on compatibility). The intended direction is a native Godot rig using `Skeleton2D`/`Bone2D`, avoiding an external rigging tool and import/export bridge.
 - Production-art workflow: a structured SVG remains editable in Inkscape; Inkscape CLI exports named transparent body parts; a versioned manifest maps each part and pivot onto the native Godot bones. Blender/GLB is retained only as an archived proof of concept on the `poc-blender` branch, not as the active character pipeline.
 - `ANIMATION_WORKFLOW.md` is mandatory for every new character animation, including work resumed in a new conversation. Visual ideation stays exclusively in Inkscape until the key poses are explicitly approved; motion is then reviewed as a vector GIF generated from the shared rig and keyframes. Godot must not be launched before that GIF is explicitly approved.
-- Current proven baseline: the player and enemies use a native, fully articulated prototype rig in `scenes/player/character_visual.tscn`. It includes shoulders, elbows, wrists, hips, knees, and ankles, and supports readable idle, walk, jump, fall, melee, dodge, archery, and bullet-time poses.
-- Prototype responsibilities are deliberately split: `scripts/player/prototype_character_rig.gd` owns bones and poses, while `scripts/player/prototype_character_renderer.gd` draws a deliberately simple body-only mannequin. The renderer has no clothing, accessories, weapons, or effects; only the rear arm and rear leg use a second color for depth. `scenes/dev/character_animation_lab.tscn` displays all supported states together for rapid visual tuning.
-- Several cut-out character integration tests were attempted with separated PNG body parts, but none was conclusive. Those experimental scripts, scenes, and generated parts were removed; no cut-out renderer should currently be considered validated or part of the active codebase.
-- The stable swap seam is `scripts/player/character_visual.gd`, which exposes `play()`, `face()`, animation-speed control, and named attachment lookup to gameplay. Real cut-out art can replace the `Renderer` node while keeping the prototype rig and poses; a completely different production rig can replace both `Rig` and `Renderer` behind the same adapter.
+- Current production baseline: the player and enemies instantiate the approved
+  fifteen-part Inkscape cut-out through
+  `scenes/player/character_visual.tscn`. Its native
+  `Skeleton2D`/`Bone2D` rig reads `idle_combat.animation.json`; the former
+  procedural mannequin and its rejected walk/jump/fall/combat poses have been
+  removed.
+- Locomotion and rendering are deliberately independent. The player can move
+  left, move right and jump, but until a new animation passes the canonical
+  review workflow the visual remains in the approved idle animation throughout
+  those actions.
+- The stable gameplay seam remains `scripts/player/character_visual.gd`, which
+  exposes `play()`, `face()`, animation-speed control and named attachments.
+  Future approved animations extend the shared keyframed rig without rewriting
+  movement, collisions or gameplay.
 - Current asset milestone: the combat-ready idle pose, its fast vector GIF,
   and its isolated Godot fidelity result have all been explicitly approved.
   Its fifteen parts, Near/Far convention, pivots, preview rig and shared
   keyframe JSON are the reference for later animations such as running,
-  jumping and sliding. The production player/enemy renderer has not been
-  replaced. The `btgame-asset-producer` owns the staged review workflow; the
-  `skeleton-asset-integrator` wires fully approved art into production only
-  after an explicit integration request.
+  jumping and sliding. This idle renderer is now wired into the production
+  player and enemies. The `btgame-asset-producer` owns the staged review
+  workflow; the `skeleton-asset-integrator` wires later fully approved
+  animations into production only after an explicit integration request.
 
 ## Phase details
 

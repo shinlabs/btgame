@@ -1,6 +1,6 @@
 extends Node2D
 
-const CHARACTER_SCENE := preload("res://scenes/dev/stickman_combat_visual.tscn")
+const CHARACTER_SCENE := preload("res://scenes/player/character_visual.tscn")
 const CAPTURE_RECT := Rect2i(390, 120, 500, 500)
 const DEFAULT_ANIMATION := (
 	"res://assets/characters/stickman_v001/animations/idle_combat.animation.json"
@@ -17,7 +17,7 @@ var _visual: CharacterVisual
 func _ready() -> void:
 	_read_arguments()
 	_visual = CHARACTER_SCENE.instantiate() as CharacterVisual
-	_visual.position = Vector2(626.0, 370.0)
+	_visual.position = Vector2(640.0, 520.0)
 	_visual.scale = Vector2.ONE * 2.0
 	add_child(_visual)
 
