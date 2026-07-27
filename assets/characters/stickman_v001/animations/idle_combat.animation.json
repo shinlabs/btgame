@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": "idle_combat",
+  "rig": "assets/characters/stickman_v001/stickman_v001.preview_rig.json",
+  "fps": 24,
+  "duration_seconds": 1.5,
+  "loop": true,
+  "output_gif": "assets/generated/characters/stickman_v001/previews/idle_combat.gif",
+  "tracks": {
+    "Spine": [
+      {"time": 0.0, "rotation_degrees": 0.0, "translation": [0.0, 0.0]},
+      {"time": 0.25, "rotation_degrees": 0.7, "translation": [0.0, -1.2]},
+      {"time": 0.5, "rotation_degrees": 0.0, "translation": [0.0, 0.0]},
+      {"time": 0.75, "rotation_degrees": -0.5, "translation": [0.0, 0.8]},
+      {"time": 1.0, "rotation_degrees": 0.0, "translation": [0.0, 0.0]}
+    ],
+    "Head": [
+      {"time": 0.0, "rotation_degrees": 0.0, "translation": [0.0, 0.0]},
+      {"time": 0.25, "rotation_degrees": -0.5, "translation": [0.0, 0.0]},
+      {"time": 0.5, "rotation_degrees": 0.0, "translation": [0.0, 0.0]},
+      {"time": 0.75, "rotation_degrees": 0.35, "translation": [0.0, 0.0]},
+      {"time": 1.0, "rotation_degrees": 0.0, "translation": [0.0, 0.0]}
+    ],
+    "ArmFarUpper": [
+      {"time": 0.0, "rotation_degrees": 0.0, "translation": [0.0, 0.0]},
+      {"time": 0.25, "rotation_degrees": 0.8, "translation": [0.0, 0.0]},
+      {"time": 0.5, "rotation_degrees": 0.0, "translation": [0.0, 0.0]},
+      {"time": 0.75, "rotation_degrees": -0.6, "translation": [0.0, 0.0]},
+      {"time": 1.0, "rotation_degrees": 0.0, "translation": [0.0, 0.0]}
+    ],
+    "ArmNearUpper": [
+      {"time": 0.0, "rotation_degrees": 0.0, "translation": [0.0, 0.0]},
+      {"time": 0.25, "rotation_degrees": -0.45, "translation": [0.0, 0.0]},
+      {"time": 0.5, "rotation_degrees": 0.0, "translation": [0.0, 0.0]},
+      {"time": 0.75, "rotation_degrees": 0.35, "translation": [0.0, 0.0]},
+      {"time": 1.0, "rotation_degrees": 0.0, "translation": [0.0, 0.0]}
+    ],
+    "ArmNearFore": [
+      {"time": 0.0, "rotation_degrees": 0.0, "translation": [0.0, 0.0]},
+      {"time": 0.25, "rotation_degrees": 0.35, "translation": [0.0, 0.0]},
+      {"time": 0.5, "rotation_degrees": 0.0, "translation": [0.0, 0.0]},
+      {"time": 0.75, "rotation_degrees": -0.25, "translation": [0.0, 0.0]},
+      {"time": 1.0, "rotation_degrees": 0.0, "translation": [0.0, 0.0]}
+    ]
+  }
+}

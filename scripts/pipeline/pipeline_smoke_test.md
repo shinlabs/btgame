@@ -5,12 +5,14 @@
 Automatiser la production d’un personnage cut-out sans Blender :
 
 1. conserver un SVG Inkscape éditable et vérifiable ;
-2. exporter chaque groupe `CHR_*` avec Inkscape en ligne de commande ;
-3. associer chaque pièce à un `Bone2D` et à un pivot via un manifeste JSON ;
-4. importer les textures dans Godot ;
-5. les attacher au `Skeleton2D` existant ;
-6. vérifier une animation à vitesse ralentie ;
-7. produire, sur demande, un GIF capturé depuis Godot.
+2. prévisualiser les animations avec des transformations hiérarchiques
+   compatibles `Bone2D`, sans lancer Godot ;
+3. exporter chaque groupe `CHR_*` avec Inkscape en ligne de commande ;
+4. associer chaque pièce à un `Bone2D` et à un pivot via un manifeste JSON ;
+5. importer les textures dans Godot ;
+6. les attacher au `Skeleton2D` existant ;
+7. vérifier une animation à vitesse ralentie ;
+8. produire, sur demande, un GIF de fidélité capturé depuis Godot.
 
 Le SVG et le manifeste sont les sources. Les PNG et GIF sous
 `assets/generated/characters/` sont des sorties déterministes.
@@ -38,6 +40,46 @@ bash scripts/pipeline/smoke_test.sh --export-only
 Cette commande vérifie les IDs, exporte l’aperçu complet et les pièces, mais ne
 lance pas encore Godot. Elle permet de présenter `source_preview.png` avant de
 travailler sur l’animation.
+
+## Itération rapide de l’animation
+
+Une fois la pose Inkscape validée, générer le GIF vectoriel sans lancer Godot :
+
+```bash
+bash scripts/pipeline/preview_animation.sh \
+  assets/characters/stickman_v001/animations/idle_combat.animation.json
+```
+
+Le prévisualiseur :
+
+- lit le SVG validé et son fichier `.preview_rig.json` ;
+- applique des rotations et translations hiérarchiques autour des mêmes pivots
+  que les futurs `Bone2D` ;
+- place toutes les images dans un sprite sheet SVG temporaire ;
+- appelle Inkscape une seule fois ;
+- découpe le PNG obtenu et assemble le GIF avec Pillow.
+
+Les fichiers temporaires sont écrits sous :
+
+```text
+build/inkscape_character/animation_preview/<animation>/
+```
+
+Le GIF de revue versionnable est écrit à l’emplacement `output_gif` du fichier
+d’animation. Pour le stickman :
+
+```text
+assets/generated/characters/stickman_v001/previews/idle_combat.gif
+```
+
+Les noms `Near` et `Far` décrivent uniquement la profondeur par rapport au
+joueur : `Near` est au premier plan et correspond aux chaînes `*Front*` du rig
+Godot actuel ; `Far` est derrière le corps et correspond aux chaînes `*Back*`.
+
+Ce GIF est très proche du futur résultat Godot pour la pose, les pivots,
+l’interpolation et les transformations squelettiques. Il ne valide toutefois
+pas encore l’import des textures, le filtrage, le renderer ni l’exécution réelle
+dans Godot. La capture Godot reste donc la validation de fidélité finale.
 
 ## Validation du rig
 
@@ -99,12 +141,16 @@ Pour une demande telle que :
 la boucle attendue est :
 
 1. générer une nouvelle version du SVG et de son manifeste ;
-2. exporter seulement la source Inkscape et présenter
-   `source_preview.png` pour validation ;
-3. après validation, lancer le rig isolé et présenter le GIF ;
-4. après validation du mouvement, ouvrir
+2. produire et présenter la pose Inkscape pour validation ;
+3. après validation de la pose, créer le `.preview_rig.json` et le fichier
+   `.animation.json` ;
+4. lancer `preview_animation.sh`, présenter le GIF vectoriel et itérer sans
+   Godot jusqu’à validation du mouvement ;
+5. après validation du mouvement, lancer le rig Godot isolé et produire le GIF
+   de fidélité ;
+6. après validation de fidélité, ouvrir
    `scenes/dev/inkscape_character_lab.tscn` dans Godot ;
-5. ne remplacer le renderer du joueur ou des ennemis qu’après validation
+7. ne remplacer le renderer du joueur ou des ennemis qu’après validation
    explicite.
 
 Le renderer générique se trouve dans

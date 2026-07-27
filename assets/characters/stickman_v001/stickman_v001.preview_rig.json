@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "name": "stickman_v001_preview_rig",
+  "source_svg": "assets/characters/stickman_v001/source/poses/stickman_v001_idle_combat.svg",
+  "canvas": {
+    "width": 320,
+    "height": 320
+  },
+  "bones": [
+    {
+      "name": "Root",
+      "parent": null,
+      "godot_bone": "Hips",
+      "pivot": [153.0, 199.0],
+      "parts": ["POSE_Pelvis"]
+    },
+    {
+      "name": "Spine",
+      "parent": "Root",
+      "godot_bone": "Hips/Spine",
+      "pivot": [153.0, 199.0],
+      "parts": ["POSE_Torso"]
+    },
+    {
+      "name": "Head",
+      "parent": "Spine",
+      "godot_bone": "Hips/Spine/Head",
+      "pivot": [164.0, 141.0],
+      "parts": ["POSE_Head"]
+    },
+    {
+      "name": "LegFarUpper",
+      "parent": "Root",
+      "godot_bone": "Hips/LegBackUpper",
+      "pivot": [160.0, 199.0],
+      "parts": ["POSE_LegFarUpper"]
+    },
+    {
+      "name": "LegFarLower",
+      "parent": "LegFarUpper",
+      "godot_bone": "Hips/LegBackUpper/LegBackLower",
+      "pivot": [182.0, 230.0],
+      "parts": ["POSE_LegFarLower"]
+    },
+    {
+      "name": "FootFar",
+      "parent": "LegFarLower",
+      "godot_bone": "Hips/LegBackUpper/LegBackLower/FootBack",
+      "pivot": [178.0, 268.0],
+      "parts": ["POSE_FootFar"]
+    },
+    {
+      "name": "LegNearUpper",
+      "parent": "Root",
+      "godot_bone": "Hips/LegFrontUpper",
+      "pivot": [148.0, 197.0],
+      "parts": ["POSE_LegNearUpper"]
+    },
+    {
+      "name": "LegNearLower",
+      "parent": "LegNearUpper",
+      "godot_bone": "Hips/LegFrontUpper/LegFrontLower",
+      "pivot": [140.0, 231.0],
+      "parts": ["POSE_LegNearLower"]
+    },
+    {
+      "name": "FootNear",
+      "parent": "LegNearLower",
+      "godot_bone": "Hips/LegFrontUpper/LegFrontLower/FootFront",
+      "pivot": [124.0, 268.0],
+      "parts": ["POSE_FootNear"]
+    },
+    {
+      "name": "ArmFarUpper",
+      "parent": "Spine",
+      "godot_bone": "Hips/Spine/ArmBackUpper",
+      "pivot": [172.8, 148.6],
+      "parts": ["POSE_ArmFarUpper"]
+    },
+    {
+      "name": "ArmFarFore",
+      "parent": "ArmFarUpper",
+      "godot_bone": "Hips/Spine/ArmBackUpper/ArmBackFore",
+      "pivot": [179.8, 183.5],
+      "parts": ["POSE_ArmFarFore"]
+    },
+    {
+      "name": "HandFar",
+      "parent": "ArmFarFore",
+      "godot_bone": "Hips/Spine/ArmBackUpper/ArmBackFore/HandBack",
+      "pivot": [201.0, 201.8],
+      "parts": ["POSE_HandFar"]
+    },
+    {
+      "name": "ArmNearUpper",
+      "parent": "Spine",
+      "godot_bone": "Hips/Spine/ArmFrontUpper",
+      "pivot": [155.6, 147.4],
+      "parts": ["POSE_ArmNearUpper"]
+    },
+    {
+      "name": "ArmNearFore",
+      "parent": "ArmNearUpper",
+      "godot_bone": "Hips/Spine/ArmFrontUpper/ArmFrontFore",
+      "pivot": [156.2, 181.6],
+      "parts": ["POSE_ArmNearFore"]
+    },
+    {
+      "name": "HandNear",
+      "parent": "ArmNearFore",
+      "godot_bone": "Hips/Spine/ArmFrontUpper/ArmFrontFore/HandFront",
+      "pivot": [196.1, 159.1],
+      "parts": ["POSE_HandNear"]
+    }
+  ]
+}

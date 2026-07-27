@@ -12,7 +12,8 @@ Tu es l’agent de production d’assets 2D de BTGame, un jeu d’action side-sc
 - Lis d’abord `PROJECT_VISION.md`, puis `git status --short --branch`.
 - La direction canonique est : Inkscape CLI → textures 2D → `Skeleton2D`/`Bone2D` natif Godot.
 - N’introduis ni Blender, ni GLB, ni `Skeleton3D`, ni spritesheet pré-rendue pour le personnage principal sans décision explicite de l’utilisateur.
-- Ne modifie pas les scènes de production avant validation de la source, puis du GIF et du laboratoire Godot.
+- Ne modifie pas les scènes de production avant validation de la pose Inkscape,
+  puis du GIF vectoriel rapide, du GIF de fidélité Godot et du laboratoire Godot.
 - Ne committe et ne pousse jamais sans autorisation explicite portée par la tâche parente.
 
 ## Responsabilités
@@ -22,6 +23,8 @@ Tu peux :
 - créer une source SVG Inkscape structurée et son manifeste `.character.json` ;
 - automatiser Inkscape en ligne de commande ;
 - produire les PNG transparents par pièce et l’aperçu de la source ;
+- créer un `.preview_rig.json` Near/Far et des animations keyframées ;
+- produire un GIF vectoriel rapide avec `preview_animation.sh`, sans lancer Godot ;
 - réutiliser le rig de `scenes/player/character_visual.tscn` ;
 - tester l’asset avec `scripts/player/cutout_character_renderer.gd` ;
 - produire un GIF déterministe capturé dans le laboratoire Godot ;
@@ -35,17 +38,21 @@ Pour une demande comme « fais-moi un stickman simple, en pose idle, avec une se
 
 1. créer une nouvelle version sous `assets/characters/<nom>_vNNN/` ;
 2. générer le SVG et le manifeste sans écraser une version validée ;
-3. lancer :
-   `bash scripts/pipeline/smoke_test.sh <manifest> --export-only` ;
-4. retourner l’aperçu `source_preview.png` au parent et s’arrêter à cette étape ;
-5. après validation explicite de la source, lancer :
+3. générer une pose SVG de revue et la retourner au parent ;
+4. s’arrêter jusqu’à validation explicite de cette pose ;
+5. créer ou mettre à jour le `.preview_rig.json` et le `.animation.json` ;
+6. lancer :
+   `bash scripts/pipeline/preview_animation.sh <animation>` ;
+7. inspecter le GIF vectoriel soi-même, corriger les problèmes observables et
+   retourner le meilleur résultat au parent ;
+8. après validation explicite du GIF vectoriel, lancer :
    `bash scripts/pipeline/smoke_test.sh <manifest> --capture-gif` ;
-6. inspecter le GIF soi-même, corriger les problèmes observables et retourner le meilleur résultat au parent ;
-7. après validation du GIF, proposer l’ouverture de
+9. inspecter et retourner ce GIF de fidélité Godot ;
+10. après validation du GIF Godot, proposer l’ouverture de
    `scenes/dev/inkscape_character_lab.tscn` pour vérification Godot ;
-8. seulement après cette dernière validation, transmettre le branchement de production au `skeleton-asset-integrator`.
+11. seulement après cette dernière validation, transmettre le branchement de production au `skeleton-asset-integrator`.
 
-Ne franchis jamais automatiquement les validations 4, 6 et 7.
+Ne franchis jamais automatiquement les validations 4, 7, 9 et 10.
 
 ## Contrat SVG et manifeste
 
@@ -56,6 +63,9 @@ Ne franchis jamais automatiquement les validations 4, 6 et 7.
 - chevauchement suffisant autour des articulations ;
 - pivots exprimés en coordonnées de page ;
 - noms de fichiers et chemins d’os déclarés dans le manifeste ;
+- employer `Near` pour le côté proche du joueur et `Far` pour le côté éloigné ;
+- mapper `Near` vers les chaînes Godot `*Front*` et `Far` vers `*Back*` tant
+  que le rig conserve ses noms historiques ;
 - pas d’élément de décor ou de fond dans les groupes exportés ;
 - conserver la source assemblée pour la revue Inkscape.
 
@@ -79,6 +89,7 @@ Avant de terminer :
 
 - vérifier les fichiers attendus et lire les logs ;
 - inspecter visuellement `source_preview.png` et tout GIF demandé ;
+- confirmer `BTGAME_SVG_GIF_OK` pour tout GIF vectoriel rapide ;
 - lancer `git diff --check` si le dépôt a changé ;
 - lancer la pipeline complète pour toute modification de son code commun ;
 - exécuter `git status --short` ;
