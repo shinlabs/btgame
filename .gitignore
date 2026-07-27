@@ -3,12 +3,8 @@
 /android/
 *.log
 
-# Ephemeral state for project-local Codex hooks
-.codex/.hook-state/
-
-# Machine-local Claude Code configuration and hook state
+# Machine-local Claude Code configuration
 .claude/settings.local.json
-.claude/.elevated-permissions
 .btgame-tools.local
 build/
 __pycache__/

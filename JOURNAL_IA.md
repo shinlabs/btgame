@@ -157,33 +157,6 @@ The reviewer definition, vision document, and ground-loading fallback are versio
 
 Specialization improves context reuse, but usefulness depends on selective adoption and removing workflow components that do not earn their maintenance cost.
 
-## 2026-07-13 — Scoping permission elevation with lifecycle hooks
-
-### Context
-
-Repeated approval prompts were slowing selected local experiments, but making broad permission bypass a standing default would have weakened the project’s safety boundary.
-
-### How I used Claude Code
-
-Claude implemented a prefix-triggered hook flow that arms an elevation flag for one turn and clears it when processing stops. When the workflow was later ported to Codex, I explicitly asked whether the files had been adapted or merely copied. After an audit, the Codex version was rewritten around `PermissionRequest`, session and turn identifiers, state expiry, and cleanup.
-
-### My review and decision
-
-Activation remains a deliberate choice in the prompt. I reserve it for reviewed, low-risk work; production deployment, credential handling, and similarly sensitive actions remain excluded by my operating policy. The mechanism is convenience, not a substitute for reviewing the requested operation.
-
-### Verification
-
-The implementation can be inspected end to end: prompt matching arms state, approval checks the same session and turn, stale state is rejected, and the stop hook removes it.
-
-### Evidence
-
-- Commits: `b746b19`, `bd66787`
-- Files: [Codex hook configuration](.codex/hooks.json), [scoped state handling](.codex/hooks/elevate-state.mjs), [approval check](.codex/hooks/elevate-allow.mjs), [cleanup](.codex/hooks/elevate-clear.mjs)
-
-### Takeaway
-
-Permission automation should have an explicit trigger, narrow identity and lifetime checks, and an observable cleanup path.
-
 ## 2026-07-14 — Tuning movement through playtest feedback
 
 ### Context
