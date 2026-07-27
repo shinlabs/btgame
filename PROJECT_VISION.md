@@ -27,7 +27,14 @@ This document is the canonical, evolving statement of the game vision for btgame
 - Prototype responsibilities are deliberately split: `scripts/player/prototype_character_rig.gd` owns bones and poses, while `scripts/player/prototype_character_renderer.gd` draws a deliberately simple body-only mannequin. The renderer has no clothing, accessories, weapons, or effects; only the rear arm and rear leg use a second color for depth. `scenes/dev/character_animation_lab.tscn` displays all supported states together for rapid visual tuning.
 - Several cut-out character integration tests were attempted with separated PNG body parts, but none was conclusive. Those experimental scripts, scenes, and generated parts were removed; no cut-out renderer should currently be considered validated or part of the active codebase.
 - The stable swap seam is `scripts/player/character_visual.gd`, which exposes `play()`, `face()`, animation-speed control, and named attachment lookup to gameplay. Real cut-out art can replace the `Renderer` node while keeping the prototype rig and poses; a completely different production rig can replace both `Rig` and `Renderer` behind the same adapter.
-- Next asset milestone: validate the Inkscape source preview, then the isolated idle/walk cut-out rig and its slow-motion GIF, before replacing the prototype renderer. The `btgame-asset-producer` prepares and validates sources in the lab; the `skeleton-asset-integrator` wires approved art into production. Neither agent definition is proof that final-art integration has succeeded.
+- Current asset milestone: the combat-ready idle pose is approved as an
+  Inkscape SVG, its fast vector GIF is approved, and a technically validated
+  isolated Godot lab now renders the same fifteen parts on native
+  `Skeleton2D`/`Bone2D` nodes from the same keyframe JSON. The Godot fidelity
+  GIF still requires human review before the next animation is integrated.
+  The production player/enemy renderer has not been replaced. The
+  `btgame-asset-producer` prepares and validates sources in the lab; the
+  `skeleton-asset-integrator` wires approved art into production.
 
 ## Phase details
 

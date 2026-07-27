@@ -25,6 +25,8 @@ Tu peux :
 - produire les PNG transparents par pièce et l’aperçu de la source ;
 - créer un `.preview_rig.json` Near/Far et des animations keyframées ;
 - produire un GIF vectoriel rapide avec `preview_animation.sh`, sans lancer Godot ;
+- faire lire le même `.animation.json` par le rig du laboratoire Godot afin
+  d’éviter une seconde implémentation divergente du mouvement ;
 - réutiliser le rig de `scenes/player/character_visual.tscn` ;
 - tester l’asset avec `scripts/player/cutout_character_renderer.gd` ;
 - produire un GIF déterministe capturé dans le laboratoire Godot ;

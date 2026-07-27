@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "name": "stickman_v001_combat",
+  "display_name": "Stickman v001 — Combat",
+  "source_svg": "assets/characters/stickman_v001/source/poses/stickman_v001_idle_combat.svg",
+  "generated_root": "assets/generated/characters/stickman_v001/combat",
+  "source_preview": "source_preview.png",
+  "animation_preview": "previews/idle_combat_godot.gif",
+  "canvas": {
+    "width": 320,
+    "height": 320
+  },
+  "parts": [
+    {
+      "id": "POSE_LegFarUpper",
+      "file": "leg_far_upper.png",
+      "bone": "Hips/LegBackUpper",
+      "pivot": [160.0, 199.0],
+      "z_index": 1
+    },
+    {
+      "id": "POSE_LegFarLower",
+      "file": "leg_far_lower.png",
+      "bone": "Hips/LegBackUpper/LegBackLower",
+      "pivot": [182.0, 230.0],
+      "z_index": 1
+    },
+    {
+      "id": "POSE_FootFar",
+      "file": "foot_far.png",
+      "bone": "Hips/LegBackUpper/LegBackLower/FootBack",
+      "pivot": [178.0, 268.0],
+      "z_index": 1
+    },
+    {
+      "id": "POSE_ArmFarUpper",
+      "file": "arm_far_upper.png",
+      "bone": "Hips/Spine/ArmBackUpper",
+      "pivot": [172.8, 148.6],
+      "z_index": 2
+    },
+    {
+      "id": "POSE_ArmFarFore",
+      "file": "arm_far_fore.png",
+      "bone": "Hips/Spine/ArmBackUpper/ArmBackFore",
+      "pivot": [179.8, 183.5],
+      "z_index": 2
+    },
+    {
+      "id": "POSE_HandFar",
+      "file": "hand_far.png",
+      "bone": "Hips/Spine/ArmBackUpper/ArmBackFore/HandBack",
+      "pivot": [201.0, 201.8],
+      "z_index": 2
+    },
+    {
+      "id": "POSE_Pelvis",
+      "file": "pelvis.png",
+      "bone": "Hips",
+      "pivot": [153.0, 199.0],
+      "z_index": 3
+    },
+    {
+      "id": "POSE_Torso",
+      "file": "torso.png",
+      "bone": "Hips/Spine",
+      "pivot": [153.0, 199.0],
+      "z_index": 4
+    },
+    {
+      "id": "POSE_Head",
+      "file": "head.png",
+      "bone": "Hips/Spine/Head",
+      "pivot": [164.0, 141.0],
+      "z_index": 5
+    },
+    {
+      "id": "POSE_LegNearUpper",
+      "file": "leg_near_upper.png",
+      "bone": "Hips/LegFrontUpper",
+      "pivot": [148.0, 197.0],
+      "z_index": 6
+    },
+    {
+      "id": "POSE_LegNearLower",
+      "file": "leg_near_lower.png",
+      "bone": "Hips/LegFrontUpper/LegFrontLower",
+      "pivot": [140.0, 231.0],
+      "z_index": 6
+    },
+    {
+      "id": "POSE_FootNear",
+      "file": "foot_near.png",
+      "bone": "Hips/LegFrontUpper/LegFrontLower/FootFront",
+      "pivot": [124.0, 268.0],
+      "z_index": 6
+    },
+    {
+      "id": "POSE_ArmNearUpper",
+      "file": "arm_near_upper.png",
+      "bone": "Hips/Spine/ArmFrontUpper",
+      "pivot": [155.6, 147.4],
+      "z_index": 7
+    },
+    {
+      "id": "POSE_ArmNearFore",
+      "file": "arm_near_fore.png",
+      "bone": "Hips/Spine/ArmFrontUpper/ArmFrontFore",
+      "pivot": [156.2, 181.6],
+      "z_index": 7
+    },
+    {
+      "id": "POSE_HandNear",
+      "file": "hand_near.png",
+      "bone": "Hips/Spine/ArmFrontUpper/ArmFrontFore/HandFront",
+      "pivot": [196.1, 159.1],
+      "z_index": 7
+    }
+  ]
+}

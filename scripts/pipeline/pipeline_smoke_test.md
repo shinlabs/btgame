@@ -81,6 +81,25 @@ l’interpolation et les transformations squelettiques. Il ne valide toutefois
 pas encore l’import des textures, le filtrage, le renderer ni l’exécution réelle
 dans Godot. La capture Godot reste donc la validation de fidélité finale.
 
+Pour l’idle de combat validé, le laboratoire de fidélité se trouve dans :
+
+```text
+scenes/dev/stickman_combat_idle_lab.tscn
+```
+
+Son rig lit directement le même fichier `idle_combat.animation.json` que le
+prévisualiseur SVG. La validation headless attend le marqueur :
+
+```text
+BTGAME_GODOT_COMBAT_IDLE_OK
+```
+
+Le GIF capturé par Godot est conservé sous :
+
+```text
+assets/generated/characters/stickman_v001/combat/previews/idle_combat_godot.gif
+```
+
 ## Validation du rig
 
 ```bash
