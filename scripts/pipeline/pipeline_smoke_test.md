@@ -143,7 +143,8 @@ manifeste, le rig natif, les attaches déclaratives, l’intégration dans
 `scenes/player/character_visual.tscn`, les déplacements gauche/droite et le
 saut. Elle vérifie aussi que le joueur et l’ennemi possèdent des profils de
 collision et des scènes visuelles distincts. Le visuel doit rester en `idle`
-pendant les trois actions.
+pendant les déplacements au sol. Un saut déclenché sans déplacement horizontal
+doit activer `jump_idle`, puis revenir en `idle` dès l’atterrissage.
 
 ## Validation avec GIF
 

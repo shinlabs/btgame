@@ -9,6 +9,7 @@ source "$SCRIPT_DIR/lib.sh"
 CONFIG_FILE="$REPO_ROOT/.btgame-tools.local"
 MANIFEST_REL="assets/characters/stickman_v001/stickman_v001.combat.character.json"
 ANIMATION_REL="assets/characters/stickman_v001/animations/idle_combat.animation.json"
+JUMP_ANIMATION_REL="assets/characters/stickman_v001/animations/jump_idle.animation.json"
 CAPTURE_GIF=false
 EXPORT_ONLY=false
 
@@ -33,6 +34,7 @@ REPORT_FILE="$RUN_DIR/pipeline_report.txt"
 require_file "$CONFIG_FILE"
 require_file "$REPO_ROOT/$MANIFEST_REL"
 require_file "$REPO_ROOT/$ANIMATION_REL"
+require_file "$REPO_ROOT/$JUMP_ANIMATION_REL"
 require_file "$SCRIPT_DIR/export_inkscape_character.py"
 
 source "$CONFIG_FILE"
@@ -101,9 +103,19 @@ run_logged \
 grep -q "BTGAME_GODOT_KEYFRAMED_ANIMATION_OK" "$LOG_DIR/godot_keyframes.log" \
     || fail "Le rig idle n’a pas émis son marqueur de succès."
 
+run_logged \
+    "Validation des keyframes jump_idle partagées" \
+    "$LOG_DIR/godot_jump_keyframes.log" \
+    "$GODOT_PATH" --headless --path "$REPO_ROOT" \
+    --script res://scripts/pipeline/validate_keyframed_animation.gd \
+    -- --animation="res://$JUMP_ANIMATION_REL"
+
+grep -q "BTGAME_GODOT_KEYFRAMED_ANIMATION_OK" "$LOG_DIR/godot_jump_keyframes.log" \
+    || fail "Le rig jump_idle n’a pas émis son marqueur de succès."
+
 print_section "Étape 3/3 — Personnage de production"
 run_logged \
-    "Validation idle fixe, déplacements et saut" \
+    "Validation idle, déplacements et saut idle animé" \
     "$LOG_DIR/godot_production_idle.log" \
     "$GODOT_PATH" --headless --path "$REPO_ROOT" \
     --script res://scripts/pipeline/validate_production_idle.gd
@@ -135,7 +147,7 @@ fi
     echo "  Rig idle partagé         : OK"
     echo "  Renderer production      : OK"
     echo "  Déplacements gauche/droite: OK"
-    echo "  Saut avec pose idle      : OK"
+    echo "  Saut depuis idle animé   : OK"
     echo "  Profils joueur/ennemi    : OK, séparés"
     echo "  GIF de fidélité          : $GIF_STATUS"
     echo

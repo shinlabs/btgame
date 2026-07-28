@@ -8,7 +8,11 @@ extends Skeleton2D
 @export_file("*.json") var animation_path := (
 	"res://assets/characters/stickman_v001/animations/idle_combat.animation.json"
 )
+@export_file("*.json") var animation_library_path := (
+	"res://assets/characters/stickman_v001/stickman_v001.combat.character.json"
+)
 @export var animation_speed := 1.0
+@export var apply_authored_root_translation := false
 
 var load_errors: PackedStringArray = []
 var _animation_name := ""
@@ -21,13 +25,16 @@ var _bones: Dictionary = {}
 var _attachments: Dictionary = {}
 var _base_positions: Dictionary = {}
 var _base_rotations: Dictionary = {}
+var _animation_paths: Dictionary = {}
 
 
 func _ready() -> void:
+	_load_animation_library()
 	load_animation(animation_path)
 
 
 func load_animation(path: String) -> bool:
+	_restore_base_pose()
 	animation_path = path
 	_animation_time = 0.0
 	_animation_name = ""
@@ -47,7 +54,14 @@ func load_animation(path: String) -> bool:
 
 
 func play(anim_name: String, restart: bool = false) -> void:
-	if anim_name != "idle" and anim_name != _animation_name:
+	var requested_path := String(_animation_paths.get(anim_name, ""))
+	if not requested_path.is_empty() and requested_path != animation_path:
+		if not load_animation(requested_path):
+			push_warning(
+				"Impossible de charger l’animation %s sur le rig." % anim_name
+			)
+			return
+	elif anim_name != "idle" and anim_name != _animation_name:
 		push_warning(
 			"Animation %s indisponible sur le rig %s" % [anim_name, _animation_name]
 		)
@@ -148,6 +162,36 @@ func _load_animation() -> void:
 		_attachments[attachment_name] = target
 
 
+func _load_animation_library() -> void:
+	_animation_paths.clear()
+	var manifest := _load_json(animation_library_path)
+	if manifest.is_empty():
+		return
+	var animations := manifest.get("animations", {}) as Dictionary
+	for animation_name_value in animations:
+		var animation_name := String(animation_name_value)
+		var path := String(animations[animation_name_value])
+		if animation_name.is_empty() or path.is_empty():
+			_record_error(
+				"Entrée d’animation invalide dans %s" % animation_library_path
+			)
+			continue
+		_animation_paths[animation_name] = (
+			path if path.begins_with("res://") else "res://%s" % path
+		)
+
+
+func _restore_base_pose() -> void:
+	for preview_name in _bones:
+		var bone := _bones[preview_name] as Bone2D
+		if bone == null:
+			continue
+		if _base_positions.has(preview_name):
+			bone.position = _base_positions[preview_name] as Vector2
+		if _base_rotations.has(preview_name):
+			bone.rotation = float(_base_rotations[preview_name])
+
+
 func _load_json(path: String) -> Dictionary:
 	if not FileAccess.file_exists(path):
 		_record_error("Fichier JSON introuvable : %s" % path)
@@ -170,9 +214,12 @@ func _apply_progress(progress: float) -> void:
 			_tracks.get(preview_name, []) as Array,
 			progress,
 		)
+		var translation_offset := sample["translation"] as Vector2
+		if preview_name == "Root" and not apply_authored_root_translation:
+			translation_offset = Vector2.ZERO
 		bone.position = (
 			_base_positions[preview_name] as Vector2
-			+ sample["translation"] as Vector2
+			+ translation_offset
 		)
 		bone.rotation = (
 			float(_base_rotations[preview_name])

@@ -28,23 +28,31 @@ This document is the canonical, evolving statement of the game vision for btgame
   same approved fifteen-part Inkscape cut-out, but through independent visual
   scenes and independent collision profiles. The shared rendering machinery is
   generic; future enemy anatomy, animation and gameplay must not depend on the
-  player scene. The native `Skeleton2D`/`Bone2D` rigs read
-  `idle_combat.animation.json`; the former procedural mannequin and its rejected
-  walk/jump/fall/combat poses have been removed.
+  player scene. The native `Skeleton2D`/`Bone2D` rigs resolve approved
+  animations through the character manifest; it currently exposes
+  `idle_combat.animation.json` and `jump_idle.animation.json`. The former
+  procedural mannequin and its rejected walk/jump/fall/combat poses have been
+  removed.
 - Locomotion and rendering are deliberately independent. The player can move
-  left, move right and jump, but until a new animation passes the canonical
-  review workflow the visual remains in the approved idle animation throughout
-  those actions.
+  left, move right and jump. A jump initiated without horizontal input now
+  plays the approved `jump_idle` animation and returns to idle on contact;
+  moving takeoffs remain in idle until a separate running-jump animation passes
+  the canonical review workflow. The authored root translation is used by the
+  isolated animation lab only; production movement keeps the physics body as
+  the sole owner of the jump trajectory.
 - The stable gameplay seam remains `scripts/player/character_visual.gd`, which
   exposes `play()`, `face()`, animation-speed control and named attachments.
   Future approved animations extend the shared keyframed rig without rewriting
   movement, collisions or gameplay.
-- Current asset milestone: the combat-ready idle pose, its fast vector GIF,
-  and its isolated Godot fidelity result have all been explicitly approved.
+- Current asset milestone: the combat-ready idle and stationary jump poses,
+  their vector GIFs, and their isolated Godot fidelity results have all been
+  explicitly approved.
   Its fifteen parts, Near/Far convention, pivots, preview rig and shared
-  keyframe JSON are the reference for later animations such as running,
-  jumping and sliding. This idle renderer is now wired into the production
-  player and enemies. The `btgame-asset-producer` owns the staged review
+  keyframe JSON are the reference for later animations such as running and
+  sliding. The stationary jump deliberately keeps arm motion restrained so
+  later airborne sword and bow tracks can control the upper body. The shared
+  renderer and animation library are wired into the production player; enemies
+  continue to use idle. The `btgame-asset-producer` owns the staged review
   workflow; the `skeleton-asset-integrator` wires later fully approved
   animations into production only after an explicit integration request.
 

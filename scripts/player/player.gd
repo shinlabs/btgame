@@ -7,10 +7,12 @@ extends CharacterBody2D
 @export var short_hop_cut: float = 0.45
 @export var coyote_time: float = 0.1
 @export var jump_buffer_time: float = 0.12
+@export var idle_jump_animation_speed: float = 1.45
 @export var collision_profile: CharacterCollisionProfile
 
 var _coyote_timer: float = 0.0
 var _jump_buffer_timer: float = 0.0
+var _playing_idle_jump: bool = false
 
 @onready var _character_visual: CharacterVisual = $CharacterVisual
 @onready var _collision_shape: CollisionShape2D = $CollisionShape2D
@@ -22,8 +24,10 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	var grounded := is_on_floor()
+	var move_strength := Input.get_axis("move_left", "move_right")
 
 	if grounded:
+		_finish_idle_jump()
 		_coyote_timer = coyote_time
 		velocity.y = 0.0
 	else:
@@ -40,12 +44,25 @@ func _physics_process(delta: float) -> void:
 		velocity.y = jump_velocity
 		_jump_buffer_timer = 0.0
 		_coyote_timer = 0.0
+		if is_zero_approx(move_strength):
+			_playing_idle_jump = true
+			_character_visual.set_animation_speed(idle_jump_animation_speed)
+			_character_visual.play("jump_idle", true)
 
 	if Input.is_action_just_released("jump") and velocity.y < 0.0:
 		velocity.y *= short_hop_cut
 
-	var move_strength := Input.get_axis("move_left", "move_right")
 	velocity.x = move_strength * forward_speed
 	_character_visual.face(move_strength)
 
 	move_and_slide()
+	if is_on_floor():
+		_finish_idle_jump()
+
+
+func _finish_idle_jump() -> void:
+	if not _playing_idle_jump:
+		return
+	_playing_idle_jump = false
+	_character_visual.set_animation_speed(1.0)
+	_character_visual.play("idle", true)

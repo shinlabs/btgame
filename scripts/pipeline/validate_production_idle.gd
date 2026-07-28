@@ -64,8 +64,20 @@ func _validate() -> void:
 	if player.position.y >= jump_start_y or player.velocity.y >= 0.0:
 		_fail("Le saut n’a pas décollé.", 65)
 		return
+	if visual.current_animation() != "jump_idle":
+		_fail("Le saut idle n’a pas activé jump_idle.", 66)
+		return
+	var hips := rig.get_node("Hips") as Bone2D
+	if rig.apply_authored_root_translation or not is_zero_approx(hips.position.y):
+		_fail("La trajectoire physique et la translation du rig se cumulent.", 73)
+		return
+
+	await _wait_until_grounded(player, 90)
+	if not player.is_on_floor():
+		_fail("Le joueur n’a pas retrouvé le sol après jump_idle.", 69)
+		return
 	if visual.current_animation() != "idle":
-		_fail("Le saut a quitté la pose idle.", 66)
+		_fail("Le joueur n’est pas revenu en idle après l’atterrissage.", 70)
 		return
 
 	var before_left := player.position.x
@@ -79,9 +91,22 @@ func _validate() -> void:
 		_fail("Le déplacement vers la gauche a quitté la pose idle.", 68)
 		return
 
+	Input.action_press("move_right")
+	Input.action_press("jump")
+	await physics_frame
+	Input.action_release("jump")
+	await _wait_physics_frames(3)
+	if player.velocity.y >= 0.0:
+		_fail("Le saut avec élan n’a pas décollé.", 71)
+		return
+	if visual.current_animation() != "idle":
+		_fail("Le saut avec élan a activé jump_idle.", 72)
+		return
+	Input.action_release("move_right")
+
 	print(
 		"BTGAME_PRODUCTION_IDLE_OK "
-		+ "parts=%d/%d movement=left_right jump=true animation=idle"
+		+ "parts=%d/%d movement=left_right jump_idle=true running_jump=idle landing=idle"
 		% [renderer.part_count, renderer.expected_part_count]
 	)
 	player.free()
@@ -91,6 +116,13 @@ func _validate() -> void:
 
 func _wait_physics_frames(count: int) -> void:
 	for _index in count:
+		await physics_frame
+
+
+func _wait_until_grounded(player: CharacterBody2D, max_frames: int) -> void:
+	for _index in max_frames:
+		if player.is_on_floor():
+			return
 		await physics_frame
 
 

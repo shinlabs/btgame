@@ -1,7 +1,7 @@
 extends Node2D
 
 const CHARACTER_SCENE := preload("res://scenes/player/character_visual.tscn")
-const CAPTURE_RECT := Rect2i(390, 120, 500, 500)
+const CAPTURE_RECT := Rect2i(340, 120, 600, 600)
 const DEFAULT_ANIMATION := (
 	"res://assets/characters/stickman_v001/animations/idle_combat.animation.json"
 )
@@ -17,11 +17,12 @@ var _visual: CharacterVisual
 func _ready() -> void:
 	_read_arguments()
 	_visual = CHARACTER_SCENE.instantiate() as CharacterVisual
-	_visual.position = Vector2(640.0, 520.0)
+	_visual.position = Vector2(640.0, 620.0)
 	_visual.scale = Vector2.ONE * 2.0
 	add_child(_visual)
 
 	var rig := _visual.get_node("Rig") as KeyframedCutoutRig
+	rig.apply_authored_root_translation = true
 	if not rig.load_animation(_animation_path):
 		push_error("Animation invalide : %s — %s" % [_animation_path, rig.load_errors])
 		get_tree().quit(42)
@@ -54,7 +55,7 @@ func _ready() -> void:
 
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, Vector2(1280, 720)), Color("101823"))
-	draw_line(Vector2(330.0, 520.0), Vector2(950.0, 520.0), Color("587087"), 2.0)
+	draw_line(Vector2(300.0, 620.0), Vector2(980.0, 620.0), Color("587087"), 2.0)
 
 
 func _read_arguments() -> void:
