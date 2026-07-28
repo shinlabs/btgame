@@ -31,9 +31,16 @@ current fifteen-part Inkscape idle rig and its gameplay-facing contract.
      scripts, but it must evolve separately from the player.
    Preserve the targeted actor's bone names and hierarchy unless supplied art
    genuinely requires a reviewed change.
-   - `scripts/player/keyframed_cutout_rig.gd` — the shared keyframe reader. The
-     current production baseline contains only the approved `idle_combat`
-     animation.
+   - `scripts/player/keyframed_cutout_rig.gd` and
+     `scenes/dev/keyframed_character_visual.tscn` — the isolated fidelity
+     reader and scene. They read approved JSON directly and are not production
+     playback.
+   - `scripts/pipeline/build_godot_animation_library.gd` — the required final
+     conversion from approved JSON clips to the versioned native
+     `AnimationLibrary`.
+   - `scripts/player/native_cutout_rig.gd` — the production adapter around
+     Godot's `AnimationPlayer`. Do not reintroduce per-frame JSON playback in
+     production.
    - `scripts/player/cutout_character_renderer.gd` — the data-driven renderer
      that attaches exported parts to the rig.
    - `scripts/player/character_visual.gd` — the stable gameplay adapter.
@@ -115,4 +122,27 @@ reuse every existing joint or requires a rig change.
 Only replace a production `Renderer` node after the user accepts the lab
 comparison. The player and enemy own different visual scenes: integrate only
 the actor explicitly requested, and never assume that changing one must change
-the other."""
+the other.
+
+### Step 9 — Convert approved animation JSON for native production playback
+Run this step only after all three visual approvals and an explicit production
+integration request:
+
+```
+godot --headless --path . \
+  --script res://scripts/pipeline/build_godot_animation_library.gd
+godot --headless --path . \
+  --script res://scripts/pipeline/validate_native_animation_fidelity.gd
+godot --headless --path . \
+  --script res://scripts/pipeline/validate_production_idle.gd
+```
+
+Require the markers `BTGAME_GODOT_ANIMATION_LIBRARY_OK` and
+`BTGAME_NATIVE_ANIMATION_FIDELITY_OK` and `BTGAME_PRODUCTION_IDLE_OK`. Confirm
+that the target animation exists in
+`assets/generated/characters/stickman_v001/combat/stickman_v001.animation_library.tres`,
+that production playback is owned by `AnimationPlayer`, and that all bone
+tracks reset to the approved base pose when returning to idle. The approved
+`.animation.json` remains the source; never hand-edit the generated `.tres`.
+Commit the generated library together with its manifest/scene wiring only when
+the parent task explicitly authorizes a commit."""

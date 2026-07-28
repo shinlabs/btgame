@@ -27,7 +27,8 @@ The game contains no AI model at runtime. Claude Code, Codex, and image-generati
 | [Learning journal](JOURNAL_IA.md) | Evidence-based accounts of prompting, review, debugging, verification, and rejected work |
 | [Project vision](PROJECT_VISION.md) | Product constraints and the boundary between the current prototype and the intended game |
 | [Character visual façade](scripts/player/character_visual.gd) | Stable gameplay-facing API that keeps the prototype renderer replaceable |
-| [Rig and pose controller](scripts/player/keyframed_cutout_rig.gd) | Native `Skeleton2D`/`Bone2D` hierarchy driven by approved shared keyframes |
+| [Production animation rig](scripts/player/native_cutout_rig.gd) | Native `Skeleton2D`/`Bone2D` hierarchy played by `AnimationPlayer` |
+| [JSON fidelity rig](scripts/player/keyframed_cutout_rig.gd) | Isolated reader used before native production conversion |
 | [Cut-out renderer](scripts/player/cutout_character_renderer.gd) | Manifest-driven Inkscape body-part attachment kept separate from gameplay |
 | [Animation lab](scenes/dev/stickman_animation_lab.tscn) | Isolated Godot fidelity review after vector approval |
 | [Inkscape pipeline](scripts/pipeline/pipeline_smoke_test.md) | Structured SVG export, cut-out rig validation, slow-motion check, and review GIF |
@@ -54,9 +55,9 @@ The game contains no AI model at runtime. Claude Code, Codex, and image-generati
 - Validated browser and mobile exports
 - A complete playable level or release-ready build
 
-The production character deliberately remains in the approved idle animation
-while moving and jumping until additional animations pass the staged review
-workflow.
+The production character uses approved native `idle` and stationary
+`jump_idle` animations. Moving takeoffs remain in idle until additional
+animations pass the staged review workflow.
 
 ## Architecture
 
@@ -68,7 +69,8 @@ Player gameplay                  Enemy gameplay
        v                                v
 Player CharacterVisual          Enemy CharacterVisual
        |                                |
-       +-- KeyframedCutoutRig           +-- independent rig
+       +-- NativeCutoutRig              +-- independent rig
+       +-- AnimationPlayer              |
        +-- CutoutCharacterRenderer      +-- independent renderer
 ```
 

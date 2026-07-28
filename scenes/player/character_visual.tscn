@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/character_visual.gd" id="1_adapter"]
-[ext_resource type="Script" path="res://scripts/player/keyframed_cutout_rig.gd" id="2_rig"]
+[ext_resource type="Script" path="res://scripts/player/native_cutout_rig.gd" id="2_rig"]
 [ext_resource type="Script" path="res://scripts/player/cutout_character_renderer.gd" id="3_renderer"]
 [ext_resource type="Script" path="res://scripts/player/terminal_bone.gd" id="4_terminal"]
+[ext_resource type="AnimationLibrary" path="res://assets/generated/characters/stickman_v001/combat/stickman_v001.animation_library.tres" id="5_library"]
 
 [node name="CharacterVisual" type="Node2D"]
 scale = Vector2(0.5, 0.5)
@@ -95,6 +96,13 @@ rest = Transform2D(1, 0, 0, 1, 39.9, -22.5)
 position = Vector2(12, -5)
 rest = Transform2D(1, 0, 0, 1, 12, -5)
 script = ExtResource("4_terminal")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Rig"]
+root_node = NodePath("..")
+playback_default_blend_time = 0.08
+libraries = {
+&"": ExtResource("5_library")
+}
 
 [node name="Renderer" type="Node2D" parent="."]
 script = ExtResource("3_renderer")

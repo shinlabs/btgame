@@ -125,10 +125,24 @@ explicitement par l’utilisateur avant toute intégration dans les scènes de j
 Cette phase n’est autorisée que si l’utilisateur demande explicitement de
 brancher l’animation ou le nouveau renderer dans le jeu.
 
-La référence de production actuelle est l’animation `idle_combat` dans
-`scenes/player/character_visual.tscn`. Tant qu’une animation supplémentaire
-n’a pas franchi les trois validations, les déplacements et le saut conservent
-visuellement cette pose idle.
+Les `.animation.json` approuvés restent les sources d’autorité, mais la
+production ne les lit pas directement. Le `skeleton-asset-integrator` doit les
+convertir en `AnimationLibrary` native avec :
+
+```bash
+godot --headless --path . \
+  --script res://scripts/pipeline/build_godot_animation_library.gd
+```
+
+Le résultat versionné est
+`assets/generated/characters/stickman_v001/combat/stickman_v001.animation_library.tres`.
+`scenes/player/character_visual.tscn` le lit avec `AnimationPlayer`. Le lecteur
+`keyframed_cutout_rig.gd` reste réservé au laboratoire isolé afin de comparer
+directement le JSON approuvé avant conversion.
+
+La référence de production actuelle expose `idle` et `jump_idle`. Tant qu’une
+animation supplémentaire n’a pas franchi les trois validations, elle ne doit
+pas être ajoutée au manifeste ni à la bibliothèque native.
 
 Le joueur et l’ennemi possèdent des scènes visuelles et des profils de
 collision indépendants. Une intégration de production doit cibler explicitement
@@ -138,6 +152,9 @@ modification du joueur se propage automatiquement aux ennemis.
 Préserver l’interface de `scripts/player/character_visual.gd`, les pièces
 d’attachement et la compatibilité bullet time. Vérifier au minimum :
 
+- présence de l’animation dans l’`AnimationLibrary` générée ;
+- lecture effective par `AnimationPlayer`, jamais par le lecteur JSON du
+  laboratoire ;
 - pause et reprise ;
 - interpolation à vitesse normale ;
 - lisibilité d’une pose intermédiaire ;

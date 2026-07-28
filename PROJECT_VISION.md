@@ -28,9 +28,10 @@ This document is the canonical, evolving statement of the game vision for btgame
   same approved fifteen-part Inkscape cut-out, but through independent visual
   scenes and independent collision profiles. The shared rendering machinery is
   generic; future enemy anatomy, animation and gameplay must not depend on the
-  player scene. The native `Skeleton2D`/`Bone2D` rigs resolve approved
-  animations through the character manifest; it currently exposes
-  `idle_combat.animation.json` and `jump_idle.animation.json`. The former
+  player scene. Approved animation JSON files remain the authoring and review
+  source. The player production rig converts them into a versioned native
+  `AnimationLibrary` and plays `idle` and `jump_idle` with `AnimationPlayer`;
+  the direct JSON reader is isolated to the fidelity laboratory. The former
   procedural mannequin and its rejected walk/jump/fall/combat poses have been
   removed.
 - Locomotion and rendering are deliberately independent. The player can move
@@ -42,8 +43,8 @@ This document is the canonical, evolving statement of the game vision for btgame
   the sole owner of the jump trajectory.
 - The stable gameplay seam remains `scripts/player/character_visual.gd`, which
   exposes `play()`, `face()`, animation-speed control and named attachments.
-  Future approved animations extend the shared keyframed rig without rewriting
-  movement, collisions or gameplay.
+  Future approved animations extend the manifest and generated native
+  `AnimationLibrary` without rewriting movement, collisions or gameplay.
 - Current asset milestone: the combat-ready idle and stationary jump poses,
   their vector GIFs, and their isolated Godot fidelity results have all been
   explicitly approved.

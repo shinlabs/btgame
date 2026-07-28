@@ -1,6 +1,7 @@
 extends SceneTree
 
 const PLAYER_SCENE := preload("res://scenes/player/player.tscn")
+const NATIVE_CUTOUT_RIG := preload("res://scripts/player/native_cutout_rig.gd")
 
 
 func _initialize() -> void:
@@ -22,11 +23,56 @@ func _validate() -> void:
 	await _wait_physics_frames(4)
 
 	var visual := player.get_node("CharacterVisual") as CharacterVisual
-	var rig := visual.get_node("Rig") as KeyframedCutoutRig
+	var rig := visual.get_node("Rig") as NATIVE_CUTOUT_RIG
 	var renderer := visual.get_node("Renderer") as CutoutCharacterRenderer
 	if not rig.is_valid():
-		_fail("Rig idle de production invalide : %s" % rig.load_errors, 60)
+		_fail("Rig natif de production invalide : %s" % rig.load_errors, 60)
 		return
+	if not rig.uses_native_animation_player():
+		_fail("La production n’utilise pas AnimationPlayer.", 76)
+		return
+	var animation_player := rig.animation_player()
+	if (
+		not animation_player.has_animation(&"idle")
+		or not animation_player.has_animation(&"jump_idle")
+	):
+		_fail("AnimationLibrary de production incomplète.", 77)
+		return
+	var expected_track_count := 30
+	if (
+		animation_player.get_animation(&"idle").get_track_count()
+			!= expected_track_count
+		or animation_player.get_animation(&"jump_idle").get_track_count()
+			!= expected_track_count
+	):
+		_fail("Les animations natives ne couvrent pas tous les os.", 80)
+		return
+
+	rig.play("idle", true)
+	rig.set_animation_speed(0.1)
+	await _wait_process_frames(3)
+	var slow_position := animation_player.current_animation_position
+	if slow_position <= 0.0:
+		_fail("L’animation native n’avance pas à vitesse 0.1.", 81)
+		return
+	rig.set_animation_speed(0.0)
+	await _wait_process_frames(3)
+	var paused_position := animation_player.current_animation_position
+	if not is_equal_approx(paused_position, slow_position):
+		_fail("L’animation native ne se met pas en pause.", 82)
+		return
+	rig.set_animation_speed(0.1)
+	await _wait_process_frames(3)
+	if animation_player.current_animation_position <= paused_position:
+		_fail("L’animation native ne reprend pas après la pause.", 83)
+		return
+	animation_player.seek(0.375, true)
+	var spine := rig.get_node("Hips/Spine") as Bone2D
+	if is_zero_approx(spine.position.y):
+		_fail("La pose intermédiaire native n’a pas été appliquée.", 84)
+		return
+	rig.set_animation_speed(1.0)
+	rig.play("idle", true)
 	if (
 		not renderer.is_valid()
 		or renderer.part_count != renderer.expected_part_count
@@ -69,6 +115,9 @@ func _validate() -> void:
 	if visual.current_animation() != "jump_idle":
 		_fail("Le saut idle n’a pas activé jump_idle.", 66)
 		return
+	if rig.current_animation() != "jump_idle":
+		_fail("AnimationPlayer n’a pas activé jump_idle.", 78)
+		return
 	if not is_equal_approx(rig.animation_speed, animation_speed_before_jump):
 		_fail("Le saut idle a modifié la vitesse d’animation.", 74)
 		return
@@ -83,6 +132,9 @@ func _validate() -> void:
 		return
 	if visual.current_animation() != "idle":
 		_fail("Le joueur n’est pas revenu en idle après l’atterrissage.", 70)
+		return
+	if rig.current_animation() != "idle":
+		_fail("AnimationPlayer n’est pas revenu en idle.", 79)
 		return
 	if not is_equal_approx(rig.animation_speed, animation_speed_before_jump):
 		_fail("L’atterrissage a modifié la vitesse d’animation.", 75)
@@ -113,8 +165,11 @@ func _validate() -> void:
 	Input.action_release("move_right")
 
 	print(
-		"BTGAME_PRODUCTION_IDLE_OK "
-		+ "parts=%d/%d movement=left_right jump_idle=true running_jump=idle landing=idle"
+		(
+			"BTGAME_PRODUCTION_IDLE_OK "
+			+ "parts=%d/%d movement=left_right jump_idle=true "
+			+ "running_jump=idle landing=idle playback=AnimationPlayer"
+		)
 		% [renderer.part_count, renderer.expected_part_count]
 	)
 	player.free()
@@ -125,6 +180,11 @@ func _validate() -> void:
 func _wait_physics_frames(count: int) -> void:
 	for _index in count:
 		await physics_frame
+
+
+func _wait_process_frames(count: int) -> void:
+	for _index in count:
+		await process_frame
 
 
 func _wait_until_grounded(player: CharacterBody2D, max_frames: int) -> void:

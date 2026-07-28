@@ -139,7 +139,8 @@ assets/characters/stickman_v001/stickman_v001.combat.character.json
 ```
 
 Elle valide l’export CLI, l’import Godot, le nombre de pièces déclaré par le
-manifeste, le rig natif, les attaches déclaratives, l’intégration dans
+manifeste, la conversion des JSON approuvés en `AnimationLibrary`, le rig natif,
+les attaches déclaratives, la lecture par `AnimationPlayer` et l’intégration dans
 `scenes/player/character_visual.tscn`, les déplacements gauche/droite et le
 saut. Elle vérifie aussi que le joueur et l’ennemi possèdent des profils de
 collision et des scènes visuelles distincts. Le visuel doit rester en `idle`
@@ -193,12 +194,15 @@ la boucle attendue est :
 5. attendre la validation explicite du GIF vectoriel ;
 6. lancer `godot_animation_fidelity.sh` et présenter le GIF Godot isolé ;
 7. attendre la validation explicite du résultat Godot ;
-8. ne remplacer le renderer du joueur ou des ennemis que sur demande explicite
-   d’intégration.
+8. sur demande explicite d’intégration, générer l’`AnimationLibrary` native avec
+   `build_godot_animation_library.gd`, puis valider la scène de production ;
+9. ne remplacer le renderer du joueur ou des ennemis que si l’intégration
+   concerne aussi un nouvel asset visuel approuvé.
 
 Le renderer générique se trouve dans
-`scripts/player/cutout_character_renderer.gd`. En production, il suit le rig
-keyframé de `scripts/player/keyframed_cutout_rig.gd`.
+`scripts/player/cutout_character_renderer.gd`. Le laboratoire isolé utilise
+`scripts/player/keyframed_cutout_rig.gd`; la production utilise
+`scripts/player/native_cutout_rig.gd` et un `AnimationPlayer`.
 
 ## Résultats et logs
 

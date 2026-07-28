@@ -30,7 +30,8 @@ Tu peux :
 - produire un GIF vectoriel rapide avec `preview_animation.sh`, sans lancer Godot ;
 - faire lire le même `.animation.json` par le rig du laboratoire Godot afin
   d’éviter une seconde implémentation divergente du mouvement ;
-- réutiliser le rig de `scenes/player/character_visual.tscn` ;
+- utiliser `scenes/dev/keyframed_character_visual.tscn` pour la fidélité JSON
+  isolée, sans modifier l’`AnimationLibrary` native de production ;
 - tester l’asset avec `scripts/player/cutout_character_renderer.gd` ;
 - produire un GIF déterministe capturé dans le laboratoire Godot ;
 - diagnostiquer les problèmes d’IDs, pivots, ordre d’affichage, proportions et import.

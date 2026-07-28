@@ -10,6 +10,7 @@ CONFIG_FILE="$REPO_ROOT/.btgame-tools.local"
 MANIFEST_REL="assets/characters/stickman_v001/stickman_v001.combat.character.json"
 ANIMATION_REL="assets/characters/stickman_v001/animations/idle_combat.animation.json"
 JUMP_ANIMATION_REL="assets/characters/stickman_v001/animations/jump_idle.animation.json"
+NATIVE_LIBRARY_REL="assets/generated/characters/stickman_v001/combat/stickman_v001.animation_library.tres"
 CAPTURE_GIF=false
 EXPORT_ONLY=false
 
@@ -36,6 +37,7 @@ require_file "$REPO_ROOT/$MANIFEST_REL"
 require_file "$REPO_ROOT/$ANIMATION_REL"
 require_file "$REPO_ROOT/$JUMP_ANIMATION_REL"
 require_file "$SCRIPT_DIR/export_inkscape_character.py"
+require_file "$SCRIPT_DIR/build_godot_animation_library.gd"
 
 source "$CONFIG_FILE"
 
@@ -115,6 +117,26 @@ grep -q "BTGAME_GODOT_KEYFRAMED_ANIMATION_OK" "$LOG_DIR/godot_jump_keyframes.log
 
 print_section "Étape 3/3 — Personnage de production"
 run_logged \
+    "Conversion des JSON approuvés en AnimationLibrary Godot" \
+    "$LOG_DIR/godot_animation_library.log" \
+    "$GODOT_PATH" --headless --path "$REPO_ROOT" \
+    --script res://scripts/pipeline/build_godot_animation_library.gd \
+    -- --manifest="res://$MANIFEST_REL" --output="res://$NATIVE_LIBRARY_REL"
+
+grep -q "BTGAME_GODOT_ANIMATION_LIBRARY_OK" "$LOG_DIR/godot_animation_library.log" \
+    || fail "La bibliothèque d’animations native n’a pas émis son marqueur de succès."
+
+run_logged \
+    "Comparaison JSON et AnimationPlayer sur chaque pose source" \
+    "$LOG_DIR/godot_native_animation_fidelity.log" \
+    "$GODOT_PATH" --headless --path "$REPO_ROOT" \
+    --script res://scripts/pipeline/validate_native_animation_fidelity.gd
+
+grep -q "BTGAME_NATIVE_ANIMATION_FIDELITY_OK" \
+    "$LOG_DIR/godot_native_animation_fidelity.log" \
+    || fail "La conversion native diverge des keyframes approuvées."
+
+run_logged \
     "Validation idle, déplacements et saut idle animé" \
     "$LOG_DIR/godot_production_idle.log" \
     "$GODOT_PATH" --headless --path "$REPO_ROOT" \
@@ -145,6 +167,8 @@ fi
     echo "Résultats :"
     echo "  Export Inkscape CLI      : OK"
     echo "  Rig idle partagé         : OK"
+    echo "  AnimationLibrary native  : OK"
+    echo "  Fidélité JSON → native   : OK"
     echo "  Renderer production      : OK"
     echo "  Déplacements gauche/droite: OK"
     echo "  Saut depuis idle animé   : OK"
