@@ -56,6 +56,8 @@ func _validate() -> void:
 		_fail("Le déplacement a quitté la pose idle.", 64)
 		return
 
+	var animation_speed_before_jump := 0.37
+	rig.set_animation_speed(animation_speed_before_jump)
 	var jump_start_y := player.position.y
 	Input.action_press("jump")
 	await physics_frame
@@ -66,6 +68,9 @@ func _validate() -> void:
 		return
 	if visual.current_animation() != "jump_idle":
 		_fail("Le saut idle n’a pas activé jump_idle.", 66)
+		return
+	if not is_equal_approx(rig.animation_speed, animation_speed_before_jump):
+		_fail("Le saut idle a modifié la vitesse d’animation.", 74)
 		return
 	var hips := rig.get_node("Hips") as Bone2D
 	if rig.apply_authored_root_translation or not is_zero_approx(hips.position.y):
@@ -78,6 +83,9 @@ func _validate() -> void:
 		return
 	if visual.current_animation() != "idle":
 		_fail("Le joueur n’est pas revenu en idle après l’atterrissage.", 70)
+		return
+	if not is_equal_approx(rig.animation_speed, animation_speed_before_jump):
+		_fail("L’atterrissage a modifié la vitesse d’animation.", 75)
 		return
 
 	var before_left := player.position.x
