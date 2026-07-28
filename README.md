@@ -108,6 +108,20 @@ Open and run:
 scenes/dev/stickman_animation_lab.tscn
 ```
 
+### Start an isolated gameplay iteration
+
+Copy the fixed-arena template, then run the copy as the current scene:
+
+```text
+scenes/dev/templates/fixed_arena.tscn
+```
+
+The template and the recommended one-worktree-per-conversation workflow are
+documented in [the development-scene guide](scenes/dev/templates/README.md).
+When starting a parallel iteration in Codex Desktop, select **Worktree** before
+sending the first prompt; project-level agent guidance then keeps the
+experiment inside that checkout.
+
 ### Test the Inkscape cut-out pipeline
 
 From Git Bash:
