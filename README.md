@@ -2,7 +2,9 @@
 
 An early 2D action-game prototype built with Godot 4.7 to explore a bullet-time-centred game design and, just as importantly, a disciplined way of working with coding agents on unfamiliar technology.
 
-![Eight-state prototype character motion lab](assets/concepts/prototype_character/motion_lab_preview.png)
+| Idle | Jump from idle | Run |
+| --- | --- | --- |
+| ![Combat idle animation rendered in Godot](assets/generated/characters/stickman_v001/combat/previews/idle_combat_godot.gif) | ![Jump from idle animation rendered in Godot](assets/generated/characters/stickman_v001/combat/previews/jump_idle_godot.gif) | ![Run animation rendered in Godot](assets/generated/characters/stickman_v001/combat/previews/run_level1_godot.gif) |
 
 > [Read the AI-assisted development learning journal](JOURNAL_IA.md) — it documents the prompts, review decisions, rejected implementations, verification methods, and limitations behind the repository.
 
