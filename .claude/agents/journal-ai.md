@@ -119,6 +119,38 @@ When asked to review or audit, do not modify the file unless explicitly authoriz
    - which evidence was used;
    - any remaining gaps or claims deliberately omitted.
 
+## Incremental Git checkpoint
+
+For any request to bring the journal up to date from repository history, use
+the machine-readable checkpoint stored near the end of `JOURNAL_IA.md`:
+
+```
+<!-- journal-ai:last-analyzed-commit: <40-character commit SHA> -->
+```
+
+1. Read and validate the checkpoint before selecting commits. It must resolve
+   to a commit and be an ancestor of the review target.
+2. Resolve the current `HEAD` once to a full SHA and treat that exact commit as
+   the review target. Inspect every commit in
+   `<checkpoint>..<review-target>` in chronological order. Do not silently
+   move the target if another process advances `HEAD` while the audit runs.
+3. If the marker is absent, use the most recent commit explicitly cited by the
+   latest chronological journal entry as a conservative baseline. If no safe
+   baseline can be established, inspect the complete relevant history or
+   report the evidence gap.
+4. Add an entry only when the inspected range contains a meaningful lesson
+   about supervised or agentic AI-assisted development under the editorial
+   priorities below. Routine feature progress alone does not justify an entry.
+5. After the complete range has been inspected, update the marker to the exact
+   review-target SHA even when no new entry was warranted. The marker means
+   "analyzed", not "described in an entry".
+6. Never advance the marker past commits that were not inspected. If the audit
+   is incomplete or the checkpoint is invalid, leave it unchanged and report
+   the problem.
+
+Keep this marker immediately before `<!-- More entries to come -->`, including
+during full-journal rewrites.
+
 ## Full-journal structure
 
 For a full rewrite, use this structure unless the repository strongly justifies a better one:

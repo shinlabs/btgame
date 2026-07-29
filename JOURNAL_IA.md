@@ -238,4 +238,36 @@ The lab and main scene were run with Godot 4.7, and render previews were committ
 
 An executable, reusable architecture does not guarantee fidelity to a visual reference; the acceptance loop must compare the actual runtime output with the chosen concept.
 
+## 2026-07-29 — Turning agent output into a gated asset pipeline
+
+### Context
+
+After rejecting a procedural approximation, I needed a repeatable path from editable art to the game. The first committed toolchain used Blender, adding an import bridge that conflicted with the chosen native 2D architecture.
+
+### How I used Codex
+
+I used a specialized asset-production agent with explicit boundaries: review the Inkscape source, review a fast vector preview, compare it in an isolated Godot lab, then hand approved work to the production integrator.
+
+### AI proposal
+
+The pipeline kept SVG and JSON keyframes as reviewable sources, generated previews outside the engine, reused those keyframes for fidelity checks, and converted approved clips to Godot’s native animation format.
+
+### My review and decision
+
+I did not retain the Blender route. I adopted the 2D workflow and encoded three human approval gates in both the workflow document and the agent’s instructions. I kept the JSON reader confined to the lab; production uses `AnimationPlayer`, avoiding a development convenience becoming a runtime dependency.
+
+### Verification
+
+The repository retains vector and Godot-rendered GIFs for comparison. The later jump and run integrations reuse the workflow, while validation scripts check native playback, slow motion, landing recovery, and preservation of animation speed.
+
+### Evidence
+
+- Commits: [`0c56b4e`](https://github.com/shinlabs/btgame/commit/0c56b4e4d43649cdab538737c08b7a72af793649), [`94323bc`](https://github.com/shinlabs/btgame/commit/94323bc6629e4074065522b9e268cab8aa1dfc13), [`b21221c`](https://github.com/shinlabs/btgame/commit/b21221ca633a37f787bdd2e3df98cfcd8f3c8858), [`da2218e`](https://github.com/shinlabs/btgame/commit/da2218e18377958c62e01a12c68ff70eef0e6e1a)
+- Files: [animation workflow](ANIMATION_WORKFLOW.md), [asset-production agent](.codex/agents/btgame_asset_producer.toml), [pipeline validation notes](scripts/pipeline/pipeline_smoke_test.md)
+
+### Takeaway
+
+Agent specialization becomes safer when each phase has a narrow artifact, a verifiable boundary, and an explicit human decision before downstream integration.
+
+<!-- journal-ai:last-analyzed-commit: da2218e18377958c62e01a12c68ff70eef0e6e1a -->
 <!-- More entries to come -->
