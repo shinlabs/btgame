@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
+  <title>BTGame stickman v001 - run level 1 - compression</title>
+  <rect width="320" height="320" fill="#101823"/>
+  <text x="24" y="30" fill="#dbe7f2" font-family="sans-serif" font-size="13" font-weight="700" letter-spacing="1.4">02  COMPRESSION</text>
+  <text x="24" y="48" fill="#7890a7" font-family="sans-serif" font-size="9" letter-spacing="1">COURSE 1 · SOUTENUE</text>
+  <path d="M36 278 H284" fill="none" stroke="#587087" stroke-width="1.5"/>
+  <ellipse cx="162" cy="281" rx="68" ry="7" fill="#080d14" opacity="0.45"/>
+
+  <!-- Far limbs -->
+  <g id="POSE_LegFarUpper">
+    <path d="M166 205 L139 226" fill="none" stroke="#18212c" stroke-width="18" stroke-linecap="round"/>
+    <path d="M166 205 L139 226" fill="none" stroke="#93a5b8" stroke-width="13" stroke-linecap="round"/>
+  </g>
+  <g id="POSE_LegFarLower">
+    <path d="M139 226 L130 255" fill="none" stroke="#18212c" stroke-width="17" stroke-linecap="round"/>
+    <path d="M139 226 L130 255" fill="none" stroke="#93a5b8" stroke-width="12" stroke-linecap="round"/>
+  </g>
+  <g id="POSE_FootFar">
+    <path d="M130 255 Q136 259 145 258" fill="none" stroke="#18212c" stroke-width="17" stroke-linecap="round"/>
+    <path d="M130 255 Q136 259 145 258" fill="none" stroke="#93a5b8" stroke-width="12" stroke-linecap="round"/>
+  </g>
+  <g id="POSE_ArmFarUpper">
+    <path d="M184 155 L195 176" fill="none" stroke="#18212c" stroke-width="16" stroke-linecap="round"/>
+    <path d="M184 155 L195 176" fill="none" stroke="#93a5b8" stroke-width="11" stroke-linecap="round"/>
+  </g>
+  <g id="POSE_ArmFarFore">
+    <path d="M195 176 L207 188" fill="none" stroke="#18212c" stroke-width="15" stroke-linecap="round"/>
+    <path d="M195 176 L207 188" fill="none" stroke="#93a5b8" stroke-width="10" stroke-linecap="round"/>
+  </g>
+  <g id="POSE_HandFar">
+    <rect x="200" y="179" width="14" height="18" rx="6" fill="#93a5b8" stroke="#18212c" stroke-width="3" transform="rotate(-42 207 188)"/>
+  </g>
+
+  <!-- Body -->
+  <g id="POSE_Pelvis">
+    <path d="M149 198 Q161 194 174 203 L170 216 Q157 219 146 210 Z" fill="#e8dec9" stroke="#18212c" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+  <g id="POSE_Torso">
+    <path d="M151 202 L169 154 Q181 146 195 158 L178 206 Q164 211 151 202 Z" fill="#e8dec9" stroke="#18212c" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M173 157 Q184 153 192 160" fill="none" stroke="#f5ecda" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+  </g>
+  <g id="POSE_Head">
+    <ellipse cx="195" cy="128" rx="18" ry="20" fill="#e8dec9" stroke="#18212c" stroke-width="3" transform="rotate(8 195 128)"/>
+  </g>
+
+  <!-- Near limbs -->
+  <g id="POSE_LegNearUpper">
+    <path d="M155 208 L179 235" fill="none" stroke="#18212c" stroke-width="17" stroke-linecap="round"/>
+    <path d="M155 208 L179 235" fill="none" stroke="#e8dec9" stroke-width="12" stroke-linecap="round"/>
+  </g>
+  <g id="POSE_LegNearLower">
+    <path d="M179 235 L170 270" fill="none" stroke="#18212c" stroke-width="16" stroke-linecap="round"/>
+    <path d="M179 235 L170 270" fill="none" stroke="#e8dec9" stroke-width="11" stroke-linecap="round"/>
+  </g>
+  <g id="POSE_FootNear">
+    <path d="M170 270 Q176 274 185 273" fill="none" stroke="#18212c" stroke-width="16" stroke-linecap="round"/>
+    <path d="M170 270 Q176 274 185 273" fill="none" stroke="#e8dec9" stroke-width="11" stroke-linecap="round"/>
+  </g>
+  <g id="POSE_ArmNearUpper">
+    <path d="M170 155 L147 176" fill="none" stroke="#18212c" stroke-width="15" stroke-linecap="round"/>
+    <path d="M170 155 L147 176" fill="none" stroke="#e8dec9" stroke-width="10" stroke-linecap="round"/>
+  </g>
+  <g id="POSE_ArmNearFore">
+    <path d="M147 176 L135 199" fill="none" stroke="#18212c" stroke-width="14" stroke-linecap="round"/>
+    <path d="M147 176 L135 199" fill="none" stroke="#e8dec9" stroke-width="9" stroke-linecap="round"/>
+  </g>
+  <g id="POSE_HandNear">
+    <rect x="127" y="193" width="16" height="14" rx="6" fill="#e8dec9" stroke="#18212c" stroke-width="3" transform="rotate(24 135 200)"/>
+  </g>
+</svg>

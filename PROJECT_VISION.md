@@ -30,22 +30,25 @@ This document is the canonical, evolving statement of the game vision for btgame
   generic; future enemy anatomy, animation and gameplay must not depend on the
   player scene. Approved animation JSON files remain the authoring and review
   source. The player production rig converts them into a versioned native
-  `AnimationLibrary` and plays `idle` and `jump_idle` with `AnimationPlayer`;
+  `AnimationLibrary` and plays `idle`, `jump_idle` and `run_level1` with
+  `AnimationPlayer`;
   the direct JSON reader is isolated to the fidelity laboratory. The former
   procedural mannequin and its rejected walk/jump/fall/combat poses have been
   removed.
 - Locomotion and rendering are deliberately independent. The player can move
   left, move right and jump. A jump initiated without horizontal input now
   plays the approved `jump_idle` animation and returns to idle on contact;
-  moving takeoffs remain in idle until a separate running-jump animation passes
-  the canonical review workflow. The authored root translation is used by the
-  isolated animation lab only; production movement keeps the physics body as
-  the sole owner of the jump trajectory.
+  moving takeoffs return to idle until a separate running-jump animation passes
+  the canonical review workflow. Ground movement plays the approved
+  `run_level1` cycle. The authored root translation is used by the isolated
+  animation lab only; production movement keeps the physics body as the sole
+  owner of locomotion trajectories.
 - The stable gameplay seam remains `scripts/player/character_visual.gd`, which
   exposes `play()`, `face()`, animation-speed control and named attachments.
   Future approved animations extend the manifest and generated native
   `AnimationLibrary` without rewriting movement, collisions or gameplay.
-- Current asset milestone: the combat-ready idle and stationary jump poses,
+- Current asset milestone: the combat-ready idle, stationary jump and first
+  running-speed poses,
   their vector GIFs, and their isolated Godot fidelity results have all been
   explicitly approved.
   Its fifteen parts, Near/Far convention, pivots, preview rig and shared

@@ -55,9 +55,10 @@ The game contains no AI model at runtime. Claude Code, Codex, and image-generati
 - Validated browser and mobile exports
 - A complete playable level or release-ready build
 
-The production character uses approved native `idle` and stationary
-`jump_idle` animations. Moving takeoffs remain in idle until additional
-animations pass the staged review workflow.
+The production character uses approved native `idle`, stationary `jump_idle`,
+and first-speed `run_level1` animations. Ground movement plays `run_level1`;
+moving takeoffs return to idle until a dedicated running-jump animation passes
+the staged review workflow.
 
 ## Architecture
 

@@ -1,0 +1,733 @@
+{
+  "schema_version": 1,
+  "name": "run_level1",
+  "rig": "assets/characters/stickman_v001/stickman_v001.preview_rig.json",
+  "fps": 24,
+  "duration_seconds": 1.0,
+  "loop": true,
+  "output_gif": "assets/generated/characters/stickman_v001/previews/run_level1.gif",
+  "tracks": {
+    "Root": [
+      {
+        "time": 0.0,
+        "rotation_degrees": 0.0,
+        "translation": [
+          3.0,
+          -3.0
+        ]
+      },
+      {
+        "time": 0.16,
+        "rotation_degrees": 0.0,
+        "translation": [
+          5.0,
+          -3.0
+        ]
+      },
+      {
+        "time": 0.34,
+        "rotation_degrees": 0.0,
+        "translation": [
+          4.0,
+          -3.0
+        ]
+      },
+      {
+        "time": 0.5,
+        "rotation_degrees": 0.0,
+        "translation": [
+          3.0,
+          -3.0
+        ]
+      },
+      {
+        "time": 0.66,
+        "rotation_degrees": 0.0,
+        "translation": [
+          5.0,
+          -3.0
+        ]
+      },
+      {
+        "time": 0.84,
+        "rotation_degrees": 0.0,
+        "translation": [
+          4.0,
+          -3.0
+        ]
+      },
+      {
+        "time": 1.0,
+        "rotation_degrees": 0.0,
+        "translation": [
+          3.0,
+          -3.0
+        ]
+      }
+    ],
+    "Spine": [
+      {
+        "time": 0.0,
+        "rotation_degrees": 0.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.16,
+        "rotation_degrees": 1.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.34,
+        "rotation_degrees": -1.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.5,
+        "rotation_degrees": 0.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.66,
+        "rotation_degrees": 1.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.84,
+        "rotation_degrees": -1.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 1.0,
+        "rotation_degrees": 0.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "Head": [
+      {
+        "time": 0.0,
+        "rotation_degrees": 0.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.16,
+        "rotation_degrees": -1.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.34,
+        "rotation_degrees": 1.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.5,
+        "rotation_degrees": 0.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.66,
+        "rotation_degrees": -1.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.84,
+        "rotation_degrees": 1.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 1.0,
+        "rotation_degrees": 0.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "LegFarUpper": [
+      {
+        "time": 0.0,
+        "rotation_degrees": 75.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.25,
+        "rotation_degrees": 5.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.4,
+        "rotation_degrees": -45.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.5,
+        "rotation_degrees": -18.6,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.75,
+        "rotation_degrees": 35.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 1.0,
+        "rotation_degrees": 75.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "LegFarLower": [
+      {
+        "time": 0.0,
+        "rotation_degrees": 48.6,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.25,
+        "rotation_degrees": 48.6,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.4,
+        "rotation_degrees": 48.6,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.5,
+        "rotation_degrees": -41.4,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.8,
+        "rotation_degrees": -41.4,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 1.0,
+        "rotation_degrees": 48.6,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "FootFar": [
+      {
+        "time": 0.0,
+        "rotation_degrees": -26.5,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.16,
+        "rotation_degrees": -12.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.34,
+        "rotation_degrees": -21.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.5,
+        "rotation_degrees": 54.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.66,
+        "rotation_degrees": 4.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.84,
+        "rotation_degrees": 23.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 1.0,
+        "rotation_degrees": -26.5,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "LegNearUpper": [
+      {
+        "time": 0.0,
+        "rotation_degrees": -55.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.25,
+        "rotation_degrees": 0.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.5,
+        "rotation_degrees": 45.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.75,
+        "rotation_degrees": -20.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.9,
+        "rotation_degrees": -93.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 1.0,
+        "rotation_degrees": -55.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "LegNearLower": [
+      {
+        "time": 0.0,
+        "rotation_degrees": -10.2,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.3,
+        "rotation_degrees": -10.2,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.5,
+        "rotation_degrees": 79.8,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.75,
+        "rotation_degrees": 79.8,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.9,
+        "rotation_degrees": 79.8,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 1.0,
+        "rotation_degrees": -10.2,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "FootNear": [
+      {
+        "time": 0.0,
+        "rotation_degrees": 44.6,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.16,
+        "rotation_degrees": -5.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.34,
+        "rotation_degrees": 8.4,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.5,
+        "rotation_degrees": -24.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.66,
+        "rotation_degrees": -8.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.84,
+        "rotation_degrees": 3.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 1.0,
+        "rotation_degrees": 44.6,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "ArmFarUpper": [
+      {
+        "time": 0.0,
+        "rotation_degrees": -31.2,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.16,
+        "rotation_degrees": 0.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.34,
+        "rotation_degrees": 35.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.5,
+        "rotation_degrees": 69.6,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.66,
+        "rotation_degrees": 35.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.84,
+        "rotation_degrees": 0.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 1.0,
+        "rotation_degrees": -31.2,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "ArmFarFore": [
+      {
+        "time": 0.0,
+        "rotation_degrees": -55.9,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.16,
+        "rotation_degrees": -35.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.34,
+        "rotation_degrees": -15.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.5,
+        "rotation_degrees": 6.3,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.66,
+        "rotation_degrees": -15.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.84,
+        "rotation_degrees": -35.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 1.0,
+        "rotation_degrees": -55.9,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "ArmNearUpper": [
+      {
+        "time": 0.0,
+        "rotation_degrees": 59.2,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.16,
+        "rotation_degrees": 25.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.34,
+        "rotation_degrees": -10.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.5,
+        "rotation_degrees": -41.6,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.66,
+        "rotation_degrees": -10.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.84,
+        "rotation_degrees": 25.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 1.0,
+        "rotation_degrees": 59.2,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "ArmNearFore": [
+      {
+        "time": 0.0,
+        "rotation_degrees": 86.8,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.16,
+        "rotation_degrees": 65.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.34,
+        "rotation_degrees": 45.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.5,
+        "rotation_degrees": 24.6,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.66,
+        "rotation_degrees": 45.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.84,
+        "rotation_degrees": 65.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 1.0,
+        "rotation_degrees": 86.8,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  }
+}

@@ -56,6 +56,12 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	if is_on_floor():
 		_finish_idle_jump()
+		if not _playing_idle_jump:
+			_character_visual.play(
+				"idle" if is_zero_approx(move_strength) else "run_level1"
+			)
+	elif not _playing_idle_jump:
+		_character_visual.play("idle")
 
 
 func _finish_idle_jump() -> void:

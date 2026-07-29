@@ -9,7 +9,8 @@
   "animations": {
     "idle": "assets/characters/stickman_v001/animations/idle_combat.animation.json",
     "idle_combat": "assets/characters/stickman_v001/animations/idle_combat.animation.json",
-    "jump_idle": "assets/characters/stickman_v001/animations/jump_idle.animation.json"
+    "jump_idle": "assets/characters/stickman_v001/animations/jump_idle.animation.json",
+    "run_level1": "assets/characters/stickman_v001/animations/run_level1.animation.json"
   },
   "canvas": {
     "width": 320,

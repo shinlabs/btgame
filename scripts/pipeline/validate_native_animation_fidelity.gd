@@ -15,6 +15,10 @@ const CLIPS := {
 		"res://assets/characters/stickman_v001/animations/"
 		+ "jump_idle.animation.json"
 	),
+	"run_level1": (
+		"res://assets/characters/stickman_v001/animations/"
+		+ "run_level1.animation.json"
+	),
 }
 const POSITION_TOLERANCE := 0.001
 const ROTATION_TOLERANCE := 0.0001
@@ -120,7 +124,10 @@ func _validate() -> void:
 
 	print(
 		"BTGAME_NATIVE_ANIMATION_FIDELITY_OK "
-		+ "animations=idle,jump_idle poses=%d bones=15 playback=AnimationPlayer"
+		+ (
+			"animations=idle,jump_idle,run_level1 "
+			+ "poses=%d bones=15 playback=AnimationPlayer"
+		)
 		% compared_poses
 	)
 	keyframed_visual.free()

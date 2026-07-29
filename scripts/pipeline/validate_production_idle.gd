@@ -35,6 +35,7 @@ func _validate() -> void:
 	if (
 		not animation_player.has_animation(&"idle")
 		or not animation_player.has_animation(&"jump_idle")
+		or not animation_player.has_animation(&"run_level1")
 	):
 		_fail("AnimationLibrary de production incomplète.", 77)
 		return
@@ -43,6 +44,8 @@ func _validate() -> void:
 		animation_player.get_animation(&"idle").get_track_count()
 			!= expected_track_count
 		or animation_player.get_animation(&"jump_idle").get_track_count()
+			!= expected_track_count
+		or animation_player.get_animation(&"run_level1").get_track_count()
 			!= expected_track_count
 	):
 		_fail("Les animations natives ne couvrent pas tous les os.", 80)
@@ -98,8 +101,8 @@ func _validate() -> void:
 	if player.position.x <= start_x or visual.scale.x <= 0.0:
 		_fail("Le déplacement vers la droite ou l’orientation a échoué.", 63)
 		return
-	if visual.current_animation() != "idle":
-		_fail("Le déplacement a quitté la pose idle.", 64)
+	if visual.current_animation() != "run_level1":
+		_fail("Le déplacement au sol n’a pas activé run_level1.", 64)
 		return
 
 	var animation_speed_before_jump := 0.37
@@ -147,8 +150,8 @@ func _validate() -> void:
 	if player.position.x >= before_left or visual.scale.x >= 0.0:
 		_fail("Le déplacement vers la gauche ou l’orientation a échoué.", 67)
 		return
-	if visual.current_animation() != "idle":
-		_fail("Le déplacement vers la gauche a quitté la pose idle.", 68)
+	if visual.current_animation() != "run_level1":
+		_fail("Le déplacement vers la gauche n’a pas joué run_level1.", 68)
 		return
 
 	Input.action_press("move_right")
@@ -168,7 +171,10 @@ func _validate() -> void:
 		(
 			"BTGAME_PRODUCTION_IDLE_OK "
 			+ "parts=%d/%d movement=left_right jump_idle=true "
-			+ "running_jump=idle landing=idle playback=AnimationPlayer"
+			+ (
+				"run_level1=true running_jump=idle "
+				+ "landing=idle playback=AnimationPlayer"
+			)
 		)
 		% [renderer.part_count, renderer.expected_part_count]
 	)
