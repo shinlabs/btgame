@@ -30,8 +30,8 @@ This document is the canonical, evolving statement of the game vision for btgame
   generic; future enemy anatomy, animation and gameplay must not depend on the
   player scene. Approved animation JSON files remain the authoring and review
   source. The player production rig converts them into a versioned native
-  `AnimationLibrary` and plays `idle`, `jump_idle` and `run_level1` with
-  `AnimationPlayer`;
+  `AnimationLibrary` and plays `idle`, `jump_idle`, `jump_run` and
+  `run_level1` with `AnimationPlayer`;
   the direct JSON reader is isolated to the fidelity laboratory. The former
   procedural mannequin and its rejected walk/jump/fall/combat poses have been
   removed.

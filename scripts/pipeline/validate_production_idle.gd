@@ -35,6 +35,7 @@ func _validate() -> void:
 	if (
 		not animation_player.has_animation(&"idle")
 		or not animation_player.has_animation(&"jump_idle")
+		or not animation_player.has_animation(&"jump_run")
 		or not animation_player.has_animation(&"run_level1")
 	):
 		_fail("AnimationLibrary de production incomplète.", 77)
@@ -44,6 +45,8 @@ func _validate() -> void:
 		animation_player.get_animation(&"idle").get_track_count()
 			!= expected_track_count
 		or animation_player.get_animation(&"jump_idle").get_track_count()
+			!= expected_track_count
+		or animation_player.get_animation(&"jump_run").get_track_count()
 			!= expected_track_count
 		or animation_player.get_animation(&"run_level1").get_track_count()
 			!= expected_track_count
@@ -162,17 +165,27 @@ func _validate() -> void:
 	if player.velocity.y >= 0.0:
 		_fail("Le saut avec élan n’a pas décollé.", 71)
 		return
-	if visual.current_animation() != "idle":
-		_fail("Le saut avec élan a activé jump_idle.", 72)
+	if visual.current_animation() != "jump_run":
+		_fail("Le saut avec élan n’a pas activé jump_run.", 72)
+		return
+	if rig.current_animation() != "jump_run":
+		_fail("AnimationPlayer n’a pas activé jump_run.", 85)
 		return
 	Input.action_release("move_right")
+	await _wait_until_grounded(player, 90)
+	if not player.is_on_floor():
+		_fail("Le joueur n’a pas retrouvé le sol après jump_run.", 86)
+		return
+	if visual.current_animation() != "idle":
+		_fail("Le joueur n’est pas revenu en idle après jump_run.", 87)
+		return
 
 	print(
 		(
 			"BTGAME_PRODUCTION_IDLE_OK "
 			+ "parts=%d/%d movement=left_right jump_idle=true "
 			+ (
-				"run_level1=true running_jump=idle "
+				"run_level1=true running_jump=jump_run "
 				+ "landing=idle playback=AnimationPlayer"
 			)
 		)

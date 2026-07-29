@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "name": "jump_run",
+  "rig": "assets/characters/stickman_v001/stickman_v001.preview_rig.json",
+  "fps": 24,
+  "duration_seconds": 1.25,
+  "loop": false,
+  "output_gif": "assets/generated/characters/stickman_v001/previews/jump_run.gif",
+  "tracks": {
+    "Root": [
+      {"time": 0.0, "rotation_degrees": 0.0, "translation": [3.0, -3.0]},
+      {"time": 0.1, "rotation_degrees": 1.0, "translation": [5.0, 8.0]},
+      {"time": 0.4, "rotation_degrees": -2.0, "translation": [8.0, -70.0]},
+      {"time": 0.68, "rotation_degrees": 0.0, "translation": [6.0, -35.0]},
+      {"time": 0.8, "rotation_degrees": 1.0, "translation": [4.0, 8.0]},
+      {"time": 0.9, "rotation_degrees": 0.0, "translation": [2.0, 4.0]},
+      {"time": 1.0, "rotation_degrees": 0.0, "translation": [0.0, 0.0]}
+    ],
+    "Spine": [
+      {"time": 0.0, "rotation_degrees": 0.0, "translation": [0.0, 0.0]},
+      {"time": 0.1, "rotation_degrees": 12.0, "translation": [0.0, 2.0]},
+      {"time": 0.4, "rotation_degrees": -4.0, "translation": [0.0, 0.0]},
+      {"time": 0.68, "rotation_degrees": 6.0, "translation": [0.0, 0.0]},
+      {"time": 0.8, "rotation_degrees": 10.0, "translation": [0.0, 2.0]},
+      {"time": 0.9, "rotation_degrees": 4.0, "translation": [0.0, 1.0]},
+      {"time": 1.0, "rotation_degrees": 0.0, "translation": [0.0, 0.0]}
+    ],
+    "Head": [
+      {"time": 0.0, "rotation_degrees": 0.0, "translation": [0.0, 0.0]},
+      {"time": 0.1, "rotation_degrees": -7.0, "translation": [0.0, 0.0]},
+      {"time": 0.4, "rotation_degrees": 5.0, "translation": [0.0, 0.0]},
+      {"time": 0.68, "rotation_degrees": 0.0, "translation": [0.0, 0.0]},
+      {"time": 0.8, "rotation_degrees": -5.0, "translation": [0.0, 0.0]},
+      {"time": 0.9, "rotation_degrees": -2.0, "translation": [0.0, 0.0]},
+      {"time": 1.0, "rotation_degrees": 0.0, "translation": [0.0, 0.0]}
+    ],
+    "LegFarUpper": [
+      {"time": 0.0, "rotation_degrees": 75.0, "translation": [0.0, 0.0]},
+      {"time": 0.1, "rotation_degrees": 35.0, "translation": [0.0, 0.0]},
+      {"time": 0.4, "rotation_degrees": -48.0, "translation": [0.0, 0.0]},
+      {"time": 0.68, "rotation_degrees": 16.0, "translation": [0.0, 0.0]},
+      {"time": 0.8, "rotation_degrees": -20.0, "translation": [0.0, 0.0]},
+      {"time": 0.9, "rotation_degrees": -8.0, "translation": [0.0, 0.0]},
+      {"time": 1.0, "rotation_degrees": 0.0, "translation": [0.0, 0.0]}
+    ],
+    "LegFarLower": [
+      {"time": 0.0, "rotation_degrees": 48.6, "translation": [0.0, 0.0]},
+      {"time": 0.1, "rotation_degrees": 65.0, "translation": [0.0, 0.0]},
+      {"time": 0.4, "rotation_degrees": 96.0, "translation": [0.0, 0.0]},
+      {"time": 0.68, "rotation_degrees": -25.0, "translation": [0.0, 0.0]},
+      {"time": 0.8, "rotation_degrees": 55.0, "translation": [0.0, 0.0]},
+      {"time": 0.9, "rotation_degrees": 20.0, "translation": [0.0, 0.0]},
+      {"time": 1.0, "rotation_degrees": 0.0, "translation": [0.0, 0.0]}
+    ],
+    "FootFar": [
+      {"time": 0.0, "rotation_degrees": -26.5, "translation": [0.0, 0.0]},
+      {"time": 0.1, "rotation_degrees": -18.0, "translation": [0.0, 0.0]},
+      {"time": 0.4, "rotation_degrees": -28.0, "translation": [0.0, 0.0]},
+      {"time": 0.68, "rotation_degrees": 10.0, "translation": [0.0, 0.0]},
+      {"time": 0.8, "rotation_degrees": -12.0, "translation": [0.0, 0.0]},
+      {"time": 0.9, "rotation_degrees": -5.0, "translation": [0.0, 0.0]},
+      {"time": 1.0, "rotation_degrees": 0.0, "translation": [0.0, 0.0]}
+    ],
+    "LegNearUpper": [
+      {"time": 0.0, "rotation_degrees": -55.0, "translation": [0.0, 0.0]},
+      {"time": 0.1, "rotation_degrees": -25.0, "translation": [0.0, 0.0]},
+      {"time": 0.4, "rotation_degrees": -28.0, "translation": [0.0, 0.0]},
+      {"time": 0.68, "rotation_degrees": -18.0, "translation": [0.0, 0.0]},
+      {"time": 0.8, "rotation_degrees": -35.0, "translation": [0.0, 0.0]},
+      {"time": 0.9, "rotation_degrees": -12.0, "translation": [0.0, 0.0]},
+      {"time": 1.0, "rotation_degrees": 0.0, "translation": [0.0, 0.0]}
+    ],
+    "LegNearLower": [
+      {"time": 0.0, "rotation_degrees": -10.2, "translation": [0.0, 0.0]},
+      {"time": 0.1, "rotation_degrees": 50.0, "translation": [0.0, 0.0]},
+      {"time": 0.4, "rotation_degrees": 62.0, "translation": [0.0, 0.0]},
+      {"time": 0.68, "rotation_degrees": 24.0, "translation": [0.0, 0.0]},
+      {"time": 0.8, "rotation_degrees": 55.0, "translation": [0.0, 0.0]},
+      {"time": 0.9, "rotation_degrees": 18.0, "translation": [0.0, 0.0]},
+      {"time": 1.0, "rotation_degrees": 0.0, "translation": [0.0, 0.0]}
+    ],
+    "FootNear": [
+      {"time": 0.0, "rotation_degrees": 44.6, "translation": [0.0, 0.0]},
+      {"time": 0.1, "rotation_degrees": 12.0, "translation": [0.0, 0.0]},
+      {"time": 0.4, "rotation_degrees": -18.0, "translation": [0.0, 0.0]},
+      {"time": 0.68, "rotation_degrees": -8.0, "translation": [0.0, 0.0]},
+      {"time": 0.8, "rotation_degrees": 8.0, "translation": [0.0, 0.0]},
+      {"time": 0.9, "rotation_degrees": 3.0, "translation": [0.0, 0.0]},
+      {"time": 1.0, "rotation_degrees": 0.0, "translation": [0.0, 0.0]}
+    ],
+    "ArmFarUpper": [
+      {"time": 0.0, "rotation_degrees": -31.2, "translation": [0.0, 0.0]},
+      {"time": 0.1, "rotation_degrees": -40.0, "translation": [0.0, 0.0]},
+      {"time": 0.4, "rotation_degrees": -8.0, "translation": [0.0, 0.0]},
+      {"time": 0.68, "rotation_degrees": 4.0, "translation": [0.0, 0.0]},
+      {"time": 0.8, "rotation_degrees": -6.0, "translation": [0.0, 0.0]},
+      {"time": 0.9, "rotation_degrees": -2.0, "translation": [0.0, 0.0]},
+      {"time": 1.0, "rotation_degrees": 0.0, "translation": [0.0, 0.0]}
+    ],
+    "ArmFarFore": [
+      {"time": 0.0, "rotation_degrees": -55.9, "translation": [0.0, 0.0]},
+      {"time": 0.1, "rotation_degrees": -45.0, "translation": [0.0, 0.0]},
+      {"time": 0.4, "rotation_degrees": -10.0, "translation": [0.0, 0.0]},
+      {"time": 0.68, "rotation_degrees": -3.0, "translation": [0.0, 0.0]},
+      {"time": 0.8, "rotation_degrees": -8.0, "translation": [0.0, 0.0]},
+      {"time": 0.9, "rotation_degrees": -3.0, "translation": [0.0, 0.0]},
+      {"time": 1.0, "rotation_degrees": 0.0, "translation": [0.0, 0.0]}
+    ],
+    "ArmNearUpper": [
+      {"time": 0.0, "rotation_degrees": 59.2, "translation": [0.0, 0.0]},
+      {"time": 0.1, "rotation_degrees": 65.0, "translation": [0.0, 0.0]},
+      {"time": 0.4, "rotation_degrees": 12.0, "translation": [0.0, 0.0]},
+      {"time": 0.68, "rotation_degrees": 4.0, "translation": [0.0, 0.0]},
+      {"time": 0.8, "rotation_degrees": 10.0, "translation": [0.0, 0.0]},
+      {"time": 0.9, "rotation_degrees": 3.0, "translation": [0.0, 0.0]},
+      {"time": 1.0, "rotation_degrees": 0.0, "translation": [0.0, 0.0]}
+    ],
+    "ArmNearFore": [
+      {"time": 0.0, "rotation_degrees": 86.8, "translation": [0.0, 0.0]},
+      {"time": 0.1, "rotation_degrees": 80.0, "translation": [0.0, 0.0]},
+      {"time": 0.4, "rotation_degrees": 8.0, "translation": [0.0, 0.0]},
+      {"time": 0.68, "rotation_degrees": -4.0, "translation": [0.0, 0.0]},
+      {"time": 0.8, "rotation_degrees": 8.0, "translation": [0.0, 0.0]},
+      {"time": 0.9, "rotation_degrees": 3.0, "translation": [0.0, 0.0]},
+      {"time": 1.0, "rotation_degrees": 0.0, "translation": [0.0, 0.0]}
+    ]
+  }
+}

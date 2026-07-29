@@ -11,7 +11,7 @@ extends Skeleton2D
 	"res://assets/characters/stickman_v001/stickman_v001.preview_rig.json"
 )
 @export var required_animations := PackedStringArray(
-	["idle", "jump_idle", "run_level1"]
+	["idle", "jump_idle", "jump_run", "run_level1"]
 )
 @export var apply_authored_root_translation := false
 

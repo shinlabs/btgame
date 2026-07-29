@@ -15,6 +15,10 @@ const CLIPS := {
 		"res://assets/characters/stickman_v001/animations/"
 		+ "jump_idle.animation.json"
 	),
+	"jump_run": (
+		"res://assets/characters/stickman_v001/animations/"
+		+ "jump_run.animation.json"
+	),
 	"run_level1": (
 		"res://assets/characters/stickman_v001/animations/"
 		+ "run_level1.animation.json"
@@ -125,7 +129,7 @@ func _validate() -> void:
 	print(
 		"BTGAME_NATIVE_ANIMATION_FIDELITY_OK "
 		+ (
-			"animations=idle,jump_idle,run_level1 "
+			"animations=idle,jump_idle,jump_run,run_level1 "
 			+ "poses=%d bones=15 playback=AnimationPlayer"
 		)
 		% compared_poses

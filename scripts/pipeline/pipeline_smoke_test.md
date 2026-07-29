@@ -144,8 +144,11 @@ les attaches déclaratives, la lecture par `AnimationPlayer` et l’intégration
 `scenes/player/character_visual.tscn`, les déplacements gauche/droite et le
 saut. Elle vérifie aussi que le joueur et l’ennemi possèdent des profils de
 collision et des scènes visuelles distincts. Le visuel doit rester en `idle`
-pendant les déplacements au sol. Un saut déclenché sans déplacement horizontal
-doit activer `jump_idle`, puis revenir en `idle` dès l’atterrissage.
+sans entrée et jouer `run_level1` pendant les déplacements au sol. Un saut
+déclenché sans déplacement horizontal doit activer `jump_idle`, puis revenir
+en `idle` dès l’atterrissage. Un saut avec une direction maintenue doit activer
+`jump_run`, puis revenir vers `idle` ou `run_level1` selon l’entrée de
+déplacement à la réception.
 
 ## Validation avec GIF
 

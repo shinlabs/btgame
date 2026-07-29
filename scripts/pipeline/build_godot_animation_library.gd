@@ -48,8 +48,16 @@ func _initialize() -> void:
 			return
 		source_paths[source_path] = animation_alias
 
-	if not library.has_animation(&"idle") or not library.has_animation(&"jump_idle"):
-		push_error("La bibliothèque de production doit contenir idle et jump_idle.")
+	if (
+		not library.has_animation(&"idle")
+		or not library.has_animation(&"jump_idle")
+		or not library.has_animation(&"jump_run")
+		or not library.has_animation(&"run_level1")
+	):
+		push_error(
+			"La bibliothèque de production doit contenir "
+			+ "idle, jump_idle, jump_run et run_level1."
+		)
 		quit(84)
 		return
 

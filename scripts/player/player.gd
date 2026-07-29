@@ -11,7 +11,7 @@ extends CharacterBody2D
 
 var _coyote_timer: float = 0.0
 var _jump_buffer_timer: float = 0.0
-var _playing_idle_jump: bool = false
+var _playing_jump: bool = false
 
 @onready var _character_visual: CharacterVisual = $CharacterVisual
 @onready var _collision_shape: CollisionShape2D = $CollisionShape2D
@@ -26,7 +26,7 @@ func _physics_process(delta: float) -> void:
 	var move_strength := Input.get_axis("move_left", "move_right")
 
 	if grounded:
-		_finish_idle_jump()
+		_finish_jump()
 		_coyote_timer = coyote_time
 		velocity.y = 0.0
 	else:
@@ -43,9 +43,11 @@ func _physics_process(delta: float) -> void:
 		velocity.y = jump_velocity
 		_jump_buffer_timer = 0.0
 		_coyote_timer = 0.0
-		if is_zero_approx(move_strength):
-			_playing_idle_jump = true
-			_character_visual.play("jump_idle", true)
+		_playing_jump = true
+		_character_visual.play(
+			"jump_idle" if is_zero_approx(move_strength) else "jump_run",
+			true,
+		)
 
 	if Input.is_action_just_released("jump") and velocity.y < 0.0:
 		velocity.y *= short_hop_cut
@@ -55,17 +57,16 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	if is_on_floor():
-		_finish_idle_jump()
-		if not _playing_idle_jump:
+		_finish_jump()
+		if not _playing_jump:
 			_character_visual.play(
 				"idle" if is_zero_approx(move_strength) else "run_level1"
 			)
-	elif not _playing_idle_jump:
+	elif not _playing_jump:
 		_character_visual.play("idle")
 
 
-func _finish_idle_jump() -> void:
-	if not _playing_idle_jump:
+func _finish_jump() -> void:
+	if not _playing_jump:
 		return
-	_playing_idle_jump = false
-	_character_visual.play("idle", true)
+	_playing_jump = false

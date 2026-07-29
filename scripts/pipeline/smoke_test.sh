@@ -10,6 +10,7 @@ CONFIG_FILE="$REPO_ROOT/.btgame-tools.local"
 MANIFEST_REL="assets/characters/stickman_v001/stickman_v001.combat.character.json"
 ANIMATION_REL="assets/characters/stickman_v001/animations/idle_combat.animation.json"
 JUMP_ANIMATION_REL="assets/characters/stickman_v001/animations/jump_idle.animation.json"
+RUN_JUMP_ANIMATION_REL="assets/characters/stickman_v001/animations/jump_run.animation.json"
 NATIVE_LIBRARY_REL="assets/generated/characters/stickman_v001/combat/stickman_v001.animation_library.tres"
 CAPTURE_GIF=false
 EXPORT_ONLY=false
@@ -36,6 +37,7 @@ require_file "$CONFIG_FILE"
 require_file "$REPO_ROOT/$MANIFEST_REL"
 require_file "$REPO_ROOT/$ANIMATION_REL"
 require_file "$REPO_ROOT/$JUMP_ANIMATION_REL"
+require_file "$REPO_ROOT/$RUN_JUMP_ANIMATION_REL"
 require_file "$SCRIPT_DIR/export_inkscape_character.py"
 require_file "$SCRIPT_DIR/build_godot_animation_library.gd"
 
@@ -115,6 +117,17 @@ run_logged \
 grep -q "BTGAME_GODOT_KEYFRAMED_ANIMATION_OK" "$LOG_DIR/godot_jump_keyframes.log" \
     || fail "Le rig jump_idle n’a pas émis son marqueur de succès."
 
+run_logged \
+    "Validation des keyframes jump_run partagées" \
+    "$LOG_DIR/godot_run_jump_keyframes.log" \
+    "$GODOT_PATH" --headless --path "$REPO_ROOT" \
+    --script res://scripts/pipeline/validate_keyframed_animation.gd \
+    -- --animation="res://$RUN_JUMP_ANIMATION_REL"
+
+grep -q "BTGAME_GODOT_KEYFRAMED_ANIMATION_OK" \
+    "$LOG_DIR/godot_run_jump_keyframes.log" \
+    || fail "Le rig jump_run n’a pas émis son marqueur de succès."
+
 print_section "Étape 3/3 — Personnage de production"
 run_logged \
     "Conversion des JSON approuvés en AnimationLibrary Godot" \
@@ -137,7 +150,7 @@ grep -q "BTGAME_NATIVE_ANIMATION_FIDELITY_OK" \
     || fail "La conversion native diverge des keyframes approuvées."
 
 run_logged \
-    "Validation idle, déplacements et saut idle animé" \
+    "Validation idle, déplacements et sauts idle/course animés" \
     "$LOG_DIR/godot_production_idle.log" \
     "$GODOT_PATH" --headless --path "$REPO_ROOT" \
     --script res://scripts/pipeline/validate_production_idle.gd
@@ -172,6 +185,7 @@ fi
     echo "  Renderer production      : OK"
     echo "  Déplacements gauche/droite: OK"
     echo "  Saut depuis idle animé   : OK"
+    echo "  Saut depuis course animé : OK"
     echo "  Profils joueur/ennemi    : OK, séparés"
     echo "  GIF de fidélité          : $GIF_STATUS"
     echo
