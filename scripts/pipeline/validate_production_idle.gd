@@ -107,9 +107,18 @@ func _validate() -> void:
 	if visual.current_animation() != "run_level1":
 		_fail("Le déplacement au sol n’a pas activé run_level1.", 64)
 		return
+	var expected_run_speed := (
+		float(player.get("forward_speed"))
+		/ maxf(float(player.get("run_reference_speed")), 1.0)
+	)
+	if not is_equal_approx(rig.animation_speed, expected_run_speed):
+		_fail(
+			"La cadence de course n’est pas synchronisée : %.3f != %.3f."
+			% [rig.animation_speed, expected_run_speed],
+			88,
+		)
+		return
 
-	var animation_speed_before_jump := 0.37
-	rig.set_animation_speed(animation_speed_before_jump)
 	var jump_start_y := player.position.y
 	Input.action_press("jump")
 	await physics_frame
@@ -124,8 +133,8 @@ func _validate() -> void:
 	if rig.current_animation() != "jump_idle":
 		_fail("AnimationPlayer n’a pas activé jump_idle.", 78)
 		return
-	if not is_equal_approx(rig.animation_speed, animation_speed_before_jump):
-		_fail("Le saut idle a modifié la vitesse d’animation.", 74)
+	if not is_equal_approx(rig.animation_speed, 1.0):
+		_fail("Le saut idle n’a pas restauré la cadence normale.", 74)
 		return
 	var hips := rig.get_node("Hips") as Bone2D
 	if rig.apply_authored_root_translation or not is_zero_approx(hips.position.y):
@@ -142,8 +151,8 @@ func _validate() -> void:
 	if rig.current_animation() != "idle":
 		_fail("AnimationPlayer n’est pas revenu en idle.", 79)
 		return
-	if not is_equal_approx(rig.animation_speed, animation_speed_before_jump):
-		_fail("L’atterrissage a modifié la vitesse d’animation.", 75)
+	if not is_equal_approx(rig.animation_speed, 1.0):
+		_fail("L’atterrissage n’a pas conservé la cadence normale.", 75)
 		return
 
 	var before_left := player.position.x
@@ -170,6 +179,9 @@ func _validate() -> void:
 		return
 	if rig.current_animation() != "jump_run":
 		_fail("AnimationPlayer n’a pas activé jump_run.", 85)
+		return
+	if not is_equal_approx(rig.animation_speed, 1.0):
+		_fail("jump_run n’a pas restauré la cadence normale.", 89)
 		return
 	Input.action_release("move_right")
 	await _wait_until_grounded(player, 90)

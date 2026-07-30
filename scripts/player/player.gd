@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
-@export var forward_speed: float = 220.0
+@export var forward_speed: float = 195.0
+@export_range(1.0, 2000.0, 1.0, "or_greater") var run_reference_speed := 160.0
 @export var gravity: float = 1400.0
 @export var fall_gravity_multiplier: float = 1.5
 @export var jump_velocity: float = -620.0
@@ -19,6 +20,7 @@ var _playing_jump: bool = false
 func _ready() -> void:
 	if collision_profile == null or not collision_profile.apply_to(_collision_shape):
 		push_error("Le profil de collision du joueur est invalide.")
+	_character_visual.set_animation_speed(1.0)
 	_character_visual.play("idle")
 
 func _physics_process(delta: float) -> void:
@@ -44,6 +46,7 @@ func _physics_process(delta: float) -> void:
 		_jump_buffer_timer = 0.0
 		_coyote_timer = 0.0
 		_playing_jump = true
+		_character_visual.set_animation_speed(1.0)
 		_character_visual.play(
 			"jump_idle" if is_zero_approx(move_strength) else "jump_run",
 			true,
@@ -59,10 +62,16 @@ func _physics_process(delta: float) -> void:
 	if is_on_floor():
 		_finish_jump()
 		if not _playing_jump:
-			_character_visual.play(
-				"idle" if is_zero_approx(move_strength) else "run_level1"
-			)
+			if is_zero_approx(move_strength):
+				_character_visual.set_animation_speed(1.0)
+				_character_visual.play("idle")
+			else:
+				_character_visual.set_animation_speed(
+					absf(velocity.x) / maxf(run_reference_speed, 1.0)
+				)
+				_character_visual.play("run_level1")
 	elif not _playing_jump:
+		_character_visual.set_animation_speed(1.0)
 		_character_visual.play("idle")
 
 
