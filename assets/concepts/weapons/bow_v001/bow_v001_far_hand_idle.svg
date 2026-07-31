@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+  width="640"
+  height="640"
+  viewBox="0 0 320 320">
+  <title>BTGame — bow held in the far hand during combat idle</title>
+  <desc>
+    Inkscape visual exploration. The bow is held vertically in the relaxed far
+    hand while the approved combat idle body and near limbs remain unchanged.
+  </desc>
+
+  <g id="PREVIEW_Background" inkscape:groupmode="layer" inkscape:label="Preview Background">
+    <rect width="320" height="320" fill="#101823"/>
+    <path d="M36 274 H284" fill="none" stroke="#587087" stroke-width="1.5"/>
+    <ellipse cx="164" cy="277" rx="72" ry="7" fill="#080d14" opacity="0.45"/>
+  </g>
+
+  <g
+    id="EQUIPMENT_BowFarHand"
+    inkscape:groupmode="layer"
+    inkscape:label="Equipment — Bow in Far Hand"
+    transform="translate(210 205) rotate(40) scale(-0.56 0.56) translate(-110 -160)">
+    <use href="bow_v001.svg#BOW_String"/>
+    <use href="bow_v001.svg#BOW_Stave"/>
+    <use href="bow_v001.svg#BOW_Grip"/>
+  </g>
+
+  <g id="CHARACTER_FarLeg" inkscape:groupmode="layer" inkscape:label="Character — Far Leg">
+    <use href="../../../characters/stickman_v001/source/poses/stickman_v001_idle_combat.svg#POSE_LegFarUpper"/>
+    <use href="../../../characters/stickman_v001/source/poses/stickman_v001_idle_combat.svg#POSE_LegFarLower"/>
+    <use href="../../../characters/stickman_v001/source/poses/stickman_v001_idle_combat.svg#POSE_FootFar"/>
+  </g>
+
+  <g id="CHARACTER_FarArm" inkscape:groupmode="layer" inkscape:label="Character — Far Arm Holding Bow">
+    <g id="POSE_ArmFarUpper" inkscape:label="Arm Far Upper">
+      <path d="M178 151 L180 180" fill="none" stroke="#18212c" stroke-width="16" stroke-linecap="round"/>
+      <path d="M178 151 L180 180" fill="none" stroke="#93a5b8" stroke-width="11" stroke-linecap="round"/>
+    </g>
+    <g id="POSE_ArmFarFore" inkscape:label="Arm Far Forearm">
+      <path d="M180 180 L210 205" fill="none" stroke="#18212c" stroke-width="15" stroke-linecap="round"/>
+      <path d="M180 180 L210 205" fill="none" stroke="#93a5b8" stroke-width="10" stroke-linecap="round"/>
+    </g>
+    <g id="POSE_HandFar" inkscape:label="Hand Far Gripping Bow">
+      <rect x="203" y="196" width="14" height="18" rx="6" fill="#93a5b8" stroke="#18212c" stroke-width="3" transform="rotate(-50 210 205)"/>
+    </g>
+  </g>
+
+  <g id="CHARACTER_Body" inkscape:groupmode="layer" inkscape:label="Character — Body">
+    <use href="../../../characters/stickman_v001/source/poses/stickman_v001_idle_combat.svg#POSE_Body"/>
+  </g>
+
+  <g id="CHARACTER_NearLimbs" inkscape:groupmode="layer" inkscape:label="Character — Near Limbs">
+    <use href="../../../characters/stickman_v001/source/poses/stickman_v001_idle_combat.svg#POSE_NearLimbs"/>
+  </g>
+</svg>

@@ -13,6 +13,8 @@ var load_errors: PackedStringArray = []
 var part_count: int = 0
 var expected_part_count: int = 0
 var _skeleton: Skeleton2D
+var _parts: Array[Sprite2D] = []
+var _parts_visible := true
 
 
 func _ready() -> void:
@@ -34,6 +36,12 @@ func is_valid() -> bool:
 		and expected_part_count > 0
 		and part_count == expected_part_count
 	)
+
+
+func set_parts_visible(parts_visible: bool) -> void:
+	_parts_visible = parts_visible
+	for sprite in _parts:
+		sprite.visible = parts_visible
 
 
 func _load_manifest() -> void:
@@ -91,7 +99,9 @@ func _attach_part(generated_root: String, part: Dictionary) -> void:
 	sprite.offset = -Vector2(float(pivot[0]), float(pivot[1]))
 	sprite.z_as_relative = false
 	sprite.z_index = int(part.get("z_index", 1))
+	sprite.visible = _parts_visible
 	target.add_child(sprite)
+	_parts.append(sprite)
 	part_count += 1
 
 

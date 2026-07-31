@@ -6,6 +6,9 @@ extends Node2D
 
 @export_node_path("Node") var rig_path: NodePath = NodePath("Rig")
 @export_node_path("Node") var renderer_path: NodePath = NodePath("Renderer")
+@export_node_path("Node") var weapon_controller_path: NodePath = NodePath(
+	"Rig/Hips/Spine/BowEquipment"
+)
 
 const SWORD_DRAW_ANIMATION := &"draw_sword"
 const SWORD_DEPTH_SWITCH_PROGRESS := 0.17
@@ -28,6 +31,7 @@ var _sword_drawn := false
 @onready var _hand_sword := get_node_or_null(
 	"Rig/Hips/Spine/ArmFrontUpper/ArmFrontFore/HandFront/HandSword",
 ) as Sprite2D
+@onready var _weapon_controller: Node = get_node_or_null(weapon_controller_path)
 
 
 func _ready() -> void:
@@ -188,3 +192,21 @@ func _on_weapon_animation_finished(animation_name: StringName) -> void:
 		_hand_sword.visible = true
 		_hand_sword.z_index = SWORD_IN_HAND_Z
 	_sword_sheathing = false
+
+
+func toggle_weapon() -> bool:
+	if _weapon_controller and _weapon_controller.has_method("toggle"):
+		return bool(_weapon_controller.call("toggle"))
+	return false
+
+
+func is_weapon_equipped() -> bool:
+	if _weapon_controller and _weapon_controller.has_method("is_equipped"):
+		return bool(_weapon_controller.call("is_equipped"))
+	return false
+
+
+func is_weapon_transitioning() -> bool:
+	if _weapon_controller and _weapon_controller.has_method("is_transitioning"):
+		return bool(_weapon_controller.call("is_transitioning"))
+	return false
