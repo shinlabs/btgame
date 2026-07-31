@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+  width="320"
+  height="320"
+  viewBox="0 0 320 320">
+  <title>BTGame — bow v001 carried on the character's back</title>
+  <desc>
+    Inkscape-only placement review. The approved character pose and the
+    standalone bow remain separate source assets.
+  </desc>
+
+  <g
+    id="PREVIEW_Background"
+    inkscape:groupmode="layer"
+    inkscape:label="Preview Background">
+    <rect width="320" height="320" fill="#101823"/>
+    <path d="M36 274 H284" fill="none" stroke="#587087" stroke-width="1.5"/>
+    <ellipse cx="158" cy="277" rx="66" ry="7" fill="#080d14" opacity="0.45"/>
+  </g>
+
+  <g
+    id="EQUIPMENT_BowBack"
+    inkscape:groupmode="layer"
+    inkscape:label="Equipment — Bow on Back"
+    transform="translate(105 90) scale(0.45) rotate(43 142 160)">
+    <g
+      id="EQUIPMENT_BowFlippedAroundGrip"
+      inkscape:label="Bow — Flipped Around Grip"
+      transform="translate(284 0) scale(-1 1)">
+      <use href="bow_v001_back.svg#BOW_BACK_String"/>
+      <use href="bow_v001_back.svg#BOW_BACK_Stave"/>
+      <use href="bow_v001_back.svg#BOW_BACK_Grip"/>
+    </g>
+  </g>
+
+  <g
+    id="CHARACTER_FarLimbs"
+    inkscape:groupmode="layer"
+    inkscape:label="Character — Far Limbs">
+    <use href="../../../characters/stickman_v001/source/poses/stickman_v001_idle_combat.svg#POSE_FarLimbs"/>
+  </g>
+
+  <g
+    id="CHARACTER_Body"
+    inkscape:groupmode="layer"
+    inkscape:label="Character — Body">
+    <use href="../../../characters/stickman_v001/source/poses/stickman_v001_idle_combat.svg#POSE_Body"/>
+  </g>
+
+  <g
+    id="CHARACTER_NearLimbs"
+    inkscape:groupmode="layer"
+    inkscape:label="Character — Near Limbs">
+    <use href="../../../characters/stickman_v001/source/poses/stickman_v001_idle_combat.svg#POSE_NearLimbs"/>
+  </g>
+</svg>

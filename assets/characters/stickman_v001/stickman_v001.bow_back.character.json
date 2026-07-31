@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "name": "stickman_v001_bow_back",
+  "display_name": "Stickman v001 — Bow Back",
+  "source_svg": "assets/concepts/weapons/bow_v001/bow_v001_on_character.svg",
+  "generated_root": "assets/generated/characters/stickman_v001/bow_back",
+  "source_preview": "source_preview.png",
+  "canvas": {
+    "width": 320,
+    "height": 320
+  },
+  "parts": [
+    {
+      "id": "EQUIPMENT_BowBack",
+      "file": "bow_back.png",
+      "bone": "Hips/Spine",
+      "pivot": [153.0, 199.0],
+      "z_index": 0
+    }
+  ]
+}

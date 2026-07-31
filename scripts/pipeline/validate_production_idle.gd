@@ -25,6 +25,7 @@ func _validate() -> void:
 	var visual := player.get_node("CharacterVisual") as CharacterVisual
 	var rig := visual.get_node("Rig") as NATIVE_CUTOUT_RIG
 	var renderer := visual.get_node("Renderer") as CutoutCharacterRenderer
+	var bow_renderer := visual.get_node("BowBackRenderer") as CutoutCharacterRenderer
 	if not rig.is_valid():
 		_fail("Rig natif de production invalide : %s" % rig.load_errors, 60)
 		return
@@ -92,6 +93,27 @@ func _validate() -> void:
 			],
 			61,
 		)
+		return
+	if (
+		not bow_renderer.is_valid()
+		or bow_renderer.part_count != 1
+		or bow_renderer.expected_part_count != 1
+	):
+		_fail(
+			"Renderer Bow Back invalide : parts=%d/%d errors=%s"
+			% [
+				bow_renderer.part_count,
+				bow_renderer.expected_part_count,
+				bow_renderer.load_errors,
+			],
+			88,
+		)
+		return
+	var bow_sprite := rig.get_node_or_null(
+		"Hips/Spine/EQUIPMENT_BowBack",
+	) as Sprite2D
+	if bow_sprite == null or bow_sprite.z_index != 0:
+		_fail("Bow Back absent du Spine ou couche incorrecte.", 89)
 		return
 	if visual.current_animation() != "idle":
 		_fail("La production ne démarre pas en idle.", 62)
@@ -195,7 +217,7 @@ func _validate() -> void:
 	print(
 		(
 			"BTGAME_PRODUCTION_IDLE_OK "
-			+ "parts=%d/%d movement=left_right jump_idle=true "
+			+ "parts=%d/%d bow_back=1/1 movement=left_right jump_idle=true "
 			+ (
 				"run_level1=true running_jump=jump_run "
 				+ "landing=idle playback=AnimationPlayer"

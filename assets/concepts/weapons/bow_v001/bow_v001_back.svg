@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+  width="256"
+  height="320"
+  viewBox="0 0 256 320">
+  <title>BTGame — bow back variant v001</title>
+  <desc>
+    Prototype bow seen in perspective while carried on the back.
+    Its shallower curve shares the same length and visual style as the hand variant.
+  </desc>
+
+  <g
+    id="BOW_BACK_String"
+    inkscape:groupmode="layer"
+    inkscape:label="Bow Back — String">
+    <path
+      d="M176 40 L176 280"
+      fill="none"
+      stroke="#18212c"
+      stroke-width="2.5"
+      stroke-linecap="round"/>
+  </g>
+
+  <g
+    id="BOW_BACK_Stave"
+    inkscape:groupmode="layer"
+    inkscape:label="Bow Back — Stave">
+    <path
+      id="BOW_BACK_StaveOutline"
+      inkscape:label="Stave Outline"
+      d="M176 40
+         C163 60 144 112 142 160
+         C144 208 163 260 176 280"
+      fill="none"
+      stroke="#18212c"
+      stroke-width="14"
+      stroke-linecap="round"
+      stroke-linejoin="round"/>
+    <path
+      id="BOW_BACK_StaveWood"
+      inkscape:label="Stave Wood"
+      d="M176 40
+         C163 60 144 112 142 160
+         C144 208 163 260 176 280"
+      fill="none"
+      stroke="#a9653f"
+      stroke-width="9"
+      stroke-linecap="round"
+      stroke-linejoin="round"/>
+  </g>
+
+  <g
+    id="BOW_BACK_Grip"
+    inkscape:groupmode="layer"
+    inkscape:label="Bow Back — Grip">
+    <path
+      id="BOW_BACK_GripBase"
+      inkscape:label="Grip Base"
+      d="M142 146 L142 174"
+      fill="none"
+      stroke="#18212c"
+      stroke-width="16"
+      stroke-linecap="round"/>
+    <path
+      id="BOW_BACK_GripLeather"
+      inkscape:label="Grip Leather"
+      d="M142 146 L142 174"
+      fill="none"
+      stroke="#4b3025"
+      stroke-width="11"
+      stroke-linecap="round"/>
+  </g>
+</svg>

@@ -8,6 +8,7 @@ source "$SCRIPT_DIR/lib.sh"
 
 CONFIG_FILE="$REPO_ROOT/.btgame-tools.local"
 ANIMATION_REL="${1:-}"
+EQUIPMENT_MANIFEST_REL="${2:-}"
 MANIFEST_REL="assets/characters/stickman_v001/stickman_v001.combat.character.json"
 LAB_SCENE="res://scenes/dev/stickman_animation_lab.tscn"
 VALIDATOR="res://scripts/pipeline/validate_keyframed_animation.gd"
@@ -18,6 +19,9 @@ require_file "$CONFIG_FILE"
 require_file "$REPO_ROOT/$ANIMATION_REL"
 require_file "$REPO_ROOT/$MANIFEST_REL"
 require_file "$SCRIPT_DIR/build_animation_gif.py"
+if [[ -n "$EQUIPMENT_MANIFEST_REL" ]]; then
+    require_file "$REPO_ROOT/$EQUIPMENT_MANIFEST_REL"
+fi
 
 source "$CONFIG_FILE"
 INKSCAPE_PATH="$(require_executable INKSCAPE_BIN)"
@@ -66,6 +70,13 @@ mkdir -p "$FRAME_DIR" "$LOG_DIR"
 touch "$REPO_ROOT/build/.gdignore"
 
 OUTPUT_REL="assets/generated/characters/stickman_v001/combat/previews/${ANIMATION_NAME}_godot.gif"
+CAPTURE_EQUIPMENT_ARGS=()
+if [[ -n "$EQUIPMENT_MANIFEST_REL" ]]; then
+    OUTPUT_REL="assets/generated/characters/stickman_v001/combat/previews/bow_back/${ANIMATION_NAME}_bow_back_godot.gif"
+    CAPTURE_EQUIPMENT_ARGS+=(
+        "--equipment-manifest=res://$EQUIPMENT_MANIFEST_REL"
+    )
+fi
 
 print_section "Phase 3 — Fidélité Godot"
 printf '[OK] Animation : %s\n' "$ANIMATION_REL"
@@ -94,7 +105,8 @@ run_logged \
     -- --capture-animation \
     --animation="res://$ANIMATION_REL" \
     --capture-dir="res://build/inkscape_character/godot_animation/$ANIMATION_NAME/frames" \
-    --capture-frames="$FRAME_COUNT"
+    --capture-frames="$FRAME_COUNT" \
+    "${CAPTURE_EQUIPMENT_ARGS[@]}"
 
 grep -q "BTGAME_GODOT_ANIMATION_CAPTURE_OK" "$LOG_DIR/capture.log" \
     || fail "Le laboratoire Godot n’a pas émis son marqueur de capture."

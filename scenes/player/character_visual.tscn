@@ -107,3 +107,7 @@ libraries = {
 [node name="Renderer" type="Node2D" parent="."]
 script = ExtResource("3_renderer")
 manifest_path = "res://assets/characters/stickman_v001/stickman_v001.combat.character.json"
+
+[node name="BowBackRenderer" type="Node2D" parent="."]
+script = ExtResource("3_renderer")
+manifest_path = "res://assets/characters/stickman_v001/stickman_v001.bow_back.character.json"

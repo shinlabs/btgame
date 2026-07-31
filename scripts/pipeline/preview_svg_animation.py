@@ -175,6 +175,7 @@ def apply_pose(
     rig: dict[str, Any],
     tracks: dict[str, list[dict[str, Any]]],
     progress: float,
+    attachments: dict[str, str] | None = None,
 ) -> None:
     elements = index_ids(frame_root)
     matrices = build_bone_matrices(rig, tracks, progress)
@@ -188,6 +189,53 @@ def apply_pose(
             transform = matrix_attribute(matrix)
             element.set("transform", f"{transform} {existing}".strip())
 
+    for element_id, bone_name in (attachments or {}).items():
+        if element_id not in elements:
+            raise ValueError(f"SVG attachment missing: {element_id}")
+        if bone_name not in matrices:
+            raise ValueError(f"Attachment {element_id} references unknown bone {bone_name}")
+        element = elements[element_id]
+        existing = element.get("transform", "").strip()
+        transform = matrix_attribute(matrices[bone_name])
+        element.set("transform", f"{transform} {existing}".strip())
+
+
+def inject_back_equipment(
+    source_root: ET.Element,
+    equipment_root: ET.Element,
+    transform: str,
+    inner_transform: str,
+) -> str:
+    attachment_id = "BTGAME_BackEquipment"
+    wrapper = ET.Element(
+        f"{{{SVG_NAMESPACE}}}g",
+        {
+            "id": attachment_id,
+            f"{{{INKSCAPE_NAMESPACE}}}label": "Equipment — Back",
+            "transform": transform,
+        },
+    )
+    equipment_parent = ET.SubElement(
+        wrapper,
+        f"{{{SVG_NAMESPACE}}}g",
+        {"transform": inner_transform},
+    )
+    for child in equipment_root:
+        if child.tag in {
+            f"{{{SVG_NAMESPACE}}}title",
+            f"{{{SVG_NAMESPACE}}}desc",
+        }:
+            continue
+        equipment_parent.append(copy.deepcopy(child))
+
+    insertion_index = len(source_root)
+    for index, child in enumerate(source_root):
+        if child.get("id") == "POSE_FarLimbs":
+            insertion_index = index
+            break
+    source_root.insert(insertion_index, wrapper)
+    return attachment_id
+
 
 def build_sprite_sheet(
     source_root: ET.Element,
@@ -195,6 +243,7 @@ def build_sprite_sheet(
     tracks: dict[str, list[dict[str, Any]]],
     frame_count: int,
     columns: int,
+    attachments: dict[str, str] | None = None,
 ) -> tuple[ET.ElementTree, int, int]:
     width = int(rig["canvas"]["width"])
     height = int(rig["canvas"]["height"])
@@ -224,7 +273,7 @@ def build_sprite_sheet(
         for child in source_root:
             cloned = copy.deepcopy(child)
             frame.append(cloned)
-        apply_pose(frame, rig, tracks, progress)
+        apply_pose(frame, rig, tracks, progress, attachments)
         suffix_ids(frame, f"__frame_{frame_index:03d}")
 
     return ET.ElementTree(sheet_root), columns, rows
@@ -313,6 +362,10 @@ def main() -> None:
     parser.add_argument("--inkscape", required=True)
     parser.add_argument("--columns", type=int, default=8)
     parser.add_argument("--output")
+    parser.add_argument("--back-equipment-svg")
+    parser.add_argument("--back-equipment-bone", default="Spine")
+    parser.add_argument("--back-equipment-transform", default="")
+    parser.add_argument("--back-equipment-inner-transform", default="")
     args = parser.parse_args()
 
     started_at = time.perf_counter()
@@ -348,6 +401,19 @@ def main() -> None:
 
     source_tree = ET.parse(source_svg)
     source_root = source_tree.getroot()
+    attachments: dict[str, str] = {}
+    equipment_path: Path | None = None
+    if args.back_equipment_svg:
+        equipment_path = resolve_inside(repo_root, args.back_equipment_svg)
+        equipment_root = ET.parse(equipment_path).getroot()
+        attachment_id = inject_back_equipment(
+            source_root,
+            equipment_root,
+            args.back_equipment_transform,
+            args.back_equipment_inner_transform,
+        )
+        attachments[attachment_id] = args.back_equipment_bone
+
     source_ids = index_ids(source_root)
     expected_parts = {
         part_id for bone in rig["bones"] for part_id in bone.get("parts", [])
@@ -374,6 +440,7 @@ def main() -> None:
         tracks,
         frame_count,
         args.columns,
+        attachments,
     )
     sheet_tree.write(sheet_svg, encoding="utf-8", xml_declaration=True)
 
@@ -414,6 +481,11 @@ def main() -> None:
         "inkscape_calls": 1,
         "elapsed_seconds": round(elapsed, 3),
     }
+    if equipment_path is not None:
+        report["back_equipment_svg"] = str(
+            equipment_path.relative_to(repo_root)
+        ).replace("\\", "/")
+        report["back_equipment_bone"] = args.back_equipment_bone
     report_path = run_root / "report.json"
     report_path.write_text(
         json.dumps(report, indent=2, ensure_ascii=False),

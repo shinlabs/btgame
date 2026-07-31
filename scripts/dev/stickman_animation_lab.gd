@@ -13,6 +13,7 @@ var _animation_name := ""
 var _animation_speed := 1.0
 var _capture_dir := ""
 var _capture_frames := 0
+var _equipment_manifest_path := ""
 var _visual: CharacterVisual
 
 
@@ -22,6 +23,19 @@ func _ready() -> void:
 	_visual.position = Vector2(640.0, 620.0)
 	_visual.scale = Vector2.ONE * 2.0
 	add_child(_visual)
+
+	if not _equipment_manifest_path.is_empty():
+		var equipment_renderer := CutoutCharacterRenderer.new()
+		equipment_renderer.name = "EquipmentRenderer"
+		equipment_renderer.manifest_path = _equipment_manifest_path
+		_visual.add_child(equipment_renderer)
+		if not equipment_renderer.is_valid():
+			push_error(
+				"Équipement invalide : %s"
+				% equipment_renderer.load_errors
+			)
+			get_tree().quit(43)
+			return
 
 	var rig := _visual.get_node("Rig") as KeyframedCutoutRig
 	rig.apply_authored_root_translation = true
@@ -75,6 +89,10 @@ func _read_arguments() -> void:
 			_capture_frames = maxi(
 				2,
 				int(argument.trim_prefix("--capture-frames=")),
+			)
+		elif argument.begins_with("--equipment-manifest="):
+			_equipment_manifest_path = argument.trim_prefix(
+				"--equipment-manifest=",
 			)
 
 
