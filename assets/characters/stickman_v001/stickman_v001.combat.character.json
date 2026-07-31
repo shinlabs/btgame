@@ -107,21 +107,21 @@
       "file": "arm_near_upper.png",
       "bone": "Hips/Spine/ArmFrontUpper",
       "pivot": [155.6, 147.4],
-      "z_index": 7
+      "z_index": 8
     },
     {
       "id": "POSE_ArmNearFore",
       "file": "arm_near_fore.png",
       "bone": "Hips/Spine/ArmFrontUpper/ArmFrontFore",
       "pivot": [156.2, 181.6],
-      "z_index": 7
+      "z_index": 8
     },
     {
       "id": "POSE_HandNear",
       "file": "hand_near.png",
       "bone": "Hips/Spine/ArmFrontUpper/ArmFrontFore/HandFront",
       "pivot": [196.1, 159.1],
-      "z_index": 7
+      "z_index": 8
     }
   ]
 }
