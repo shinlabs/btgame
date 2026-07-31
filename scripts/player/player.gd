@@ -55,6 +55,7 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_released("jump") and velocity.y < 0.0:
 		velocity.y *= short_hop_cut
 
+	var intended_horizontal_speed := absf(move_strength) * forward_speed
 	velocity.x = move_strength * forward_speed
 	_character_visual.face(move_strength)
 
@@ -67,7 +68,7 @@ func _physics_process(delta: float) -> void:
 				_character_visual.play("idle")
 			else:
 				_character_visual.set_animation_speed(
-					absf(velocity.x) / maxf(run_reference_speed, 1.0)
+					intended_horizontal_speed / maxf(run_reference_speed, 1.0)
 				)
 				_character_visual.play("run_level1")
 	elif not _playing_jump:

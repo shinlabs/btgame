@@ -63,6 +63,37 @@ func _validate() -> void:
 		_fail("L’arrêt n’a pas restauré la cadence normale.", 94)
 		return
 
+	var obstacle := StaticBody2D.new()
+	var obstacle_collision := CollisionShape2D.new()
+	var obstacle_shape := RectangleShape2D.new()
+	obstacle_shape.size = Vector2(40.0, 90.0)
+	obstacle_collision.position = Vector2(0.0, -45.0)
+	obstacle_collision.shape = obstacle_shape
+	obstacle.position = Vector2(player.position.x + 60.0, 0.0)
+	obstacle.add_child(obstacle_collision)
+	root.add_child(obstacle)
+
+	Input.action_press("move_right")
+	await _wait_physics_frames(20)
+	var blocked_x := player.position.x
+	await _wait_physics_frames(4)
+	if absf(player.position.x - blocked_x) > 0.1:
+		_fail("L’obstacle n’a pas bloqué le déplacement horizontal.", 101)
+		return
+	if visual.current_animation() != "run_level1":
+		_fail("La collision a interrompu run_level1.", 102)
+		return
+	if not is_equal_approx(rig.animation_speed, expected_full_speed):
+		_fail(
+			"La collision a interrompu la cadence de course : %.3f != %.3f."
+			% [rig.animation_speed, expected_full_speed],
+			103,
+		)
+		return
+	Input.action_release("move_right")
+	await _wait_physics_frames(2)
+	obstacle.free()
+
 	Input.action_press("jump")
 	await physics_frame
 	Input.action_release("jump")
@@ -98,9 +129,9 @@ func _validate() -> void:
 	print(
 		(
 			"BTGAME_RUN_SPEED_SYNC_OK full=%.3f half=%.3f "
-			+ "idle=1.000 jump_idle=1.000 jump_run=1.000"
+			+ "blocked_run=%.3f idle=1.000 jump_idle=1.000 jump_run=1.000"
 		)
-		% [expected_full_speed, expected_half_speed]
+		% [expected_full_speed, expected_half_speed, expected_full_speed]
 	)
 	player.free()
 	floor_body.free()
