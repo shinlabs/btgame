@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "name": "draw_sword_to_idle_v004",
+  "rig": "assets/characters/stickman_v001/stickman_v001.preview_rig.json",
+  "fps": 24,
+  "duration_seconds": 1.5,
+  "loop": false,
+  "output_gif": "assets/concepts/weapons/draw_sword_to_idle_v004.gif",
+  "tracks": {
+    "Spine": [
+      {"time": 0.0, "rotation_degrees": 0.0, "translation": [0.0, 0.0]},
+      {"time": 0.18, "rotation_degrees": 3.0, "translation": [0.0, 1.0]},
+      {"time": 0.5, "rotation_degrees": -2.0, "translation": [0.0, -0.5]},
+      {"time": 0.7, "rotation_degrees": 0.8, "translation": [0.0, 0.0]},
+      {"time": 0.82, "rotation_degrees": 0.0, "translation": [0.0, 0.0]},
+      {"time": 0.91, "rotation_degrees": 0.7, "translation": [0.0, -0.8]},
+      {"time": 1.0, "rotation_degrees": 0.0, "translation": [0.0, 0.0]}
+    ],
+    "Head": [
+      {"time": 0.0, "rotation_degrees": 0.0, "translation": [0.0, 0.0]},
+      {"time": 0.18, "rotation_degrees": -2.0, "translation": [0.0, 0.0]},
+      {"time": 0.5, "rotation_degrees": 1.5, "translation": [0.0, 0.0]},
+      {"time": 0.82, "rotation_degrees": 0.0, "translation": [0.0, 0.0]},
+      {"time": 0.91, "rotation_degrees": -0.5, "translation": [0.0, 0.0]},
+      {"time": 1.0, "rotation_degrees": 0.0, "translation": [0.0, 0.0]}
+    ],
+    "ArmNearUpper": [
+      {"time": 0.0, "rotation_degrees": 69.5, "translation": [0.0, 0.0]},
+      {"time": 0.16, "rotation_degrees": 69.5, "translation": [0.0, 0.0]},
+      {"time": 0.42, "rotation_degrees": 40.0, "translation": [0.0, 0.0]},
+      {"time": 0.68, "rotation_degrees": 8.0, "translation": [0.0, 0.0]},
+      {"time": 0.82, "rotation_degrees": 0.0, "translation": [0.0, 0.0]},
+      {"time": 0.91, "rotation_degrees": -0.4, "translation": [0.0, 0.0]},
+      {"time": 1.0, "rotation_degrees": 0.0, "translation": [0.0, 0.0]}
+    ],
+    "ArmNearFore": [
+      {"time": 0.0, "rotation_degrees": 21.0, "translation": [0.0, 0.0]},
+      {"time": 0.16, "rotation_degrees": 21.0, "translation": [0.0, 0.0]},
+      {"time": 0.42, "rotation_degrees": 12.0, "translation": [0.0, 0.0]},
+      {"time": 0.68, "rotation_degrees": -4.0, "translation": [0.0, 0.0]},
+      {"time": 0.82, "rotation_degrees": 0.0, "translation": [0.0, 0.0]},
+      {"time": 0.91, "rotation_degrees": 0.3, "translation": [0.0, 0.0]},
+      {"time": 1.0, "rotation_degrees": 0.0, "translation": [0.0, 0.0]}
+    ],
+    "HandNear": [
+      {"time": 0.0, "rotation_degrees": -218.5, "translation": [0.0, 0.0]},
+      {"time": 0.16, "rotation_degrees": -218.5, "translation": [0.0, 0.0]},
+      {"time": 0.42, "rotation_degrees": -180.0, "translation": [0.0, 0.0]},
+      {"time": 0.68, "rotation_degrees": -45.0, "translation": [0.0, 0.0]},
+      {"time": 0.82, "rotation_degrees": 0.0, "translation": [0.0, 0.0]},
+      {"time": 1.0, "rotation_degrees": 0.0, "translation": [0.0, 0.0]}
+    ],
+    "ArmFarUpper": [
+      {"time": 0.0, "rotation_degrees": 0.0, "translation": [0.0, 0.0]},
+      {"time": 0.42, "rotation_degrees": -2.0, "translation": [0.0, 0.0]},
+      {"time": 0.82, "rotation_degrees": 0.0, "translation": [0.0, 0.0]},
+      {"time": 0.91, "rotation_degrees": 0.3, "translation": [0.0, 0.0]},
+      {"time": 1.0, "rotation_degrees": 0.0, "translation": [0.0, 0.0]}
+    ]
+  }
+}

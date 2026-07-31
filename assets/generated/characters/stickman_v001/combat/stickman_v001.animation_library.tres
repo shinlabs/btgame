@@ -1,5 +1,156 @@
 [gd_resource type="AnimationLibrary" format=3]
 
+[sub_resource type="Animation" id="Animation_draw_sword"]
+resource_name = "draw_sword"
+length = 0.1
+step = 0.041666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hips/Spine:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.041666668, 0.083333336, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -0.24780607), Vector2(0, -0.04747244), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Hips/Spine:rotation")
+tracks/1/interp = 3
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.041666668, 0.083333336, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -0.020234540145468553, 0.0007249815558759111, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Hips/Spine/Head:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.041666668, 0.083333336, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(11, -58), Vector2(11, -58), Vector2(11, -58), Vector2(11, -58)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Hips/Spine/Head:rotation")
+tracks/3/interp = 3
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.041666668, 0.083333336, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.015909507353822322, -0.0005178439684827938, 0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Hips/Spine/ArmBackUpper:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = false
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.041666668, 0.083333336, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(19.800003, -50.399994), Vector2(19.800003, -50.399994), Vector2(19.800003, -50.399994), Vector2(19.800003, -50.399994)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Hips/Spine/ArmBackUpper:rotation")
+tracks/5/interp = 3
+tracks/5/loop_wrap = false
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.041666668, 0.083333336, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -0.03490002383540553, 0.00031070638108967626, 0.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Hips/Spine/ArmFrontUpper:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = false
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.041666668, 0.083333336, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(2.600006, -51.600006), Vector2(2.600006, -51.600006), Vector2(2.600006, -51.600006), Vector2(2.600006, -51.600006)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Hips/Spine/ArmFrontUpper:rotation")
+tracks/7/interp = 3
+tracks/7/loop_wrap = false
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.041666668, 0.083333336, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [1.213003830136059, 0.6983834125890771, -0.00041427517478623505, 0.0]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Hips/Spine/ArmFrontUpper/ArmFrontFore:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = false
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.041666668, 0.083333336, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.59999084, 34.200012), Vector2(0.59999084, 34.200012), Vector2(0.59999084, 34.200012), Vector2(0.59999084, 34.200012)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Hips/Spine/ArmFrontUpper/ArmFrontFore:rotation")
+tracks/9/interp = 3
+tracks/9/loop_wrap = false
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.041666668, 0.083333336, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.3665191429188092, 0.2095163036671876, 0.00031070638108967626, 0.0]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Hips/Spine/ArmFrontUpper/ArmFrontFore/HandFront:position")
+tracks/10/interp = 1
+tracks/10/loop_wrap = false
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 0.041666668, 0.083333336, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(39.90001, -22.5), Vector2(39.90001, -22.5), Vector2(39.90001, -22.5), Vector2(39.90001, -22.5)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Hips/Spine/ArmFrontUpper/ArmFrontFore/HandFront:rotation")
+tracks/11/interp = 3
+tracks/11/loop_wrap = false
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 0.041666668, 0.083333336, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [-3.81354441560761, -3.1419211588090064, 0.0, 0.0]
+}
+metadata/source_json = "draw_sword"
+metadata/source_fps = 24
+
 [sub_resource type="Animation" id="Animation_idle"]
 resource_name = "idle_combat"
 length = 1.5
@@ -1471,6 +1622,7 @@ metadata/source_fps = 24
 
 [resource]
 _data = {
+&"draw_sword": SubResource("Animation_draw_sword"),
 &"idle": SubResource("Animation_idle"),
 &"jump_idle": SubResource("Animation_jump_idle"),
 &"jump_run": SubResource("Animation_jump_run"),

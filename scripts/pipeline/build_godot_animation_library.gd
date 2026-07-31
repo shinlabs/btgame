@@ -127,6 +127,9 @@ func _build_animation(
 		definitions_by_name[String(definition.get("name", ""))] = definition
 
 	var tracks := animation_data.get("tracks", {}) as Dictionary
+	var authored_tracks_only := bool(
+		animation_data.get("authored_tracks_only", false),
+	)
 	var frame_count := ceili(duration * float(fps))
 	for value in definitions:
 		var definition := value as Dictionary
@@ -135,6 +138,9 @@ func _build_animation(
 		if preview_name.is_empty() or godot_bone.is_empty():
 			push_error("Mapping d’os incomplet dans %s." % rig_path)
 			return null
+
+		if authored_tracks_only and not tracks.has(preview_name):
+			continue
 
 		var base_position := _base_position(definition, definitions_by_name)
 		var source_track := tracks.get(preview_name, []) as Array

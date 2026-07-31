@@ -33,13 +33,23 @@ func _validate() -> void:
 		_fail("La production n’utilise pas AnimationPlayer.", 76)
 		return
 	var animation_player := rig.animation_player()
+	var weapon_animation_player := rig.get_node_or_null(
+		"WeaponAnimationPlayer",
+	) as AnimationPlayer
 	if (
 		not animation_player.has_animation(&"idle")
+		or not animation_player.has_animation(&"draw_sword")
 		or not animation_player.has_animation(&"jump_idle")
 		or not animation_player.has_animation(&"jump_run")
 		or not animation_player.has_animation(&"run_level1")
 	):
 		_fail("AnimationLibrary de production incomplète.", 77)
+		return
+	if (
+		weapon_animation_player == null
+		or not weapon_animation_player.has_animation(&"draw_sword")
+	):
+		_fail("AnimationPlayer d'arme absent ou incomplet.", 94)
 		return
 	var expected_track_count := 30
 	if (
@@ -54,7 +64,11 @@ func _validate() -> void:
 	):
 		_fail("Les animations natives ne couvrent pas tous les os.", 80)
 		return
+	if animation_player.get_animation(&"draw_sword").get_track_count() != 12:
+		_fail("La transition d'arme doit contenir 12 pistes partielles.", 95)
+		return
 
+	player.set_physics_process(false)
 	rig.play("idle", true)
 	rig.set_animation_speed(0.1)
 	await _wait_process_frames(3)
@@ -119,14 +133,91 @@ func _validate() -> void:
 		_fail("La production ne démarre pas en idle.", 62)
 		return
 
+	player.set_physics_process(true)
+	var waist_sword := rig.get_node_or_null("Hips/WaistSword") as Sprite2D
+	var hand_sword := rig.get_node_or_null(
+		"Hips/Spine/ArmFrontUpper/ArmFrontFore/HandFront/HandSword",
+	) as Sprite2D
+	if (
+		waist_sword == null
+		or hand_sword == null
+		or not waist_sword.visible
+		or hand_sword.visible
+	):
+		_fail("Initial sword state is invalid.", 90)
+		return
+
+	Input.action_press("draw_sword")
+	await physics_frame
+	Input.action_release("draw_sword")
+	await _wait_process_frames(2)
+	if (
+		visual.current_animation() != "idle"
+		or rig.current_animation() != "idle"
+		or not visual.is_sword_drawing()
+		or weapon_animation_player.assigned_animation != "draw_sword"
+		or waist_sword.visible
+		or not hand_sword.visible
+	):
+		_fail("draw_sword input did not start the transition.", 91)
+		return
+	weapon_animation_player.advance(0.03)
+	await process_frame
+	if hand_sword.z_index != 9:
+		_fail("Sword depth did not move in front of the near arm.", 92)
+		return
+	weapon_animation_player.advance(2.0)
+	await process_frame
+	if (
+		visual.is_sword_drawing()
+		or not visual.is_sword_drawn()
+		or visual.current_animation() != "idle"
+		or not hand_sword.visible
+		or hand_sword.z_index != 9
+	):
+		_fail("Sword draw did not finish on the armed idle.", 93)
+		return
+
+	Input.action_press("draw_sword")
+	await physics_frame
+	Input.action_release("draw_sword")
+	await process_frame
+	if (
+		not visual.is_sword_drawing()
+		or weapon_animation_player.get_playing_speed() >= 0.0
+		or waist_sword.visible
+		or not hand_sword.visible
+		or hand_sword.z_index != 9
+	):
+		_fail("Le second appui sur E ne lance pas le rangement.", 96)
+		return
+	weapon_animation_player.advance(2.0)
+	await process_frame
+	if (
+		visual.is_sword_drawing()
+		or visual.is_sword_drawn()
+		or not waist_sword.visible
+		or hand_sword.visible
+		or hand_sword.z_index != 7
+	):
+		_fail("L'epee ne revient pas a la ceinture apres le rangement.", 97)
+		return
+
 	var start_x := player.position.x
 	Input.action_press("move_right")
-	await _wait_physics_frames(8)
-	Input.action_release("move_right")
+	Input.action_press("draw_sword")
+	await physics_frame
+	Input.action_release("draw_sword")
+	await _wait_physics_frames(2)
 	if player.position.x <= start_x or visual.scale.x <= 0.0:
 		_fail("Le déplacement vers la droite ou l’orientation a échoué.", 63)
 		return
-	if visual.current_animation() != "run_level1":
+	if (
+		visual.current_animation() != "run_level1"
+		or rig.current_animation() != "run_level1"
+		or not visual.is_sword_drawing()
+		or weapon_animation_player.assigned_animation != "draw_sword"
+	):
 		_fail("Le déplacement au sol n’a pas activé run_level1.", 64)
 		return
 	var expected_run_speed := (
@@ -140,6 +231,9 @@ func _validate() -> void:
 			88,
 		)
 		return
+	weapon_animation_player.advance(2.0)
+	await process_frame
+	Input.action_release("move_right")
 
 	var jump_start_y := player.position.y
 	Input.action_press("jump")
@@ -217,7 +311,8 @@ func _validate() -> void:
 	print(
 		(
 			"BTGAME_PRODUCTION_IDLE_OK "
-			+ "parts=%d/%d bow_back=1/1 movement=left_right jump_idle=true "
+			+ "parts=%d/%d bow_back=1/1 draw_sword=E movement=left_right "
+			+ "jump_idle=true "
 			+ (
 				"run_level1=true running_jump=jump_run "
 				+ "landing=idle playback=AnimationPlayer"
@@ -251,5 +346,6 @@ func _fail(message: String, code: int) -> void:
 	Input.action_release("move_left")
 	Input.action_release("move_right")
 	Input.action_release("jump")
+	Input.action_release("draw_sword")
 	push_error(message)
 	quit(code)

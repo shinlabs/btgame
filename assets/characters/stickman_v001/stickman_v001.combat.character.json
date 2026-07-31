@@ -9,6 +9,7 @@
   "animations": {
     "idle": "assets/characters/stickman_v001/animations/idle_combat.animation.json",
     "idle_combat": "assets/characters/stickman_v001/animations/idle_combat.animation.json",
+    "draw_sword": "assets/characters/stickman_v001/animations/draw_sword.animation.json",
     "jump_idle": "assets/characters/stickman_v001/animations/jump_idle.animation.json",
     "jump_run": "assets/characters/stickman_v001/animations/jump_run.animation.json",
     "run_level1": "assets/characters/stickman_v001/animations/run_level1.animation.json"

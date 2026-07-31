@@ -237,6 +237,69 @@ def inject_back_equipment(
     return attachment_id
 
 
+def inject_hand_equipment(
+    source_root: ET.Element,
+    equipment_root: ET.Element,
+    transform: str,
+    inner_transform: str,
+) -> str:
+    attachment_id = "BTGAME_HandEquipment"
+    wrapper = ET.Element(
+        f"{{{SVG_NAMESPACE}}}g",
+        {
+            "id": attachment_id,
+            f"{{{INKSCAPE_NAMESPACE}}}label": "Equipment — Hand",
+            "transform": transform,
+        },
+    )
+    equipment_parent = ET.SubElement(
+        wrapper,
+        f"{{{SVG_NAMESPACE}}}g",
+        {"transform": inner_transform},
+    )
+    for child in equipment_root:
+        if child.tag in {
+            f"{{{SVG_NAMESPACE}}}title",
+            f"{{{SVG_NAMESPACE}}}desc",
+        }:
+            continue
+        equipment_parent.append(copy.deepcopy(child))
+
+    elements = index_ids(source_root)
+    near_limbs = elements.get("POSE_NearLimbs")
+    if near_limbs is None:
+        raise ValueError("SVG part missing: POSE_NearLimbs")
+
+    insertion_index = len(near_limbs)
+    for index, child in enumerate(near_limbs):
+        if child.get("id") == "POSE_ArmNearUpper":
+            insertion_index = index
+            break
+    near_limbs.insert(insertion_index, wrapper)
+    return attachment_id
+
+
+def set_hand_equipment_depth(
+    frame_root: ET.Element,
+    attachment_id: str,
+    in_front_of_near_arm: bool,
+) -> None:
+    elements = index_ids(frame_root)
+    near_limbs = elements.get("POSE_NearLimbs")
+    attachment = elements.get(attachment_id)
+    if near_limbs is None or attachment is None:
+        raise ValueError("Hand equipment layer structure is incomplete")
+
+    near_limbs.remove(attachment)
+    target_id = "POSE_HandNear" if in_front_of_near_arm else "POSE_ArmNearUpper"
+    insertion_index = len(near_limbs)
+    for index, child in enumerate(near_limbs):
+        if child.get("id") == target_id:
+            insertion_index = index
+            break
+    near_limbs.insert(insertion_index, attachment)
+
+
 def build_sprite_sheet(
     source_root: ET.Element,
     rig: dict[str, Any],
@@ -244,6 +307,7 @@ def build_sprite_sheet(
     frame_count: int,
     columns: int,
     attachments: dict[str, str] | None = None,
+    hand_layer_transition: tuple[str, float] | None = None,
 ) -> tuple[ET.ElementTree, int, int]:
     width = int(rig["canvas"]["width"])
     height = int(rig["canvas"]["height"])
@@ -273,6 +337,13 @@ def build_sprite_sheet(
         for child in source_root:
             cloned = copy.deepcopy(child)
             frame.append(cloned)
+        if hand_layer_transition is not None:
+            attachment_id, front_after = hand_layer_transition
+            set_hand_equipment_depth(
+                frame,
+                attachment_id,
+                progress >= front_after,
+            )
         apply_pose(frame, rig, tracks, progress, attachments)
         suffix_ids(frame, f"__frame_{frame_index:03d}")
 
@@ -366,6 +437,11 @@ def main() -> None:
     parser.add_argument("--back-equipment-bone", default="Spine")
     parser.add_argument("--back-equipment-transform", default="")
     parser.add_argument("--back-equipment-inner-transform", default="")
+    parser.add_argument("--hand-equipment-svg")
+    parser.add_argument("--hand-equipment-bone", default="HandNear")
+    parser.add_argument("--hand-equipment-transform", default="")
+    parser.add_argument("--hand-equipment-inner-transform", default="")
+    parser.add_argument("--hand-equipment-front-after", type=float, default=0.0)
     args = parser.parse_args()
 
     started_at = time.perf_counter()
@@ -402,10 +478,12 @@ def main() -> None:
     source_tree = ET.parse(source_svg)
     source_root = source_tree.getroot()
     attachments: dict[str, str] = {}
-    equipment_path: Path | None = None
+    back_equipment_path: Path | None = None
+    hand_equipment_path: Path | None = None
+    hand_layer_transition: tuple[str, float] | None = None
     if args.back_equipment_svg:
-        equipment_path = resolve_inside(repo_root, args.back_equipment_svg)
-        equipment_root = ET.parse(equipment_path).getroot()
+        back_equipment_path = resolve_inside(repo_root, args.back_equipment_svg)
+        equipment_root = ET.parse(back_equipment_path).getroot()
         attachment_id = inject_back_equipment(
             source_root,
             equipment_root,
@@ -413,6 +491,22 @@ def main() -> None:
             args.back_equipment_inner_transform,
         )
         attachments[attachment_id] = args.back_equipment_bone
+    if args.hand_equipment_svg:
+        if not 0.0 <= args.hand_equipment_front_after <= 1.0:
+            raise ValueError("--hand-equipment-front-after must be between 0 and 1")
+        hand_equipment_path = resolve_inside(repo_root, args.hand_equipment_svg)
+        equipment_root = ET.parse(hand_equipment_path).getroot()
+        attachment_id = inject_hand_equipment(
+            source_root,
+            equipment_root,
+            args.hand_equipment_transform,
+            args.hand_equipment_inner_transform,
+        )
+        attachments[attachment_id] = args.hand_equipment_bone
+        hand_layer_transition = (
+            attachment_id,
+            args.hand_equipment_front_after,
+        )
 
     source_ids = index_ids(source_root)
     expected_parts = {
@@ -441,6 +535,7 @@ def main() -> None:
         frame_count,
         args.columns,
         attachments,
+        hand_layer_transition,
     )
     sheet_tree.write(sheet_svg, encoding="utf-8", xml_declaration=True)
 
@@ -481,11 +576,17 @@ def main() -> None:
         "inkscape_calls": 1,
         "elapsed_seconds": round(elapsed, 3),
     }
-    if equipment_path is not None:
+    if back_equipment_path is not None:
         report["back_equipment_svg"] = str(
-            equipment_path.relative_to(repo_root)
+            back_equipment_path.relative_to(repo_root)
         ).replace("\\", "/")
         report["back_equipment_bone"] = args.back_equipment_bone
+    if hand_equipment_path is not None:
+        report["hand_equipment_svg"] = str(
+            hand_equipment_path.relative_to(repo_root)
+        ).replace("\\", "/")
+        report["hand_equipment_bone"] = args.hand_equipment_bone
+        report["hand_equipment_front_after"] = args.hand_equipment_front_after
     report_path = run_root / "report.json"
     report_path.write_text(
         json.dumps(report, indent=2, ensure_ascii=False),

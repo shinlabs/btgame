@@ -26,6 +26,8 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	var grounded := is_on_floor()
 	var move_strength := Input.get_axis("move_left", "move_right")
+	if grounded and Input.is_action_just_pressed("draw_sword"):
+		_character_visual.toggle_sword()
 
 	if grounded:
 		_finish_jump()
