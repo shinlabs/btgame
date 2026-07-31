@@ -33,6 +33,9 @@ const REST_FORE_ANGLE := 0.71194
 	"../ArmBackUpper/ArmBackFore/HandBack"
 )
 @export_node_path("Sprite2D") var bow_sprite_path := NodePath("BowSprite")
+@export_node_path("Node") var back_bow_renderer_path := NodePath(
+	"../../../../BowBackRenderer"
+)
 
 var _state := State.STOWED
 var _transition_time := 0.0
@@ -41,11 +44,13 @@ var _transition_time := 0.0
 @onready var _forearm := get_node_or_null(forearm_path) as Bone2D
 @onready var _hand := get_node_or_null(hand_path) as Bone2D
 @onready var _bow_sprite := get_node_or_null(bow_sprite_path) as Sprite2D
+@onready var _back_bow_renderer := get_node_or_null(back_bow_renderer_path)
 
 
 func _ready() -> void:
 	process_priority = 100
 	_apply_bow_pose(BACK_GRIP, 0.0)
+	_set_bow_representation(false)
 
 
 func _process(delta: float) -> void:
@@ -58,11 +63,13 @@ func _process(delta: float) -> void:
 			var pose := _transition_pose(progress)
 			_apply_arm_pose(pose.hand, pose.elbow)
 			_apply_bow_pose(pose.bow_grip, pose.draw_progress)
+			_set_bow_representation(progress >= 0.48)
 			if _transition_time >= transition_duration:
 				_finish_transition()
 		State.EQUIPPED:
 			_apply_arm_pose(HELD_GRIP, HELD_ELBOW)
 			_apply_bow_pose(HELD_GRIP, 1.0)
+			_set_bow_representation(true)
 
 
 func toggle() -> bool:
@@ -86,10 +93,12 @@ func _finish_transition() -> void:
 		_state = State.EQUIPPED
 		_apply_arm_pose(HELD_GRIP, HELD_ELBOW)
 		_apply_bow_pose(HELD_GRIP, 1.0)
+		_set_bow_representation(true)
 		equipped_changed.emit(true)
 	else:
 		_state = State.STOWED
 		_apply_bow_pose(BACK_GRIP, 0.0)
+		_set_bow_representation(false)
 		equipped_changed.emit(false)
 
 
@@ -167,8 +176,13 @@ func _apply_bow_pose(grip: Vector2, draw_progress: float) -> void:
 	var vertical_scale := lerpf(0.45, 0.56, draw_progress)
 	var horizontal_scale := lerpf(0.232, 0.56, draw_progress)
 	scale = Vector2(-horizontal_scale, vertical_scale)
+
+
+func _set_bow_representation(is_held: bool) -> void:
 	if _bow_sprite != null:
-		_bow_sprite.visible = true
+		_bow_sprite.visible = is_held
+	if _back_bow_renderer != null and _back_bow_renderer.has_method("set_parts_visible"):
+		_back_bow_renderer.call("set_parts_visible", not is_held)
 
 
 func _quadratic_bezier(
