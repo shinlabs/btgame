@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/character_visual.gd" id="1_adapter"]
 [ext_resource type="Script" path="res://scripts/player/native_cutout_rig.gd" id="2_rig"]
@@ -6,6 +6,8 @@
 [ext_resource type="Script" path="res://scripts/player/terminal_bone.gd" id="4_terminal"]
 [ext_resource type="AnimationLibrary" path="res://assets/generated/characters/stickman_v001/combat/stickman_v001.animation_library.tres" id="5_library"]
 [ext_resource type="Texture2D" path="res://assets/generated/weapons/agile_sword_v001/agile_sword_waist.png" id="6_sword"]
+[ext_resource type="Script" path="res://scripts/player/bow_equipment_controller.gd" id="7_bow_controller"]
+[ext_resource type="Texture2D" path="res://assets/generated/characters/stickman_v001/bow_equipment/parts/bow.png" id="8_bow_texture"]
 
 [node name="CharacterVisual" type="Node2D"]
 scale = Vector2(0.5, 0.5)
@@ -61,6 +63,19 @@ script = ExtResource("4_terminal")
 
 [node name="Spine" type="Bone2D" parent="Rig/Hips"]
 rest = Transform2D(1, 0, 0, 1, 0, 0)
+
+[node name="BowEquipment" type="Node2D" parent="Rig/Hips/Spine"]
+position = Vector2(16, -37)
+rotation = 0.750492
+scale = Vector2(-0.232, 0.45)
+z_as_relative = false
+z_index = 0
+script = ExtResource("7_bow_controller")
+
+[node name="BowSprite" type="Sprite2D" parent="Rig/Hips/Spine/BowEquipment"]
+texture = ExtResource("8_bow_texture")
+centered = false
+offset = Vector2(-110, -160)
 
 [node name="Head" type="Bone2D" parent="Rig/Hips/Spine"]
 position = Vector2(11, -58)

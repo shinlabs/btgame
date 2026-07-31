@@ -6,12 +6,16 @@ extends Node2D
 
 @export_node_path("Node") var rig_path: NodePath = NodePath("Rig")
 @export_node_path("Node") var renderer_path: NodePath = NodePath("Renderer")
+@export_node_path("Node") var weapon_controller_path: NodePath = NodePath(
+	"Rig/Hips/Spine/BowEquipment"
+)
 
 var _current_animation: String = ""
 var _facing: float = 1.0
 
 @onready var _rig: Node = get_node_or_null(rig_path)
 @onready var _renderer: Node = get_node_or_null(renderer_path)
+@onready var _weapon_controller: Node = get_node_or_null(weapon_controller_path)
 
 
 func _ready() -> void:
@@ -49,3 +53,21 @@ func get_attachment(attachment_name: StringName) -> Node2D:
 	if _rig and _rig.has_method("get_attachment"):
 		return _rig.call("get_attachment", attachment_name) as Node2D
 	return null
+
+
+func toggle_weapon() -> bool:
+	if _weapon_controller and _weapon_controller.has_method("toggle"):
+		return bool(_weapon_controller.call("toggle"))
+	return false
+
+
+func is_weapon_equipped() -> bool:
+	if _weapon_controller and _weapon_controller.has_method("is_equipped"):
+		return bool(_weapon_controller.call("is_equipped"))
+	return false
+
+
+func is_weapon_transitioning() -> bool:
+	if _weapon_controller and _weapon_controller.has_method("is_transitioning"):
+		return bool(_weapon_controller.call("is_transitioning"))
+	return false

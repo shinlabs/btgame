@@ -25,7 +25,9 @@ func _validate() -> void:
 	var visual := player.get_node("CharacterVisual") as CharacterVisual
 	var rig := visual.get_node("Rig") as NATIVE_CUTOUT_RIG
 	var renderer := visual.get_node("Renderer") as CutoutCharacterRenderer
-	var bow_renderer := visual.get_node("BowBackRenderer") as CutoutCharacterRenderer
+	var bow_controller := visual.get_node(
+		"Rig/Hips/Spine/BowEquipment"
+	) as BowEquipmentController
 	if not rig.is_valid():
 		_fail("Rig natif de production invalide : %s" % rig.load_errors, 60)
 		return
@@ -55,6 +57,7 @@ func _validate() -> void:
 		_fail("Les animations natives ne couvrent pas tous les os.", 80)
 		return
 
+	player.set_physics_process(false)
 	rig.play("idle", true)
 	rig.set_animation_speed(0.1)
 	await _wait_process_frames(3)
@@ -63,9 +66,13 @@ func _validate() -> void:
 		_fail("L’animation native n’avance pas à vitesse 0.1.", 81)
 		return
 	rig.set_animation_speed(0.0)
-	await _wait_process_frames(3)
+	await process_frame
 	var paused_position := animation_player.current_animation_position
-	if not is_equal_approx(paused_position, slow_position):
+	await _wait_process_frames(3)
+	if not is_equal_approx(
+		animation_player.current_animation_position,
+		paused_position,
+	):
 		_fail("L’animation native ne se met pas en pause.", 82)
 		return
 	rig.set_animation_speed(0.1)
@@ -80,6 +87,7 @@ func _validate() -> void:
 		return
 	rig.set_animation_speed(1.0)
 	rig.play("idle", true)
+	player.set_physics_process(true)
 	if (
 		not renderer.is_valid()
 		or renderer.part_count != renderer.expected_part_count
@@ -95,28 +103,34 @@ func _validate() -> void:
 		)
 		return
 	if (
-		not bow_renderer.is_valid()
-		or bow_renderer.part_count != 1
-		or bow_renderer.expected_part_count != 1
+		bow_controller == null
 	):
 		_fail(
-			"Renderer Bow Back invalide : parts=%d/%d errors=%s"
-			% [
-				bow_renderer.part_count,
-				bow_renderer.expected_part_count,
-				bow_renderer.load_errors,
-			],
+			"Controleur d'equipement de l'arc introuvable.",
 			88,
 		)
 		return
-	var bow_sprite := rig.get_node_or_null(
-		"Hips/Spine/EQUIPMENT_BowBack",
-	) as Sprite2D
-	if bow_sprite == null or bow_sprite.z_index != 0:
-		_fail("Bow Back absent du Spine ou couche incorrecte.", 89)
+	var bow_sprite := bow_controller.get_node_or_null("BowSprite") as Sprite2D
+	if bow_sprite == null or bow_controller.z_index != 0:
+		_fail("Arc absent du Spine ou couche incorrecte.", 89)
 		return
 	if visual.current_animation() != "idle":
 		_fail("La production ne démarre pas en idle.", 62)
+		return
+
+	if not visual.toggle_weapon() or not bow_controller.is_transitioning():
+		_fail("Le degaine de l'arc ne demarre pas.", 90)
+		return
+	bow_controller._process(bow_controller.transition_duration)
+	if not bow_controller.is_equipped():
+		_fail("L'arc ne termine pas equipe apres le degaine.", 91)
+		return
+	if not visual.toggle_weapon() or not bow_controller.is_transitioning():
+		_fail("Le rangement de l'arc ne demarre pas.", 92)
+		return
+	bow_controller._process(bow_controller.transition_duration)
+	if bow_controller.is_equipped():
+		_fail("L'arc ne termine pas range dans le dos.", 93)
 		return
 
 	var start_x := player.position.x
@@ -217,7 +231,7 @@ func _validate() -> void:
 	print(
 		(
 			"BTGAME_PRODUCTION_IDLE_OK "
-			+ "parts=%d/%d bow_back=1/1 movement=left_right jump_idle=true "
+			+ "parts=%d/%d bow_toggle=Q movement=left_right jump_idle=true "
 			+ (
 				"run_level1=true running_jump=jump_run "
 				+ "landing=idle playback=AnimationPlayer"
