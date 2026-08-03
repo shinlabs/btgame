@@ -33,15 +33,21 @@ func _run() -> void:
 			failures.append("Au repos, seul l’arc dans le dos doit être visible.")
 		if not controller.toggle():
 			failures.append("Le dégainé ne démarre pas.")
-		controller._process(controller.transition_duration * 0.47)
+		var bow_animation_player := controller.animation_player()
+		if bow_animation_player == null or not bow_animation_player.has_animation(&"draw_bow"):
+			failures.append("AnimationPlayer d'arc ou animation draw_bow absent.")
+		else:
+			bow_animation_player.advance(controller.transition_duration * 0.47)
 		if held_bow != null and back_bow != null:
 			if held_bow.visible or not back_bow.visible:
 				failures.append("L’arc quitte le dos avant que la main ne l’attrape.")
-		controller._process(controller.transition_duration * 0.02)
+		if bow_animation_player != null:
+			bow_animation_player.advance(controller.transition_duration * 0.02)
 		if held_bow != null and back_bow != null:
 			if not held_bow.visible or back_bow.visible:
 				failures.append("L’arc du dos reste visible une fois saisi.")
-		controller._process(controller.transition_duration * 0.51)
+		if bow_animation_player != null:
+			bow_animation_player.advance(controller.transition_duration * 0.51)
 		if not controller.is_equipped() or controller.is_transitioning():
 			failures.append("Le dégainé ne termine pas équipé.")
 		if held_bow != null and back_bow != null:
@@ -49,7 +55,8 @@ func _run() -> void:
 				failures.append("Une fois équipé, seul l’arc en main doit être visible.")
 		if not controller.toggle():
 			failures.append("Le rangement ne démarre pas.")
-		controller._process(controller.transition_duration)
+		if bow_animation_player != null:
+			bow_animation_player.advance(controller.transition_duration)
 		if controller.is_equipped() or controller.is_transitioning():
 			failures.append("Le rangement ne termine pas au dos.")
 		if held_bow != null and back_bow != null:

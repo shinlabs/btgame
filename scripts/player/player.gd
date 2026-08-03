@@ -26,17 +26,16 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	var grounded := is_on_floor()
 	var move_strength := Input.get_axis("move_left", "move_right")
-	if grounded and Input.is_action_just_pressed("draw_sword"):
+	if (
+		Input.is_action_just_pressed("draw_sword")
+		and _character_visual.can_change_equipment()
+	):
 		_character_visual.toggle_sword()
 	if (
 		Input.is_action_just_pressed("toggle_weapon")
-		and grounded
-		and is_zero_approx(move_strength)
-		and not _playing_jump
+		and _character_visual.can_change_equipment()
 	):
 		_character_visual.toggle_weapon()
-	if _character_visual.is_weapon_transitioning():
-		move_strength = 0.0
 
 	if grounded:
 		_finish_jump()

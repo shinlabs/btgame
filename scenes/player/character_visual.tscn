@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/character_visual.gd" id="1_adapter"]
 [ext_resource type="Script" path="res://scripts/player/native_cutout_rig.gd" id="2_rig"]
@@ -9,6 +9,27 @@
 [ext_resource type="Script" path="res://scripts/player/bow_equipment_controller.gd" id="7_bow_controller"]
 [ext_resource type="Texture2D" path="res://assets/generated/characters/stickman_v001/bow_equipment/parts/bow.png" id="8_bow_texture"]
 [ext_resource type="Texture2D" path="res://assets/generated/weapons/agile_sword_v001/agile_sword_near_hand_vertical.png" id="9_hand_sword"]
+
+[sub_resource type="Animation" id="Animation_draw_bow"]
+resource_name = "draw_bow"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hips/Spine/BowEquipment:transition_progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bow_weapon"]
+_data = {
+&"draw_bow": SubResource("Animation_draw_bow")
+}
 
 [node name="CharacterVisual" type="Node2D"]
 scale = Vector2(0.5, 0.5)
@@ -140,6 +161,12 @@ libraries = {
 root_node = NodePath("..")
 libraries = {
 &"": ExtResource("5_library")
+}
+
+[node name="BowWeaponAnimationPlayer" type="AnimationPlayer" parent="Rig"]
+root_node = NodePath("..")
+libraries = {
+&"": SubResource("AnimationLibrary_bow_weapon")
 }
 
 [node name="Renderer" type="Node2D" parent="."]

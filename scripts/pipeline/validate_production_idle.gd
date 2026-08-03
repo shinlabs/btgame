@@ -200,24 +200,65 @@ func _validate() -> void:
 	):
 		_fail("L'epee ne revient pas a la ceinture apres le rangement.", 97)
 		return
+	visual.equipment_blocking_animations = PackedStringArray(["idle"])
+	if visual.toggle_weapon() or visual.toggle_sword():
+		_fail("Une animation bloquante autorise un changement d'equipement.", 99)
+		return
+	visual.equipment_blocking_animations = PackedStringArray()
 
 	if not visual.toggle_weapon() or not bow_controller.is_transitioning():
 		_fail("Le degaine de l'arc ne demarre pas.", 90)
 		return
-	bow_controller._process(bow_controller.transition_duration)
+	var bow_animation_player := bow_controller.animation_player()
+	if bow_animation_player == null or not bow_animation_player.has_animation(&"draw_bow"):
+		_fail("AnimationPlayer d'arc absent ou incomplet.", 98)
+		return
+	bow_animation_player.advance(bow_controller.transition_duration)
 	if not bow_controller.is_equipped():
 		_fail("L'arc ne termine pas equipe apres le degaine.", 91)
 		return
 	if not visual.toggle_weapon() or not bow_controller.is_transitioning():
 		_fail("Le rangement de l'arc ne demarre pas.", 92)
 		return
-	bow_controller._process(bow_controller.transition_duration)
+	bow_animation_player.advance(bow_controller.transition_duration)
 	if bow_controller.is_equipped():
 		_fail("L'arc ne termine pas range dans le dos.", 93)
 		return
 
 	var start_x := player.position.x
 	Input.action_press("move_right")
+	Input.action_press("toggle_weapon")
+	await physics_frame
+	Input.action_release("toggle_weapon")
+	await _wait_physics_frames(2)
+	if (
+		player.position.x <= start_x
+		or visual.current_animation() != "run_level1"
+		or rig.current_animation() != "run_level1"
+		or not bow_controller.is_transitioning()
+		or bow_animation_player.assigned_animation != "draw_bow"
+	):
+		_fail("Le degaine de l'arc ne se superpose pas a la course.", 100)
+		return
+	bow_animation_player.advance(bow_controller.transition_duration)
+	await process_frame
+	if not visual.toggle_weapon():
+		_fail("La demande de rangement de l'arc en course est refusee.", 101)
+		return
+	if not bow_controller.is_transitioning() or visual.current_animation() != "run_level1":
+		_fail(
+			"Le rangement de l'arc ne se superpose pas a la course "
+			+ "(equipped=%s transitioning=%s base=%s)."
+			% [
+				bow_controller.is_equipped(),
+				bow_controller.is_transitioning(),
+				visual.current_animation(),
+			],
+			101,
+		)
+		return
+	bow_animation_player.advance(bow_controller.transition_duration)
+
 	Input.action_press("draw_sword")
 	await physics_frame
 	Input.action_release("draw_sword")
@@ -268,6 +309,41 @@ func _validate() -> void:
 	var hips := rig.get_node("Hips") as Bone2D
 	if rig.apply_authored_root_translation or not is_zero_approx(hips.position.y):
 		_fail("La trajectoire physique et la translation du rig se cumulent.", 73)
+		return
+
+	# Equipment inputs remain available in the air and keep the jump as the
+	# locomotion/base animation.
+	if not visual.toggle_sword():
+		_fail("La demande de rangement de l'epee en saut est refusee.", 102)
+		return
+	if not visual.is_sword_drawing() or visual.current_animation() != "jump_idle":
+		_fail("Le rangement de l'epee ne se superpose pas au saut.", 102)
+		return
+	weapon_animation_player.advance(2.0)
+	await process_frame
+	if not visual.toggle_weapon():
+		_fail("La demande de degaine de l'arc en saut est refusee.", 103)
+		return
+	if not bow_controller.is_transitioning() or visual.current_animation() != "jump_idle":
+		_fail("Le degaine de l'arc ne se superpose pas au saut.", 103)
+		return
+	bow_animation_player.advance(bow_controller.transition_duration)
+	if not visual.toggle_sword():
+		_fail("Le changement arc-vers-epee est refuse pendant le saut.", 104)
+		return
+	if (
+		not visual.is_sword_drawing()
+		or not bow_controller.is_transitioning()
+		or not bow_controller.is_equipped()
+		or visual.current_animation() != "jump_idle"
+	):
+		_fail("Le changement arc-vers-epee n'est pas simultane.", 104)
+		return
+	weapon_animation_player.advance(2.0)
+	bow_animation_player.advance(bow_controller.transition_duration)
+	await process_frame
+	if not visual.is_sword_drawn() or bow_controller.is_equipped():
+		_fail("L'arc et l'epee restent degaines simultanement.", 105)
 		return
 
 	await _wait_until_grounded(player, 90)
@@ -360,5 +436,6 @@ func _fail(message: String, code: int) -> void:
 	Input.action_release("move_right")
 	Input.action_release("jump")
 	Input.action_release("draw_sword")
+	Input.action_release("toggle_weapon")
 	push_error(message)
 	quit(code)

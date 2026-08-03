@@ -9,6 +9,9 @@ extends Node2D
 @export_node_path("Node") var weapon_controller_path: NodePath = NodePath(
 	"Rig/Hips/Spine/BowEquipment"
 )
+## Base animations listed here refuse draw/stow requests. Locomotion animations are
+## intentionally absent so equipment transitions can be layered over them.
+@export var equipment_blocking_animations := PackedStringArray()
 
 const SWORD_DRAW_ANIMATION := &"draw_sword"
 const SWORD_DEPTH_SWITCH_PROGRESS := 0.17
@@ -77,17 +80,37 @@ func get_attachment(attachment_name: StringName) -> Node2D:
 
 
 func toggle_sword() -> bool:
-	if _sword_transitioning or _hand_sword == null:
+	if not can_change_equipment() or is_equipment_transitioning():
 		return false
 	if _sword_drawn:
 		return _begin_sword_sheath()
+	if is_weapon_equipped():
+		if not _can_begin_sword_transition() or not _bow_can_stow():
+			return false
+		# Both equipment layers run at once: the back arm stows the bow while
+		# the front arm draws the sword.
+		_weapon_controller.call("stow")
 	return _begin_sword_draw()
 
 
 func begin_sword_draw() -> bool:
-	if _sword_drawn:
+	if _sword_drawn or not can_change_equipment() or is_equipment_transitioning():
 		return false
+	if is_weapon_equipped():
+		if not _bow_can_stow():
+			return false
+		_weapon_controller.call("stow")
 	return _begin_sword_draw()
+
+
+func begin_sword_sheath() -> bool:
+	if (
+		not _sword_drawn
+		or not can_change_equipment()
+		or is_equipment_transitioning()
+	):
+		return false
+	return _begin_sword_sheath()
 
 
 func is_sword_drawing() -> bool:
@@ -98,12 +121,25 @@ func is_sword_drawn() -> bool:
 	return _sword_drawn
 
 
+func can_change_equipment() -> bool:
+	return not equipment_blocking_animations.has(_current_animation)
+
+
+func is_equipment_transitioning() -> bool:
+	return _sword_transitioning or is_weapon_transitioning()
+
+
+func _can_begin_sword_transition() -> bool:
+	return (
+		not _sword_transitioning
+		and _hand_sword != null
+		and _weapon_animation_player != null
+		and _weapon_animation_player.has_animation(SWORD_DRAW_ANIMATION)
+	)
+
+
 func _begin_sword_draw() -> bool:
-	if (
-		_sword_transitioning
-		or _weapon_animation_player == null
-		or not _weapon_animation_player.has_animation(SWORD_DRAW_ANIMATION)
-	):
+	if not _can_begin_sword_transition():
 		return false
 	_sword_transitioning = true
 	_sword_sheathing = false
@@ -116,11 +152,7 @@ func _begin_sword_draw() -> bool:
 
 
 func _begin_sword_sheath() -> bool:
-	if (
-		_sword_transitioning
-		or _weapon_animation_player == null
-		or not _weapon_animation_player.has_animation(SWORD_DRAW_ANIMATION)
-	):
+	if not _can_begin_sword_transition():
 		return false
 	_sword_transitioning = true
 	_sword_sheathing = true
@@ -195,9 +227,15 @@ func _on_weapon_animation_finished(animation_name: StringName) -> void:
 
 
 func toggle_weapon() -> bool:
-	if _weapon_controller and _weapon_controller.has_method("toggle"):
-		return bool(_weapon_controller.call("toggle"))
-	return false
+	if not can_change_equipment() or is_equipment_transitioning():
+		return false
+	if is_weapon_equipped():
+		return bool(_weapon_controller.call("stow"))
+	if _sword_drawn:
+		if not _can_begin_sword_transition() or not _bow_can_draw():
+			return false
+		_begin_sword_sheath()
+	return bool(_weapon_controller.call("draw"))
 
 
 func is_weapon_equipped() -> bool:
@@ -210,3 +248,19 @@ func is_weapon_transitioning() -> bool:
 	if _weapon_controller and _weapon_controller.has_method("is_transitioning"):
 		return bool(_weapon_controller.call("is_transitioning"))
 	return false
+
+
+func _bow_can_draw() -> bool:
+	return (
+		_weapon_controller != null
+		and _weapon_controller.has_method("can_draw")
+		and bool(_weapon_controller.call("can_draw"))
+	)
+
+
+func _bow_can_stow() -> bool:
+	return (
+		_weapon_controller != null
+		and _weapon_controller.has_method("can_stow")
+		and bool(_weapon_controller.call("can_stow"))
+	)
