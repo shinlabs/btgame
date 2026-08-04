@@ -1,6 +1,7 @@
 extends SceneTree
 
 const PLAYER_SCENE := preload("res://scenes/player/player.tscn")
+const PLAYER_SCRIPT := preload("res://scripts/player/player.gd")
 const NATIVE_CUTOUT_RIG := preload("res://scripts/player/native_cutout_rig.gd")
 
 
@@ -130,6 +131,15 @@ func _validate() -> void:
 	if visual.current_animation() != "idle":
 		_fail("La production ne démarre pas en idle.", 62)
 		return
+	if player.get_locomotion_state() != PLAYER_SCRIPT.LocomotionState.IDLE:
+		_fail("L'etat de locomotion initial n'est pas IDLE.", 106)
+		return
+	if player.get_action_state() != PLAYER_SCRIPT.ActionState.NONE:
+		_fail("L'etat d'action initial n'est pas NONE.", 107)
+		return
+	if player.can_enter_locomotion_state(PLAYER_SCRIPT.LocomotionState.SLIDE):
+		_fail("SLIDE doit rester reserve et inaccessible.", 108)
+		return
 
 	player.set_physics_process(true)
 	var waist_sword := rig.get_node_or_null("Hips/WaistSword") as Sprite2D
@@ -159,13 +169,19 @@ func _validate() -> void:
 	):
 		_fail("draw_sword input did not start the transition.", 91)
 		return
+	if (
+		player.get_action_state()
+		!= PLAYER_SCRIPT.ActionState.EQUIPMENT_TRANSITION
+	):
+		_fail("La transition d'epee n'active pas l'etat d'equipement.", 109)
+		return
 	weapon_animation_player.advance(0.03)
 	await process_frame
 	if hand_sword.z_index != 9:
 		_fail("Sword depth did not move in front of the near arm.", 92)
 		return
 	weapon_animation_player.advance(2.0)
-	await process_frame
+	await _wait_physics_frames(2)
 	if (
 		visual.is_sword_drawing()
 		or not visual.is_sword_drawn()
@@ -174,6 +190,9 @@ func _validate() -> void:
 		or hand_sword.z_index != 9
 	):
 		_fail("Sword draw did not finish on the armed idle.", 93)
+		return
+	if player.get_action_state() != PLAYER_SCRIPT.ActionState.NONE:
+		_fail("L'etat d'action ne revient pas a NONE apres l'epee.", 110)
 		return
 
 	Input.action_press("draw_sword")
@@ -233,6 +252,11 @@ func _validate() -> void:
 	await _wait_physics_frames(2)
 	if (
 		player.position.x <= start_x
+		or player.get_locomotion_state() != PLAYER_SCRIPT.LocomotionState.RUN
+		or (
+			player.get_action_state()
+			!= PLAYER_SCRIPT.ActionState.EQUIPMENT_TRANSITION
+		)
 		or visual.current_animation() != "run_level1"
 		or rig.current_animation() != "run_level1"
 		or not bow_controller.is_transitioning()
@@ -300,6 +324,9 @@ func _validate() -> void:
 	if visual.current_animation() != "jump_idle":
 		_fail("Le saut idle n’a pas activé jump_idle.", 66)
 		return
+	if player.get_locomotion_state() != PLAYER_SCRIPT.LocomotionState.JUMP:
+		_fail("Le saut idle n'active pas l'etat JUMP.", 111)
+		return
 	if rig.current_animation() != "jump_idle":
 		_fail("AnimationPlayer n’a pas activé jump_idle.", 78)
 		return
@@ -353,6 +380,9 @@ func _validate() -> void:
 	if visual.current_animation() != "idle":
 		_fail("Le joueur n’est pas revenu en idle après l’atterrissage.", 70)
 		return
+	if player.get_locomotion_state() != PLAYER_SCRIPT.LocomotionState.IDLE:
+		_fail("L'atterrissage ne restaure pas l'etat IDLE.", 112)
+		return
 	if rig.current_animation() != "idle":
 		_fail("AnimationPlayer n’est pas revenu en idle.", 79)
 		return
@@ -370,6 +400,9 @@ func _validate() -> void:
 	if visual.current_animation() != "run_level1":
 		_fail("Le déplacement vers la gauche n’a pas joué run_level1.", 68)
 		return
+	if player.get_locomotion_state() != PLAYER_SCRIPT.LocomotionState.RUN:
+		_fail("Le deplacement au sol n'active pas l'etat RUN.", 113)
+		return
 
 	Input.action_press("move_right")
 	Input.action_press("jump")
@@ -381,6 +414,9 @@ func _validate() -> void:
 		return
 	if visual.current_animation() != "jump_run":
 		_fail("Le saut avec élan n’a pas activé jump_run.", 72)
+		return
+	if player.get_locomotion_state() != PLAYER_SCRIPT.LocomotionState.JUMP:
+		_fail("Le saut avec elan n'active pas l'etat JUMP.", 114)
 		return
 	if rig.current_animation() != "jump_run":
 		_fail("AnimationPlayer n’a pas activé jump_run.", 85)
@@ -395,6 +431,24 @@ func _validate() -> void:
 		return
 	if visual.current_animation() != "idle":
 		_fail("Le joueur n’est pas revenu en idle après jump_run.", 87)
+		return
+
+	# A fall that was not initiated by a jump keeps the legacy idle-in-air
+	# behaviour until a dedicated authored fall state exists.
+	Input.action_press("move_right")
+	await _wait_physics_frames(2)
+	if player.get_locomotion_state() != PLAYER_SCRIPT.LocomotionState.RUN:
+		_fail("La preparation de la chute n'active pas RUN.", 115)
+		return
+	player.position.x = 600.0
+	Input.action_release("move_right")
+	await _wait_physics_frames(2)
+	if (
+		player.is_on_floor()
+		or player.get_locomotion_state() != PLAYER_SCRIPT.LocomotionState.IDLE
+		or visual.current_animation() != "idle"
+	):
+		_fail("Une chute hors saut ne conserve pas le comportement idle.", 116)
 		return
 
 	print(
