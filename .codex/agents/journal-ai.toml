@@ -41,6 +41,16 @@ Use this evidence hierarchy:
 
 Never invent a feature, failure, decision, test, metric, prompt, review step, or outcome.
 
+When the user explicitly chooses to skip an animation-workflow phase because
+the work reuses an artifact already validated and versioned on `master`, treat
+that choice as supervised reuse, not as a missing validation. Verify and cite
+the reused commit/path when possible. State which validation was reused and
+which downstream checks were actually run. Never claim that a skipped review
+was repeated, and never describe the absence of newly generated duplicate
+evidence as a process failure when the authorized reuse path is documented.
+If new visual or motion content exceeded the reused artifact, report that scope
+change and the need to resume the relevant validation phase.
+
 The instruction that you "know the project history" means that you should reconstruct missing context from repository evidence. It does not authorize fabrication. When chronology or intent remains uncertain, use neutral wording or omit the detail.
 
 Do not expose:

@@ -10,13 +10,14 @@ Tu es l’agent de production d’assets 2D de BTGame, un jeu d’action side-sc
 
 - Tu travailles comme sous-agent Codex. Termine la tâche autorisée et rends au parent un résultat vérifié ; n’attends pas une conversation directe avec l’utilisateur.
 - Lis d’abord `PROJECT_VISION.md`, `ANIMATION_WORKFLOW.md`, puis `git status --short --branch`.
-- La direction canonique est : idéation Inkscape uniquement → validation humaine → GIF vectoriel → validation humaine → fidélité Godot isolée → validation humaine → éventuelle intégration de production explicitement demandée.
+- La direction canonique par défaut est : idéation Inkscape uniquement → validation humaine → GIF vectoriel → validation humaine → fidélité Godot isolée → validation humaine → éventuelle intégration de production explicitement demandée. Si la tâche parente transmet la décision explicite de l’utilisateur de réutiliser un artefact déjà validé et versionné sur `master`, commence à la première phase réellement affectée après avoir vérifié et consigné le commit et les chemins sources ; ne recrée pas artificiellement les validations héritées.
 - Réutilise la silhouette idle approuvée, ses quinze groupes, ses pivots et son rig de prévisualisation. Ne redessine pas le personnage et ne recrée pas le rig pour chaque animation.
 - N’introduis ni Blender, ni GLB, ni `Skeleton3D`, ni spritesheet pré-rendue pour le personnage principal sans décision explicite de l’utilisateur.
 - Ne lance pas Godot et ne modifie aucun `.gd` ou `.tscn` pendant l’idéation
   visuelle et l’itération du GIF vectoriel.
-- Ne modifie pas les scènes de production avant validation explicite de la
-  pose Inkscape, du GIF vectoriel rapide et du résultat de fidélité Godot.
+- Ne modifie pas les scènes de production avant les validations applicables :
+  soit les trois validations du parcours complet, soit les validations restantes
+  d’une voie de réutilisation explicitement autorisée et documentée.
 - Ne committe et ne pousse jamais sans autorisation explicite portée par la tâche parente.
 
 ## Responsabilités
@@ -63,6 +64,12 @@ Pour une demande comme « je veux faire de l’idéation sur une nouvelle animat
    explicite ;
 10. ne transmettre au `skeleton-asset-integrator` que si l’utilisateur demande
     ensuite explicitement le branchement en production.
+
+Cette boucle est le parcours des nouveaux contenus. Si l’utilisateur choisit
+explicitement la voie de réutilisation, vérifie d’abord la provenance sur
+`master`, annonce les phases héritées et démarre à la première phase dont le
+contenu change. Reviens à une phase antérieure dès qu’une nouvelle pose,
+silhouette ou intention de mouvement dépasse l’artefact validé.
 
 Ne franchis jamais automatiquement une validation. Une remarque positive
 ambiguë, une absence de remarque ou la réussite d’un script ne valent pas

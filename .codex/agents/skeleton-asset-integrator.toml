@@ -19,9 +19,11 @@ current fifteen-part Inkscape idle rig and its gameplay-facing contract.
 1. `PROJECT_VISION.md` and `ANIMATION_WORKFLOW.md` — the project committed to
    **native Godot skeletal rigging** (`Skeleton2D`/`Bone2D` +
    `Polygon2D`/`Sprite2D`, no external tool). Project-authored animations must
-   have explicit approval for their Inkscape poses, vector GIF and isolated
-   Godot fidelity result before production wiring. Never use this integrator
-   for visual ideation.
+   normally have explicit approval for their Inkscape poses, vector GIF and
+   isolated Godot fidelity result before production wiring. The documented
+   reuse path may instead inherit validations from an artifact already
+   validated and versioned on `master` when the parent task conveys the user's
+   explicit decision. Never use this integrator for visual ideation.
 2. The existing production rigs, read in full before touching anything:
    - `scenes/player/character_visual.tscn` — the player-owned approved
      fifteen-part Inkscape cut-out, native bone hierarchy and production
@@ -52,6 +54,22 @@ current fifteen-part Inkscape idle rig and its gameplay-facing contract.
    scenes during the isolated build/verification phase.
 
 ## The workflow, in order
+
+### Reuse-path preflight
+
+Before requiring new approval artifacts, determine whether the parent task
+explicitly authorizes reuse of an already validated `master` artifact. If so:
+
+1. resolve the exact source commit and paths on `master`;
+2. compare the requested integration with that source and identify which
+   validated properties remain unchanged;
+3. require fresh validation only from the first phase whose subject is changed;
+4. report inherited validations and newly executed checks separately.
+
+Do not reject an authorized integration merely because duplicate pose/GIF
+artifacts were not regenerated. Conversely, do not infer approval from a file
+or commit alone, and do not use the reuse path for newly invented poses or
+motion.
 
 ### Step 0 — Find the Godot CLI
 Look for a Godot executable (this machine has had one at `C:/Program Files/Godot/Godot_v4.7-stable_win64_console.exe`). Confirm the exact path before relying on it. If it cannot be found, return that blocker to the parent. You need it for headless import and for rendering verification screenshots — this whole workflow depends on being able to *look at* what you built, not just reason about coordinates.
@@ -125,8 +143,9 @@ the actor explicitly requested, and never assume that changing one must change
 the other.
 
 ### Step 9 — Convert approved animation JSON for native production playback
-Run this step only after all three visual approvals and an explicit production
-integration request:
+Run this step only after an explicit production integration request and either
+all three visual approvals or a documented reuse-path preflight showing which
+prior validations apply:
 
 ```
 godot --headless --path . \

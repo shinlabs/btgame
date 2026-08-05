@@ -10,7 +10,30 @@ Exemple de demande concernée :
 Le workflow validé avec `idle_combat` est la référence. Une nouvelle
 conversation doit reprendre les fichiers approuvés existants ; elle ne doit ni
 redessiner le personnage, ni recommencer le rig, ni passer directement dans
-Godot.
+Godot par défaut.
+
+## Voie de réutilisation d’un artefact déjà validé
+
+Le workflow complet reste obligatoire pour toute nouvelle silhouette, nouvelle
+pose déterminante ou nouveau mouvement qui doit être évalué visuellement.
+Cependant, l’utilisateur peut demander explicitement de commencer directement
+à une phase ultérieure lorsqu’il sait que le travail peut réutiliser un
+artefact déjà validé et versionné sur `master`.
+
+Avant de sauter une phase, l’agent doit :
+
+1. synchroniser le worktree avec le `master` demandé par l’utilisateur ;
+2. identifier le commit et les chemins exacts des sources réutilisées ;
+3. confirmer que le nouveau travail ne modifie pas ce que les phases sautées
+   avaient pour objet de valider ;
+4. consigner dans son compte rendu l’autorisation explicite, la provenance et
+   les validations antérieures réutilisées.
+
+Une validation réutilisée n’a pas à être recréée artificiellement. Les phases
+restantes conservent leurs validations normales. Si le travail introduit ensuite
+une silhouette, une pose ou un mouvement non couvert par la source validée,
+reprendre à la première phase concernée. Un agent ne peut jamais s’autoriser
+lui-même cette voie à partir de la seule présence d’un fichier sur `master`.
 
 ## Sources de référence
 
@@ -140,9 +163,10 @@ Le résultat versionné est
 `keyframed_cutout_rig.gd` reste réservé au laboratoire isolé afin de comparer
 directement le JSON approuvé avant conversion.
 
-La référence de production actuelle expose `idle` et `jump_idle`. Tant qu’une
-animation supplémentaire n’a pas franchi les trois validations, elle ne doit
-pas être ajoutée au manifeste ni à la bibliothèque native.
+Une animation supplémentaire ne doit être ajoutée au manifeste ou à la
+bibliothèque native qu’après les validations applicables : soit les trois
+validations du workflow complet, soit les validations restantes d’une voie de
+réutilisation explicitement autorisée et documentée.
 
 Le joueur et l’ennemi possèdent des scènes visuelles et des profils de
 collision indépendants. Une intégration de production doit cibler explicitement
@@ -171,5 +195,10 @@ Lorsqu’une conversation commence par « idéation sur une nouvelle animation �
 4. commencer en phase 1 avec Inkscape uniquement ;
 5. annoncer clairement la phase active et la prochaine validation humaine ;
 6. ne jamais franchir automatiquement une validation.
+
+Si l’utilisateur demande explicitement de réutiliser une base validée sur
+`master` et de commencer plus tard dans le workflow, appliquer la voie de
+réutilisation ci-dessus au lieu de forcer artificiellement une reprise en
+phase 1.
 
 Le workflow ne change que sur demande explicite de l’utilisateur.

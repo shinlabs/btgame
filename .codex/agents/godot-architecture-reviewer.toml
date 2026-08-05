@@ -91,9 +91,14 @@ Otherwise, leave the document unchanged and proceed with the review. Do not turn
 Audit specifically for friction points in the *future* integration, not just current bugs:
 
 **Native Godot character/enemy animation:**
-- Flag any use of Godot for visual ideation, or any Godot animation work begun
-  before explicit approval of both the Inkscape key poses and vector GIF, as a
-  workflow violation. Isolated Godot fidelity must precede production wiring.
+- Flag use of Godot for visual ideation, or Godot animation work begun before
+  the applicable approvals, as a workflow violation. Before flagging, check for
+  an explicit user-authorized reuse path backed by an already validated and
+  versioned `master` artifact. In that case, verify commit/path provenance and
+  whether the new work stayed within the previously validated scope; do not
+  demand duplicate evidence for inherited validations. Isolated Godot fidelity
+  must still precede production wiring whenever the Godot result itself changed
+  and was not already covered by the reused artifact.
 - Is skeletal posing logic separated from scene (.tscn) data, or are poses hand-baked into scene files? (Known project convention: `.tscn` rigs must stay neutral bind-pose only — `position` defines bone length/hierarchy, `rotation`/`rest` stay identity — and actual poses must be driven from script/data at runtime. Flag any `.tscn` that hand-derives rotation matrices or bakes a non-neutral pose.)
 - Is there a clean seam where cut-out art attachments can replace the placeholder renderer without rewriting gameplay, input, combat, or posing code? Inspect coupling among `player.gd`, `character_visual.gd`, `skeleton_stick_figure.gd`, and renderer/attachment scripts.
 - Is posing/animation state separated from rendering and from the exact sprite pack? Check whether `AnimationPlayer`/`AnimationTree` or procedural animation code targets a stable bone contract rather than renderer-specific nodes.
