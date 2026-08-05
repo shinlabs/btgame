@@ -24,6 +24,12 @@ func _validate() -> void:
 	await _wait_physics_frames(4)
 
 	var visual := player.get_node("CharacterVisual") as CharacterVisual
+	var equipment_visual_controller := visual.get_node_or_null(
+		"PlayerEquipmentVisualController"
+	) as PlayerEquipmentVisualController
+	if equipment_visual_controller == null:
+		_fail("Le controleur visuel d'equipement du joueur est absent.", 106)
+		return
 	var rig := visual.get_node("Rig") as NATIVE_CUTOUT_RIG
 	var renderer := visual.get_node("Renderer") as CutoutCharacterRenderer
 	var bow_controller := visual.get_node(

@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/character_visual.gd" id="1_adapter"]
 [ext_resource type="Script" path="res://scripts/player/native_cutout_rig.gd" id="2_rig"]
@@ -9,6 +9,7 @@
 [ext_resource type="Script" path="res://scripts/player/bow_equipment_controller.gd" id="7_bow_controller"]
 [ext_resource type="Texture2D" path="res://assets/generated/characters/stickman_v001/bow_equipment/parts/bow.png" id="8_bow_texture"]
 [ext_resource type="Texture2D" path="res://assets/generated/weapons/agile_sword_v001/agile_sword_near_hand_vertical.png" id="9_hand_sword"]
+[ext_resource type="Script" path="res://scripts/player/player_equipment_visual_controller.gd" id="10_equipment_controller"]
 
 [sub_resource type="Animation" id="Animation_draw_bow"]
 resource_name = "draw_bow"
@@ -34,6 +35,9 @@ _data = {
 [node name="CharacterVisual" type="Node2D"]
 scale = Vector2(0.5, 0.5)
 script = ExtResource("1_adapter")
+
+[node name="PlayerEquipmentVisualController" type="Node" parent="."]
+script = ExtResource("10_equipment_controller")
 
 [node name="Rig" type="Skeleton2D" parent="."]
 position = Vector2(-11.5, -82)
