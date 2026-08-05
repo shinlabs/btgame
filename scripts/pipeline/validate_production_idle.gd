@@ -3,6 +3,9 @@ extends SceneTree
 const PLAYER_SCENE := preload("res://scenes/player/player.tscn")
 const PLAYER_SCRIPT := preload("res://scripts/player/player.gd")
 const NATIVE_CUTOUT_RIG := preload("res://scripts/player/native_cutout_rig.gd")
+const PLAYER_EQUIPMENT_VISUAL_CONTROLLER := preload(
+	"res://scripts/player/player_equipment_visual_controller.gd"
+)
 
 
 func _initialize() -> void:
@@ -26,7 +29,7 @@ func _validate() -> void:
 	var visual := player.get_node("CharacterVisual") as CharacterVisual
 	var equipment_visual_controller := visual.get_node_or_null(
 		"PlayerEquipmentVisualController"
-	) as PlayerEquipmentVisualController
+	) as PLAYER_EQUIPMENT_VISUAL_CONTROLLER
 	if equipment_visual_controller == null:
 		_fail("Le controleur visuel d'equipement du joueur est absent.", 106)
 		return

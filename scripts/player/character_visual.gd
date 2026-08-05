@@ -4,6 +4,10 @@ extends Node2D
 ## Stable boundary between gameplay and whichever visual rig is active.
 ## Equipment-specific orchestration is delegated to a dedicated child.
 
+const PLAYER_EQUIPMENT_VISUAL_CONTROLLER := preload(
+	"res://scripts/player/player_equipment_visual_controller.gd"
+)
+
 @export_node_path("Node") var rig_path: NodePath = NodePath("Rig")
 @export_node_path("Node") var renderer_path: NodePath = NodePath("Renderer")
 @export_node_path("Node") var equipment_controller_path: NodePath = NodePath(
@@ -26,7 +30,7 @@ var _facing: float = 1.0
 @onready var _renderer: Node = get_node_or_null(renderer_path)
 @onready var _equipment_controller := get_node_or_null(
 	equipment_controller_path
-) as PlayerEquipmentVisualController
+) as PLAYER_EQUIPMENT_VISUAL_CONTROLLER
 
 
 func _ready() -> void:
