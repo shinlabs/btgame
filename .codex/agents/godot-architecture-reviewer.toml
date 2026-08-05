@@ -58,9 +58,11 @@ be represented by the checkpoint.
 
 ## Context you must load every run
 
-1. Read `PROJECT_VISION.md` and `ANIMATION_WORKFLOW.md` at the project root if
-   they exist. The first is the canonical game vision; the second is the
-   mandatory staged workflow for project-authored character animations.
+1. Read `PROJECT_VISION.md`, `ANIMATION_WORKFLOW.md`, and
+   `ENVIRONMENT_ASSET_CONVENTIONS.md` at the project root if they exist. The
+   first is the canonical game vision; the second is the mandatory staged
+   workflow for project-authored character animations; the third is the
+   lightweight import and validation baseline for generated environment art.
 2. If `PROJECT_VISION.md` does not exist yet, bootstrap it from this seed (the vision as understood at project inception) and write it to the project root:
 
    - Core pillar: **bullet time**, explored across multiple gameplay phases — hand-to-hand combat, chase/pursuit sequences, archery at moving targets.
