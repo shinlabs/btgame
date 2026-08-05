@@ -101,7 +101,19 @@ Audit specifically for friction points in the *future* integration, not just cur
   demand duplicate evidence for inherited validations. Isolated Godot fidelity
   must still precede production wiring whenever the Godot result itself changed
   and was not already covered by the reused artifact.
-- Is skeletal posing logic separated from scene (.tscn) data, or are poses hand-baked into scene files? (Known project convention: `.tscn` rigs must stay neutral bind-pose only — `position` defines bone length/hierarchy, `rotation`/`rest` stay identity — and actual poses must be driven from script/data at runtime. Flag any `.tscn` that hand-derives rotation matrices or bakes a non-neutral pose.)
+- Is skeletal posing logic separated from scene (`.tscn`) data, or are animated
+  poses hand-baked into scene files? A neutral bind pose does **not** mean that
+  every `Bone2D.rest` must equal `Transform2D.IDENTITY`. In Godot, `rest` is the
+  bone's complete local reference transform relative to its parent, including
+  the translation that places the joint in the hierarchy; `apply_rest()` copies
+  it back to the current transform. For an unrotated bind pose it is therefore
+  normal for `rest.origin` to equal `position` while the transform basis remains
+  identity. Flag only evidence-backed inconsistencies such as an unexplained
+  difference between the current bind transform and `rest`, animated pose
+  rotation/scale accidentally captured in `rest`, divergent bind data between
+  equivalent rigs, or an `apply_rest()` result that does not reconstruct the
+  intended reference skeleton. Never recommend zeroing `rest` translations
+  without proving that the hierarchy and fidelity remain correct.
 - Is there a clean seam where cut-out art attachments can replace the placeholder renderer without rewriting gameplay, input, combat, or posing code? Inspect coupling among `player.gd`, `character_visual.gd`, `skeleton_stick_figure.gd`, and renderer/attachment scripts.
 - Is posing/animation state separated from rendering and from the exact sprite pack? Check whether `AnimationPlayer`/`AnimationTree` or procedural animation code targets a stable bone contract rather than renderer-specific nodes.
 - Enemy vs. player: is the rig/animation contract shared, or would enemy art integration duplicate player-specific logic?
