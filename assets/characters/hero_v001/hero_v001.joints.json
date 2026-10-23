@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "name": "hero_v001",
+  "comment": "Points d'articulation mesurés en pixels dans chaque PNG source (origine en haut à gauche, Y vers le bas). Les angles de repos sont repris du rig stickman approuvé ; seules les longueurs viennent de l’art.",
+  "source_root": "assets/characters/hero_v001/source",
+  "generated_root": "assets/generated/characters/hero_v001/combat",
+  "reference_rig": "assets/characters/stickman_v001/stickman_v001.preview_rig.json",
+  "target_idle_height": 184.0,
+  "parts": {
+    "Torso": {
+      "file": "CouBuste.png",
+      "hip": [95.0, 372.0],
+      "neck": [108.0, 68.0],
+      "shoulder_near": [70.0, 158.0],
+      "shoulder_far": [92.0, 152.0],
+      "hip_near": [92.0, 422.0],
+      "hip_far": [92.0, 422.0]
+    },
+    "Head": {
+      "file": "Tete.png",
+      "neck": [88.0, 150.0],
+      "crown": [80.0, 10.0],
+      "rotation_degrees": 0.0
+    },
+    "LegNearUpper": {"file": "CuisseAvant.png", "start": [75.0, 65.0], "end": [70.0, 305.0]},
+    "LegFarUpper": {"file": "CuisseArriere.png", "start": [75.0, 55.0], "end": [66.0, 310.0]},
+    "LegNearLower": {"file": "MolletAvant.png", "start": [65.0, 45.0], "end": [52.0, 300.0]},
+    "LegFarLower": {"file": "MolletArriere.png", "start": [65.0, 25.0], "end": [52.0, 301.0]},
+    "FootNear": {"file": "PiedAvant.png", "start": [40.0, 18.0], "end": [170.0, 60.0], "keep_upright": true},
+    "FootFar": {"file": "PiedArriere.png", "start": [40.0, 18.0], "end": [168.0, 60.0], "keep_upright": true},
+    "ArmNearUpper": {"file": "BrasAvant.png", "start": [45.0, 30.0], "end": [68.0, 190.0]},
+    "ArmFarUpper": {"file": "BrasArriere.png", "start": [45.0, 30.0], "end": [100.0, 180.0]},
+    "ArmNearFore": {
+      "file": "AvantBrasMainAvantArme.png",
+      "start": [55.0, 57.0],
+      "end": [113.0, 203.0],
+      "split_hand": {"part": "HandNear", "hand_end": [145.0, 242.0], "overlap": 6.0}
+    },
+    "ArmFarFore": {
+      "file": "AvantBrasMainArriere.png",
+      "start": [25.0, 30.0],
+      "end": [108.0, 140.0],
+      "split_hand": {"part": "HandFar", "hand_end": [150.0, 176.0], "overlap": 6.0}
+    }
+  },
+  "z_index": {
+    "LegFarUpper": 4, "LegFarLower": 5, "FootFar": 6,
+    "ArmFarUpper": 3, "ArmFarFore": 2, "HandFar": 1,
+    "LegNearUpper": 7, "LegNearLower": 8, "FootNear": 9,
+    "Torso": 10,
+    "Head": 11,
+    "ArmNearUpper": 12, "ArmNearFore": 13, "HandNear": 14
+  }
+}

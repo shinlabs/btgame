@@ -19,6 +19,12 @@ extends Node
 @export_node_path("Sprite2D") var near_hand_sprite_path := NodePath(
 	"../Rig/Hips/Spine/ArmFrontUpper/ArmFrontFore/HandFront/POSE_HandNear"
 )
+## Near-arm sprites whose depth the sword layers are derived from, so the
+## sword keeps sitting behind / inside the near arm whatever the art's z order.
+@export var near_arm_sprite_paths: Array[NodePath] = [
+	NodePath("../Rig/Hips/Spine/ArmFrontUpper/POSE_ArmNearUpper"),
+	NodePath("../Rig/Hips/Spine/ArmFrontUpper/ArmFrontFore/POSE_ArmNearFore"),
+]
 
 ## Base animations listed here refuse draw/stow requests. Locomotion animations
 ## are intentionally absent so equipment transitions can be layered over them.
@@ -26,14 +32,16 @@ extends Node
 
 const SWORD_DRAW_ANIMATION := &"draw_sword"
 const SWORD_DEPTH_SWITCH_PROGRESS := 0.17
-const SWORD_BEHIND_NEAR_ARM_Z := 7
-const SWORD_IN_HAND_Z := 9
-const NEAR_HAND_Z := 10
+# Fallback when the near-arm sprites are missing (matches the stickman art).
+const DEFAULT_NEAR_ARM_Z := 8
 
 var _base_animation := ""
 var _sword_transitioning := false
 var _sword_sheathing := false
 var _sword_drawn := false
+var _sword_behind_near_arm_z := DEFAULT_NEAR_ARM_Z - 1
+var _sword_in_hand_z := DEFAULT_NEAR_ARM_Z + 1
+var _near_hand_z := DEFAULT_NEAR_ARM_Z + 2
 
 @onready var _bow_controller: Node = get_node_or_null(bow_controller_path)
 @onready var _sword_animation_player := get_node_or_null(
@@ -41,13 +49,13 @@ var _sword_drawn := false
 ) as AnimationPlayer
 @onready var _waist_sword := get_node_or_null(waist_sword_path) as Sprite2D
 @onready var _hand_sword := get_node_or_null(hand_sword_path) as Sprite2D
-@onready var _near_hand_sprite := get_node_or_null(
-	near_hand_sprite_path
-) as Sprite2D
+var _near_hand_sprite: Sprite2D
 
 
 func _ready() -> void:
-	_configure_sword_equipment()
+	# Body-part sprites are created by the Renderer sibling's _ready, which
+	# runs after this node's; configure once the whole visual is ready.
+	_configure_sword_equipment.call_deferred()
 
 
 func _process(_delta: float) -> void:
@@ -148,7 +156,7 @@ func _begin_sword_draw() -> bool:
 	_sword_sheathing = false
 	_waist_sword.visible = false
 	_hand_sword.visible = true
-	_hand_sword.z_index = SWORD_BEHIND_NEAR_ARM_Z
+	_hand_sword.z_index = _sword_behind_near_arm_z
 	_sword_animation_player.play(SWORD_DRAW_ANIMATION)
 	_sword_animation_player.seek(0.0, true)
 	return true
@@ -161,21 +169,49 @@ func _begin_sword_sheath() -> bool:
 	_sword_sheathing = true
 	_waist_sword.visible = false
 	_hand_sword.visible = true
-	_hand_sword.z_index = SWORD_IN_HAND_Z
+	_hand_sword.z_index = _sword_in_hand_z
 	_sword_animation_player.play_backwards(SWORD_DRAW_ANIMATION)
 	return true
 
 
+func sword_behind_near_arm_z() -> int:
+	return _sword_behind_near_arm_z
+
+
+func sword_in_hand_z() -> int:
+	return _sword_in_hand_z
+
+
+func _configure_sword_layers() -> void:
+	var lowest := DEFAULT_NEAR_ARM_Z
+	var highest := DEFAULT_NEAR_ARM_Z
+	var found := false
+	for path in near_arm_sprite_paths:
+		var sprite := get_node_or_null(path) as Sprite2D
+		if sprite == null:
+			continue
+		lowest = sprite.z_index if not found else mini(lowest, sprite.z_index)
+		highest = sprite.z_index if not found else maxi(highest, sprite.z_index)
+		found = true
+	_sword_behind_near_arm_z = lowest - 1
+	_sword_in_hand_z = highest + 1
+	_near_hand_z = _sword_in_hand_z + 1
+
+
 func _configure_sword_equipment() -> void:
+	_near_hand_sprite = get_node_or_null(near_hand_sprite_path) as Sprite2D
+	_configure_sword_layers()
 	if _waist_sword == null or _hand_sword == null:
 		return
+	_waist_sword.z_as_relative = false
+	_waist_sword.z_index = _sword_behind_near_arm_z
 	_waist_sword.visible = true
 	_hand_sword.visible = false
 	_hand_sword.z_as_relative = false
-	_hand_sword.z_index = SWORD_BEHIND_NEAR_ARM_Z
+	_hand_sword.z_index = _sword_behind_near_arm_z
 	if _near_hand_sprite != null:
 		_near_hand_sprite.z_as_relative = false
-		_near_hand_sprite.z_index = NEAR_HAND_Z
+		_near_hand_sprite.z_index = _near_hand_z
 	if (
 		_sword_animation_player != null
 		and not _sword_animation_player.animation_finished.is_connected(
@@ -203,9 +239,9 @@ func _update_sword_depth() -> void:
 		1.0,
 	)
 	_hand_sword.z_index = (
-		SWORD_IN_HAND_Z
+		_sword_in_hand_z
 		if progress >= SWORD_DEPTH_SWITCH_PROGRESS
-		else SWORD_BEHIND_NEAR_ARM_Z
+		else _sword_behind_near_arm_z
 	)
 
 
@@ -217,12 +253,12 @@ func _on_sword_animation_finished(animation_name: StringName) -> void:
 		_sword_drawn = false
 		_waist_sword.visible = true
 		_hand_sword.visible = false
-		_hand_sword.z_index = SWORD_BEHIND_NEAR_ARM_Z
+		_hand_sword.z_index = _sword_behind_near_arm_z
 	else:
 		_sword_drawn = true
 		_waist_sword.visible = false
 		_hand_sword.visible = true
-		_hand_sword.z_index = SWORD_IN_HAND_Z
+		_hand_sword.z_index = _sword_in_hand_z
 	_sword_sheathing = false
 
 

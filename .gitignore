@@ -9,3 +9,6 @@
 build/
 __pycache__/
 *.pyc
+
+# Local Python environment for the asset pipeline
+.venv/

@@ -163,6 +163,24 @@ func _validate() -> void:
 	):
 		_fail("Initial sword state is invalid.", 90)
 		return
+	var equipment := visual.get_node(
+		"PlayerEquipmentVisualController"
+	) as PlayerEquipmentVisualController
+	var near_fore := rig.get_node_or_null(
+		"Hips/Spine/ArmFrontUpper/ArmFrontFore/POSE_ArmNearFore",
+	) as Sprite2D
+	var near_hand := rig.get_node_or_null(
+		"Hips/Spine/ArmFrontUpper/ArmFrontFore/HandFront/POSE_HandNear",
+	) as Sprite2D
+	if (
+		near_fore == null
+		or near_hand == null
+		or equipment.sword_in_hand_z() <= near_fore.z_index
+		or near_hand.z_index <= equipment.sword_in_hand_z()
+		or waist_sword.z_index != equipment.sword_behind_near_arm_z()
+	):
+		_fail("Sword layers do not wrap the near arm and hand.", 89)
+		return
 
 	Input.action_press("draw_sword")
 	await physics_frame
@@ -186,7 +204,7 @@ func _validate() -> void:
 		return
 	weapon_animation_player.advance(0.03)
 	await process_frame
-	if hand_sword.z_index != 9:
+	if hand_sword.z_index != equipment.sword_in_hand_z():
 		_fail("Sword depth did not move in front of the near arm.", 92)
 		return
 	weapon_animation_player.advance(2.0)
@@ -196,7 +214,7 @@ func _validate() -> void:
 		or not visual.is_sword_drawn()
 		or visual.current_animation() != "idle"
 		or not hand_sword.visible
-		or hand_sword.z_index != 9
+		or hand_sword.z_index != equipment.sword_in_hand_z()
 	):
 		_fail("Sword draw did not finish on the armed idle.", 93)
 		return
@@ -213,7 +231,7 @@ func _validate() -> void:
 		or weapon_animation_player.get_playing_speed() >= 0.0
 		or waist_sword.visible
 		or not hand_sword.visible
-		or hand_sword.z_index != 9
+		or hand_sword.z_index != equipment.sword_in_hand_z()
 	):
 		_fail("Le second appui sur E ne lance pas le rangement.", 96)
 		return
@@ -224,7 +242,7 @@ func _validate() -> void:
 		or visual.is_sword_drawn()
 		or not waist_sword.visible
 		or hand_sword.visible
-		or hand_sword.z_index != 7
+		or hand_sword.z_index != equipment.sword_behind_near_arm_z()
 	):
 		_fail("L'epee ne revient pas a la ceinture apres le rangement.", 97)
 		return

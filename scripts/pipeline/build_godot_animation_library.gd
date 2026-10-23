@@ -20,6 +20,9 @@ func _initialize() -> void:
 		quit(80)
 		return
 
+	# A character manifest may retarget the approved keyframes onto its own
+	# proportions; the animation JSON stays the single source of motion.
+	var rig_override := String(manifest.get("rig", ""))
 	var library := AnimationLibrary.new()
 	var source_paths: Dictionary = {}
 	var animations := manifest.get("animations", {}) as Dictionary
@@ -34,7 +37,11 @@ func _initialize() -> void:
 		if animation_data.is_empty():
 			quit(81)
 			return
-		var animation := _build_animation(animation_alias, animation_data)
+		var animation := _build_animation(
+			animation_alias,
+			animation_data,
+			rig_override,
+		)
 		if animation == null:
 			quit(82)
 			return
@@ -93,6 +100,7 @@ func _initialize() -> void:
 func _build_animation(
 	animation_alias: String,
 	animation_data: Dictionary,
+	rig_override: String = "",
 ) -> Animation:
 	var duration := float(animation_data.get("duration_seconds", 0.0))
 	var fps := int(animation_data.get("fps", 0))
@@ -100,7 +108,11 @@ func _build_animation(
 		push_error("Durée ou FPS invalides dans l’animation.")
 		return null
 
-	var rig_path := _resource_path(String(animation_data.get("rig", "")))
+	var rig_path := _resource_path(
+		rig_override
+		if not rig_override.is_empty()
+		else String(animation_data.get("rig", ""))
+	)
 	var rig_data := _load_json(rig_path)
 	if rig_data.is_empty():
 		return null
