@@ -73,6 +73,10 @@ func _validate() -> void:
 		var duration := float(animation_data.get("duration_seconds", 0.0))
 		var fps := int(animation_data.get("fps", 0))
 		var frame_count := ceili(duration * float(fps))
+		var native_animation := animation_player.get_animation(animation_alias)
+		var ground_contact_bones := PackedStringArray(
+			native_animation.get_meta("ground_contact_bones", PackedStringArray())
+		)
 		var definitions := _rig_definitions(animation_data)
 		if definitions.is_empty():
 			_fail("Rig de comparaison vide pour %s." % animation_alias, 93)
@@ -96,10 +100,15 @@ func _validate() -> void:
 					keyframed_rig.get_node(bone_path) as Bone2D
 				)
 				var native_bone := native_rig.get_node(bone_path) as Bone2D
+				# Leg rotations deliberately rewritten by the hero ground-contact
+				# pass (apply_hero_ground_contact.gd) only keep their positions.
+				var rotation_corrected := ground_contact_bones.has(
+					String(bone_path)
+				)
 				if (
 					keyframed_bone.position.distance_to(native_bone.position)
 						> POSITION_TOLERANCE
-					or absf(
+					or not rotation_corrected and absf(
 						angle_difference(
 							keyframed_bone.rotation,
 							native_bone.rotation,

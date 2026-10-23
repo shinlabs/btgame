@@ -29,6 +29,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 JOINTS_PATH = PROJECT_ROOT / "assets/characters/hero_v001/hero_v001.joints.json"
 RIG_OUTPUT = "assets/characters/hero_v001/hero_v001.preview_rig.json"
 MANIFEST_OUTPUT = "assets/characters/hero_v001/hero_v001.combat.character.json"
+HERO_EXCLUDED_ANIMATIONS = {"draw_sword"}
 HERO_SCENES = (
     "scenes/player/character_visual.tscn",
     "scenes/dev/keyframed_character_visual.tscn",
@@ -296,7 +297,12 @@ def main() -> int:
         "rig": RIG_OUTPUT,
         "texture_scale": round(scale, 6),
         "texture_filter": "linear_mipmaps",
-        "animations": stickman["animations"],
+        # The hero fights with its bionic forearm: no sword or bow clips.
+        "animations": {
+            alias: path
+            for alias, path in stickman["animations"].items()
+            if alias not in HERO_EXCLUDED_ANIMATIONS
+        },
         "parts": [],
     }
     z_order = joints["z_index"]

@@ -43,11 +43,10 @@ This document is the canonical, evolving statement of the game vision for btgame
   `run_level1` cycle. The authored root translation is used by the isolated
   animation lab only; production movement keeps the physics body as the sole
   owner of locomotion trajectories.
-- The player now carries the approved prototype bow on the back during idle,
-  running and both jump animations. The back-facing bow uses a dedicated,
-  perspective-compressed Inkscape variant attached to `Hips/Spine` behind the
-  fifteen body parts; enemies remain unchanged. A separate hand-facing bow
-  variant is retained for the future draw/equip transition.
+- The player's weapon is now the hero's bionic forearm, already part of the
+  cut-out art. The prototype sword and bow (waist/hand sword, back/hand bow and
+  their draw transitions, E/Q inputs) have been removed from the player; their
+  source assets stay in `assets/` for reference. Enemies remain unchanged.
 - The stable gameplay seam remains `scripts/player/character_visual.gd`, which
   exposes `play()`, `face()`, animation-speed control and named attachments.
   Future approved animations extend the manifest and generated native

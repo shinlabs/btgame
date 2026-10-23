@@ -7,9 +7,10 @@ enum LocomotionState {
 	SLIDE,
 }
 
+## Upper-body actions layered over locomotion. The bionic forearm attack will
+## add its states here; none exists yet.
 enum ActionState {
 	NONE,
-	EQUIPMENT_TRANSITION,
 }
 
 @export var forward_speed: float = 195.0
@@ -40,11 +41,6 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	var grounded := is_on_floor()
 	var move_strength := Input.get_axis("move_left", "move_right")
-	_sync_action_state()
-	if Input.is_action_just_pressed("draw_sword"):
-		_try_begin_equipment_action(_character_visual.toggle_sword)
-	if Input.is_action_just_pressed("toggle_weapon"):
-		_try_begin_equipment_action(_character_visual.toggle_weapon)
 
 	if grounded:
 		_coyote_timer = coyote_time
@@ -104,13 +100,7 @@ func can_enter_locomotion_state(next_state: LocomotionState) -> bool:
 
 
 func can_enter_action_state(next_state: ActionState) -> bool:
-	if next_state == ActionState.NONE:
-		return true
-	return (
-		_action_state == ActionState.NONE
-		and _character_visual.can_change_equipment()
-		and not _character_visual.is_equipment_transitioning()
-	)
+	return next_state == ActionState.NONE or _action_state == ActionState.NONE
 
 
 func _transition_locomotion(next_state: LocomotionState) -> bool:
@@ -149,23 +139,6 @@ func _refresh_locomotion_visual(intended_horizontal_speed: float) -> void:
 		)
 	elif _locomotion_state != LocomotionState.JUMP:
 		_character_visual.set_animation_speed(1.0)
-
-
-func _try_begin_equipment_action(toggle_equipment: Callable) -> bool:
-	if not can_enter_action_state(ActionState.EQUIPMENT_TRANSITION):
-		return false
-	if not bool(toggle_equipment.call()):
-		return false
-	_transition_action(ActionState.EQUIPMENT_TRANSITION)
-	return true
-
-
-func _sync_action_state() -> void:
-	if (
-		_action_state != ActionState.NONE
-		and not _character_visual.is_equipment_transitioning()
-	):
-		_transition_action(ActionState.NONE)
 
 
 func _transition_action(next_state: ActionState) -> bool:

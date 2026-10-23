@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Rebuilds the hero cut-out after editing hero_v001.joints.json:
-# parts + rig + bone positions in the hero scenes + native AnimationLibrary.
+# parts + rig + bone positions in the hero scenes + native AnimationLibrary
+# (with the ground-contact lift).
 # Usage (from anywhere): bash scripts/pipeline/rebuild_hero.sh
 set -euo pipefail
 PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
@@ -33,4 +34,6 @@ fi
     --manifest=res://assets/characters/hero_v001/hero_v001.combat.character.json \
     --output=res://assets/generated/characters/hero_v001/combat/hero_v001.animation_library.tres \
     2>&1 | grep -E "BTGAME|ERROR" || true
+# Longer hero legs push extended feet below the floor: lift the body per frame.
+"$GODOT" --headless --path "$PROJECT_DIR" --script res://scripts/pipeline/apply_hero_ground_contact.gd     2>&1 | grep -E "BTGAME|ERROR" || true
 echo "Terminé. Si l’aperçu live est ouvert, il se recharge tout seul."

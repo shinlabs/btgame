@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Opens the hero preview in live mode from any directory.
-# Usage: bash scenes/dev/iterations/hero_cutout/live.sh [--animation=run_level1] [--sword] [--bow]
+# Usage: bash scenes/dev/iterations/hero_cutout/live.sh [--animation=run_level1] [--static]
 set -euo pipefail
 PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../.." && pwd)"
 GODOT="${GODOT_BIN:-$PROJECT_DIR/../Godot_v4.7.1-stable_win64.exe/Godot_v4.7.1-stable_win64_console.exe}"

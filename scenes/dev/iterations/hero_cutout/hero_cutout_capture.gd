@@ -3,9 +3,9 @@ extends Node2D
 ## Captures the production CharacterVisual (native AnimationPlayer) so the
 ## hero cut-out can be reviewed frame by frame without running gameplay.
 ## Usage: godot --path . res://scenes/dev/iterations/hero_cutout/hero_cutout.tscn
-##        -- --animation=idle --frames=6 [--sword] [--bow] [--out=user://hero]
+##        -- --animation=idle --frames=6 [--out=user://hero]
 ## Add --live to keep the window open and loop the animation instead
-## (keys 1-5 switch animation, E draws/sheathes the sword, Q toggles the bow).
+## (keys 1-4 switch animation).
 ## In live mode the part manifest is reloaded as soon as the file is saved,
 ## and saving hero_v001.joints.json runs scripts/pipeline/rebuild_hero.sh then
 ## reloads the whole character (R forces the same rebuild).
@@ -18,8 +18,6 @@ const REBUILD_SCRIPT := "scripts/pipeline/rebuild_hero.sh"
 var _animation := "idle"
 var _frames := 6
 var _out_dir := "user://hero_cutout"
-var _sword := false
-var _bow := false
 var _live := false
 var _static := false
 var _manifest_mtime := 0
@@ -37,10 +35,6 @@ func _ready() -> void:
 			_frames = int(argument.trim_prefix("--frames="))
 		elif argument.begins_with("--out="):
 			_out_dir = argument.trim_prefix("--out=")
-		elif argument == "--sword":
-			_sword = true
-		elif argument == "--bow":
-			_bow = true
 		elif argument == "--live":
 			_live = true
 		elif argument == "--static":
@@ -70,14 +64,10 @@ func _draw() -> void:
 func _capture() -> void:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(_out_dir))
 	await get_tree().process_frame
-	if _bow:
-		_visual.toggle_weapon()
-		await get_tree().create_timer(0.6).timeout
-	if _sword:
-		_visual.begin_sword_draw()
-		await get_tree().create_timer(1.2).timeout
 	_visual.play(_animation, true)
 	var player := _visual.get_node("Rig/AnimationPlayer") as AnimationPlayer
+	# Captures show the clip itself, not the blend from the previous one.
+	player.play(_animation, 0.0)
 	var length := player.current_animation_length
 	for index in range(_frames):
 		player.seek(length * float(index) / float(maxi(_frames, 1)), true)
@@ -91,16 +81,12 @@ func _capture() -> void:
 	get_tree().quit()
 
 
-const LIVE_ANIMATIONS := ["idle", "run_level1", "jump_idle", "jump_run", "draw_sword"]
+const LIVE_ANIMATIONS := ["idle", "run_level1", "jump_idle", "jump_run"]
 
 
 func _start_live() -> void:
 	$Title.text = _title_text()
 	await get_tree().process_frame
-	if _bow:
-		_visual.toggle_weapon()
-	if _sword:
-		_visual.begin_sword_draw()
 	_visual.play(_animation, true)
 	_apply_static()
 	_manifest_mtime = FileAccess.get_modified_time(_manifest_path())
@@ -192,7 +178,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	var key := (event as InputEventKey).keycode
 	if key >= KEY_1 and key < KEY_1 + LIVE_ANIMATIONS.size():
 		_animation = LIVE_ANIMATIONS[key - KEY_1]
-		# Non-looping clips (jumps, draw) restart on each key press.
+		# Non-looping clips (jumps) restart on each key press.
 		_visual.play(_animation, true)
 		_apply_static()
 		$Title.text = _title_text()
@@ -203,13 +189,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			player.pause()
 		else:
 			player.play()
-	elif key == KEY_E:
-		if _visual.is_sword_drawn():
-			_visual.begin_sword_sheath()
-		else:
-			_visual.begin_sword_draw()
-	elif key == KEY_Q:
-		_visual.toggle_weapon()
 	elif key == KEY_R and _rebuild_thread == null:
 		_start_rebuild()
 	elif key == KEY_ESCAPE:

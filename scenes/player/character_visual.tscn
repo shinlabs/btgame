@@ -1,43 +1,14 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/character_visual.gd" id="1_adapter"]
 [ext_resource type="Script" path="res://scripts/player/native_cutout_rig.gd" id="2_rig"]
 [ext_resource type="Script" path="res://scripts/player/cutout_character_renderer.gd" id="3_renderer"]
 [ext_resource type="Script" path="res://scripts/player/terminal_bone.gd" id="4_terminal"]
 [ext_resource type="AnimationLibrary" path="res://assets/generated/characters/hero_v001/combat/hero_v001.animation_library.tres" id="5_library"]
-[ext_resource type="Texture2D" path="res://assets/generated/weapons/agile_sword_v001/agile_sword_waist.png" id="6_sword"]
-[ext_resource type="Script" path="res://scripts/player/bow_equipment_controller.gd" id="7_bow_controller"]
-[ext_resource type="Texture2D" path="res://assets/generated/characters/stickman_v001/bow_equipment/parts/bow.png" id="8_bow_texture"]
-[ext_resource type="Texture2D" path="res://assets/generated/weapons/agile_sword_v001/agile_sword_near_hand_vertical.png" id="9_hand_sword"]
-[ext_resource type="Script" path="res://scripts/player/player_equipment_visual_controller.gd" id="10_equipment_controller"]
-
-[sub_resource type="Animation" id="Animation_draw_bow"]
-resource_name = "draw_bow"
-length = 0.2
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Hips/Spine/BowEquipment:transition_progress")
-tracks/0/interp = 1
-tracks/0/loop_wrap = false
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.2),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [0.0, 1.0]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_bow_weapon"]
-_data = {
-&"draw_bow": SubResource("Animation_draw_bow")
-}
 
 [node name="CharacterVisual" type="Node2D"]
 scale = Vector2(0.5, 0.5)
 script = ExtResource("1_adapter")
-
-[node name="PlayerEquipmentVisualController" type="Node" parent="."]
-script = ExtResource("10_equipment_controller")
 
 [node name="Rig" type="Skeleton2D" parent="."]
 position = Vector2(-2.4, -104.9)
@@ -46,13 +17,6 @@ preview_rig_path = "res://assets/characters/hero_v001/hero_v001.preview_rig.json
 
 [node name="Hips" type="Bone2D" parent="Rig"]
 rest = Transform2D(1, 0, 0, 1, 0, 0)
-
-[node name="WaistSword" type="Sprite2D" parent="Rig/Hips"]
-z_index = 7
-z_as_relative = false
-texture = ExtResource("6_sword")
-centered = false
-offset = Vector2(-153, -199)
 
 [node name="LegBackUpper" type="Bone2D" parent="Rig/Hips"]
 position = Vector2(-1.79, 8.65)
@@ -90,19 +54,6 @@ script = ExtResource("4_terminal")
 
 [node name="Spine" type="Bone2D" parent="Rig/Hips"]
 rest = Transform2D(1, 0, 0, 1, 0, 0)
-
-[node name="BowEquipment" type="Node2D" parent="Rig/Hips/Spine"]
-position = Vector2(16, -37)
-rotation = 0.750492
-scale = Vector2(-0.232, 0.45)
-z_as_relative = false
-z_index = 0
-script = ExtResource("7_bow_controller")
-
-[node name="BowSprite" type="Sprite2D" parent="Rig/Hips/Spine/BowEquipment"]
-texture = ExtResource("8_bow_texture")
-centered = false
-offset = Vector2(-110, -160)
 
 [node name="Head" type="Bone2D" parent="Rig/Hips/Spine"]
 position = Vector2(9.99, -52.7)
@@ -142,15 +93,6 @@ rest = Transform2D(1, 0, 0, 1, 0.5, 28.49)
 position = Vector2(24.12, -13.61)
 rest = Transform2D(1, 0, 0, 1, 24.12, -13.61)
 
-[node name="HandSword" type="Sprite2D" parent="Rig/Hips/Spine/ArmFrontUpper/ArmFrontFore/HandFront"]
-visible = false
-position = Vector2(4.5, 0.5)
-z_index = 7
-z_as_relative = false
-texture = ExtResource("9_hand_sword")
-centered = false
-offset = Vector2(-196.1, -159.1)
-
 [node name="End" type="Bone2D" parent="Rig/Hips/Spine/ArmFrontUpper/ArmFrontFore/HandFront"]
 position = Vector2(6.05, -6.52)
 rest = Transform2D(1, 0, 0, 1, 6.05, -6.52)
@@ -163,22 +105,6 @@ libraries = {
 &"": ExtResource("5_library")
 }
 
-[node name="WeaponAnimationPlayer" type="AnimationPlayer" parent="Rig"]
-root_node = NodePath("..")
-libraries = {
-&"": ExtResource("5_library")
-}
-
-[node name="BowWeaponAnimationPlayer" type="AnimationPlayer" parent="Rig"]
-root_node = NodePath("..")
-libraries = {
-&"": SubResource("AnimationLibrary_bow_weapon")
-}
-
 [node name="Renderer" type="Node2D" parent="."]
 script = ExtResource("3_renderer")
 manifest_path = "res://assets/characters/hero_v001/hero_v001.combat.character.json"
-
-[node name="BowBackRenderer" type="Node2D" parent="."]
-script = ExtResource("3_renderer")
-manifest_path = "res://assets/characters/stickman_v001/stickman_v001.bow_back.character.json"
