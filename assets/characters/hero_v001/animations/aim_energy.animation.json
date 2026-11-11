@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "name": "aim_energy",
+  "comment": "Mode tir : bras avant tendu à l'horizontale, poing dans l'axe du tir. Calque du haut du corps joué par-dessus la locomotion.",
+  "rig": "assets/characters/hero_v001/hero_v001.preview_rig.json",
+  "fps": 24,
+  "duration_seconds": 1.0,
+  "loop": true,
+  "authored_tracks_only": true,
+  "tracks": {
+    "ArmNearUpper": [
+      {
+        "time": 0.0,
+        "rotation_degrees": -80.0,
+        "translation": [
+          -3.0,
+          4.0
+        ]
+      },
+      {
+        "time": 1.0,
+        "rotation_degrees": -80.0,
+        "translation": [
+          -3.0,
+          4.0
+        ]
+      }
+    ],
+    "ArmNearFore": [
+      {
+        "time": 0.0,
+        "rotation_degrees": 108.4,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 1.0,
+        "rotation_degrees": 108.4,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "HandNear": [
+      {
+        "time": 0.0,
+        "rotation_degrees": 0.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 1.0,
+        "rotation_degrees": 0.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  }
+}

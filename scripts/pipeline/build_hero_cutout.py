@@ -30,6 +30,11 @@ JOINTS_PATH = PROJECT_ROOT / "assets/characters/hero_v001/hero_v001.joints.json"
 RIG_OUTPUT = "assets/characters/hero_v001/hero_v001.preview_rig.json"
 MANIFEST_OUTPUT = "assets/characters/hero_v001/hero_v001.combat.character.json"
 HERO_EXCLUDED_ANIMATIONS = {"draw_sword"}
+# Upper-body clips played by HeroArsenal over the locomotion clips.
+HERO_EXTRA_ANIMATIONS = {
+    "aim_energy": "assets/characters/hero_v001/animations/aim_energy.animation.json",
+    "sword_slash": "assets/characters/hero_v001/animations/sword_slash.animation.json",
+}
 HERO_SCENES = (
     "scenes/player/character_visual.tscn",
     "scenes/dev/keyframed_character_visual.tscn",
@@ -299,9 +304,12 @@ def main() -> int:
         "texture_filter": "linear_mipmaps",
         # The hero fights with its bionic forearm: no sword or bow clips.
         "animations": {
-            alias: path
-            for alias, path in stickman["animations"].items()
-            if alias not in HERO_EXCLUDED_ANIMATIONS
+            **{
+                alias: path
+                for alias, path in stickman["animations"].items()
+                if alias not in HERO_EXCLUDED_ANIMATIONS
+            },
+            **HERO_EXTRA_ANIMATIONS,
         },
         "parts": [],
     }
@@ -316,6 +324,9 @@ def main() -> int:
             "rotation_degrees": round(math.degrees(sprite["rotation"]), 3),
             "z_index": z_order[name],
         })
+    manifest["weapons"] = build_weapons(
+        joints, source_root, generated_root, pivots, ref_godot, changed_parts
+    )
     write_json(MANIFEST_OUTPUT, manifest)
 
     root = pivots["Root"]
@@ -334,6 +345,9 @@ def main() -> int:
         patch_scene(scene, node_positions, rig_position)
 
     print("BTGAME_HERO_CUTOUT_OK scale=%.5f" % scale)
+    if not manifest["weapons"]:
+        print("ATTENTION : aucune arme dans joints.json (section \"weapons\") : "
+              "le héros n’aura ni épée ni boule d’énergie.")
     # rebuild_hero.sh re-imports textures in Godot only when this is non-empty.
     print("BTGAME_HERO_PARTS_CHANGED=%s" % ",".join(changed_parts))
     print("bbox x=[%.1f, %.1f] y=[%.1f, %.1f] height=%.1f" % (min_x, max_x, top, sole, sole - top))
@@ -346,6 +360,55 @@ def main() -> int:
     for name, end in solution["ends"].items():
         print("  End %-9s local=(%.1f, %.1f)" % (name, *sub(end, pivots[name])))
     return 0
+
+
+def build_weapons(joints, source_root, generated_root, pivots, ref_godot, changed_parts):
+    """Copie les PNG d’armes et calcule leur placement pour HeroArsenal.
+
+    - `EnergySword` : lame de poignet. Sa base est posée au poignet avant
+      (os HandNear) et son axe base→pointe suit l’avant-bras au repos.
+    - `EnergyBall` : projectile. `travel_rotation_degrees` oriente la partie
+      `head` vers l’avant quand la boule part vers +x.
+    """
+    weapons_dir = generated_root / "weapons"
+    weapons_dir.mkdir(parents=True, exist_ok=True)
+    result = {}
+    for name, weapon in joints.get("weapons", {}).items():
+        image = Image.open(source_root / weapon["file"]).convert("RGBA")
+        file_name = f"{name}.png"
+        target = weapons_dir / file_name
+        unchanged = False
+        if target.exists():
+            with Image.open(target) as existing:
+                unchanged = existing.convert("RGBA").tobytes() == image.tobytes()
+        if not unchanged:
+            image.save(target)
+            changed_parts.append(f"weapons/{file_name}")
+        entry = {"file": f"weapons/{file_name}", "scale": float(weapon.get("scale", 1.0))}
+        if "base" in weapon:
+            base, tip = vec(weapon["base"]), vec(weapon["tip"])
+            forearm = sub(pivots["HandNear"], pivots["ArmNearFore"])
+            entry.update({
+                "bone": ref_godot["HandNear"],
+                "pivot": [round(base[0], 2), round(base[1], 2)],
+                "rotation_degrees": round(
+                    math.degrees(angle(forearm) - angle(sub(tip, base))), 3
+                ),
+                "deploy_seconds": float(weapon.get("deploy_seconds", 0.12)),
+            })
+        else:
+            head, tail = vec(weapon["head"]), vec(weapon["tail"])
+            entry.update({
+                "muzzle": ref_godot["HandNear"] + "/End",
+                "pivot": [round(head[0], 2), round(head[1], 2)],
+                "travel_rotation_degrees": round(-math.degrees(angle(sub(head, tail))), 3),
+                "radius": round(float(weapon.get("radius", image.width / 2.0)), 2),
+                "speed": float(weapon.get("speed", 700.0)),
+                "range": float(weapon.get("range", 900.0)),
+                "cooldown_seconds": float(weapon.get("cooldown_seconds", 0.25)),
+            })
+        result[name] = entry
+    return result
 
 
 def format_number(value: float) -> str:

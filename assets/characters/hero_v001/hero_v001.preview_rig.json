@@ -113,8 +113,8 @@
       "parent": "LegNearLower",
       "godot_bone": "Hips/LegFrontUpper/LegFrontLower/FootFront",
       "pivot": [
-        123.65,
-        290.14
+        122.25,
+        293.38
       ],
       "parts": [
         "POSE_FootNear"

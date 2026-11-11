@@ -38,6 +38,9 @@ const RIG_TRACK := NodePath(".:position")
 ## Every locomotion clip gets a (possibly flat) lift track so switching clips
 ## never leaves the body lifted.
 const GROUNDED_ANIMATIONS := ["idle", "jump_idle", "jump_run", "run_level1"]
+## Clips where both feet stand on the floor: a shoe hovering above it is
+## planted by extending the leg (the other clips only fix feet below it).
+const PLANTED_ANIMATIONS := ["idle"]
 const GROUND_Y := 0.0
 const FLATTEN_STEPS := 32
 const TOLERANCE := 0.05
@@ -102,13 +105,18 @@ func _run() -> void:
 			var time := minf(frame * step, animation.length)
 			player.seek(time, true)
 			var lift := 0.0
+			var planted: bool = animation_name in PLANTED_ANIMATIONS
 			for leg in legs:
 				var before := _penetration(leg)
 				worst_before = maxf(worst_before, before)
-				if before <= TOLERANCE:
+				if before > TOLERANCE:
+					_flatten_foot(leg)
+					_raise_ankle(leg, _penetration(leg))
+				elif planted and before < -TOLERANCE:
+					# Negative amount: lowers the ankle onto the floor.
+					_raise_ankle(leg, before)
+				else:
 					continue
-				_flatten_foot(leg)
-				_raise_ankle(leg, _penetration(leg))
 				lift = maxf(lift, _penetration(leg))
 				corrections.append({
 					"time": time,
@@ -216,10 +224,11 @@ func _flatten_foot(leg: Dictionary) -> void:
 	foot.rotation = best_rotation
 
 
-## Two-bone IK: lifts the ankle by `amount` with the hip fixed, keeping the knee
+## Two-bone IK: lifts the ankle by `amount` (lowers it when negative) with the
+## hip fixed, keeping the knee
 ## bend direction and the foot's on-screen angle.
 func _raise_ankle(leg: Dictionary, amount: float) -> void:
-	if amount <= TOLERANCE:
+	if absf(amount) <= TOLERANCE:
 		return
 	var upper := leg["upper"] as Bone2D
 	var lower := leg["lower"] as Bone2D

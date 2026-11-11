@@ -1,0 +1,303 @@
+{
+  "schema_version": 1,
+  "name": "sword_slash",
+  "comment": "Coup d'épée d'énergie : mouvement circulaire du haut vers le bas, bras légèrement tendu. Calque du haut du corps. \"smooth\" enchaîne les poses sans s'arrêter.",
+  "rig": "assets/characters/hero_v001/hero_v001.preview_rig.json",
+  "fps": 24,
+  "duration_seconds": 0.6,
+  "loop": false,
+  "authored_tracks_only": true,
+  "interpolation": "smooth",
+  "tracks": {
+    "ArmNearUpper": [
+      {
+        "time": 0.0,
+        "rotation_degrees": 0.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.16,
+        "rotation_degrees": -109.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.34,
+        "rotation_degrees": -204.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.52,
+        "rotation_degrees": -99.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.7,
+        "rotation_degrees": -17.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.8,
+        "rotation_degrees": -11.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 1.0,
+        "rotation_degrees": 0.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "ArmNearFore": [
+      {
+        "time": 0.0,
+        "rotation_degrees": 0.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.16,
+        "rotation_degrees": 83.4,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.34,
+        "rotation_degrees": 128.4,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.52,
+        "rotation_degrees": 126.4,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.7,
+        "rotation_degrees": 124.4,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.8,
+        "rotation_degrees": 124.4,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 1.0,
+        "rotation_degrees": 0.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "HandNear": [
+      {
+        "time": 0.0,
+        "rotation_degrees": 0.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.16,
+        "rotation_degrees": -5.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.34,
+        "rotation_degrees": -10.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.52,
+        "rotation_degrees": 0.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.7,
+        "rotation_degrees": 2.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.8,
+        "rotation_degrees": 2.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 1.0,
+        "rotation_degrees": 0.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "Spine": [
+      {
+        "time": 0.0,
+        "rotation_degrees": 0.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.16,
+        "rotation_degrees": -2.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.34,
+        "rotation_degrees": -4.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.52,
+        "rotation_degrees": 3.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.7,
+        "rotation_degrees": 8.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.8,
+        "rotation_degrees": 8.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 1.0,
+        "rotation_degrees": 0.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "Head": [
+      {
+        "time": 0.0,
+        "rotation_degrees": 0.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.16,
+        "rotation_degrees": 1.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.34,
+        "rotation_degrees": 2.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.52,
+        "rotation_degrees": -1.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.7,
+        "rotation_degrees": -2.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 0.8,
+        "rotation_degrees": -2.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time": 1.0,
+        "rotation_degrees": 0.0,
+        "translation": [
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  }
+}

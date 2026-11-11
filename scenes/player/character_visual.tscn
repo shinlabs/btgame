@@ -1,10 +1,11 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/character_visual.gd" id="1_adapter"]
 [ext_resource type="Script" path="res://scripts/player/native_cutout_rig.gd" id="2_rig"]
 [ext_resource type="Script" path="res://scripts/player/cutout_character_renderer.gd" id="3_renderer"]
 [ext_resource type="Script" path="res://scripts/player/terminal_bone.gd" id="4_terminal"]
 [ext_resource type="AnimationLibrary" path="res://assets/generated/characters/hero_v001/combat/hero_v001.animation_library.tres" id="5_library"]
+[ext_resource type="Script" path="res://scripts/player/hero_arsenal.gd" id="6_arsenal"]
 
 [node name="CharacterVisual" type="Node2D"]
 scale = Vector2(0.5, 0.5)
@@ -44,12 +45,12 @@ position = Vector2(-9.7, 41.18)
 rest = Transform2D(1, 0, 0, 1, -9.7, 41.18)
 
 [node name="FootFront" type="Bone2D" parent="Rig/Hips/LegFrontUpper/LegFrontLower"]
-position = Vector2(-17.86, 41.31)
-rest = Transform2D(1, 0, 0, 1, -17.86, 41.31)
+position = Vector2(-19.26, 44.55)
+rest = Transform2D(1, 0, 0, 1, -19.26, 44.55)
 
 [node name="End" type="Bone2D" parent="Rig/Hips/LegFrontUpper/LegFrontLower/FootFront"]
-position = Vector2(22.91, 7.4)
-rest = Transform2D(1, 0, 0, 1, 22.91, 7.4)
+position = Vector2(22.03, 6.17)
+rest = Transform2D(1, 0, 0, 1, 22.03, 6.17)
 script = ExtResource("4_terminal")
 
 [node name="Spine" type="Bone2D" parent="Rig/Hips"]
@@ -105,6 +106,15 @@ libraries = {
 &"": ExtResource("5_library")
 }
 
+[node name="UpperBodyAnimationPlayer" type="AnimationPlayer" parent="Rig"]
+root_node = NodePath("..")
+libraries = {
+&"": ExtResource("5_library")
+}
+
 [node name="Renderer" type="Node2D" parent="."]
 script = ExtResource("3_renderer")
 manifest_path = "res://assets/characters/hero_v001/hero_v001.combat.character.json"
+
+[node name="Arsenal" type="Node" parent="."]
+script = ExtResource("6_arsenal")

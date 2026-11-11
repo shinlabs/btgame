@@ -36,11 +36,15 @@ var _jump_animation := &"jump_idle"
 func _ready() -> void:
 	if collision_profile == null or not collision_profile.apply_to(_collision_shape):
 		push_error("Le profil de collision du joueur est invalide.")
+	var arsenal := _character_visual.get_arsenal()
+	if arsenal != null:
+		arsenal.energy_ball_fired.connect(_on_energy_ball_fired)
 	_transition_locomotion(LocomotionState.IDLE)
 
 func _physics_process(delta: float) -> void:
 	var grounded := is_on_floor()
 	var move_strength := Input.get_axis("move_left", "move_right")
+	_handle_weapon_input()
 
 	if grounded:
 		_coyote_timer = coyote_time
@@ -83,6 +87,24 @@ func _physics_process(delta: float) -> void:
 		# exists: the base animation returns to idle outside an initiated jump.
 		_transition_locomotion(LocomotionState.IDLE)
 	_refresh_locomotion_visual(intended_horizontal_speed)
+
+
+func _handle_weapon_input() -> void:
+	var arsenal := _character_visual.get_arsenal()
+	if arsenal == null:
+		return
+	if Input.is_action_just_pressed("toggle_weapon"):
+		arsenal.toggle_mode()
+	if Input.is_action_just_pressed("attack"):
+		arsenal.attack()
+
+
+func _on_energy_ball_fired(ball: EnergyBall) -> void:
+	# Projectiles live in the level, not under the player, so they keep flying
+	# independently of the player's movement and facing.
+	ball.shooter = self
+	var world := get_parent() if get_parent() != null else self
+	world.add_child(ball)
 
 
 func get_locomotion_state() -> LocomotionState:

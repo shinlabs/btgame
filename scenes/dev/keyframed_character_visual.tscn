@@ -43,12 +43,12 @@ position = Vector2(-9.7, 41.18)
 rest = Transform2D(1, 0, 0, 1, -9.7, 41.18)
 
 [node name="FootFront" type="Bone2D" parent="Rig/Hips/LegFrontUpper/LegFrontLower"]
-position = Vector2(-17.86, 41.31)
-rest = Transform2D(1, 0, 0, 1, -17.86, 41.31)
+position = Vector2(-19.26, 44.55)
+rest = Transform2D(1, 0, 0, 1, -19.26, 44.55)
 
 [node name="End" type="Bone2D" parent="Rig/Hips/LegFrontUpper/LegFrontLower/FootFront"]
-position = Vector2(22.91, 7.4)
-rest = Transform2D(1, 0, 0, 1, 22.91, 7.4)
+position = Vector2(22.03, 6.17)
+rest = Transform2D(1, 0, 0, 1, 22.03, 6.17)
 script = ExtResource("4_terminal")
 
 [node name="Spine" type="Bone2D" parent="Rig/Hips"]

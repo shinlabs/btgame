@@ -24,9 +24,9 @@
     },
     "LegNearUpper": {"file": "CuisseAvant.png", "start": [75.0, 65.0], "end": [70.0, 305.0]},
     "LegFarUpper": {"file": "CuisseArriere.png", "start": [75.0, 55.0], "end": [66.0, 310.0]},
-    "LegNearLower": {"file": "MolletAvant.png", "start": [65.0, 45.0], "end": [52.0, 300.0]},
+    "LegNearLower": {"file": "MolletAvant.png", "start": [65.0, 45.0], "end": [51.0, 320.0]},
     "LegFarLower": {"file": "MolletArriere.png", "start": [65.0, 25.0], "end": [52.0, 301.0]},
-    "FootNear": {"file": "PiedAvant.png", "start": [40.0, 18.0], "end": [170.0, 60.0], "keep_upright": true},
+    "FootNear": {"file": "PiedAvant.png", "start": [45.0, 25.0], "end": [170.0, 60.0], "keep_upright": true},
     "FootFar": {"file": "PiedArriere.png", "start": [40.0, 18.0], "end": [168.0, 60.0], "keep_upright": true},
     "ArmNearUpper": {"file": "BrasAvant.png", "start": [45.0, 30.0], "end": [68.0, 190.0]},
     "ArmFarUpper": {"file": "BrasArriere.png", "start": [45.0, 30.0], "end": [100.0, 180.0]},
@@ -42,6 +42,10 @@
       "end": [108.0, 140.0],
       "split_hand": {"part": "HandFar", "hand_end": [150.0, 176.0], "overlap": 6.0}
     }
+  },
+  "weapons": {
+    "EnergySword": {"file": "Epee.png", "base": [46.5, 528.0], "tip": [45.5, 0.0], "scale": 1.0, "deploy_seconds": 0.2},
+    "EnergyBall": {"file": "BouleEnergie.png", "head": [19.5, 18.0], "tail": [19.5, 69.0], "scale": 1.0, "speed": 700.0, "range": 900.0, "cooldown_seconds": 0.25}
   },
   "z_index": {
     "LegFarUpper": 4, "LegFarLower": 5, "FootFar": 6,

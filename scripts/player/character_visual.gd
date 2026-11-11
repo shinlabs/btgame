@@ -5,12 +5,15 @@ extends Node2D
 
 @export_node_path("Node") var rig_path: NodePath = NodePath("Rig")
 @export_node_path("Node") var renderer_path: NodePath = NodePath("Renderer")
+## Optional: only the hero carries weapons (see HeroArsenal).
+@export_node_path("Node") var arsenal_path: NodePath = NodePath("Arsenal")
 
 var _current_animation: String = ""
 var _facing: float = 1.0
 
 @onready var _rig: Node = get_node_or_null(rig_path)
 @onready var _renderer: Node = get_node_or_null(renderer_path)
+@onready var _arsenal := get_node_or_null(arsenal_path) as HeroArsenal
 
 
 func _ready() -> void:
@@ -48,3 +51,7 @@ func get_attachment(attachment_name: StringName) -> Node2D:
 	if _rig and _rig.has_method("get_attachment"):
 		return _rig.call("get_attachment", attachment_name) as Node2D
 	return null
+
+
+func get_arsenal() -> HeroArsenal:
+	return _arsenal

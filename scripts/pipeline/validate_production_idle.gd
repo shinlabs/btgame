@@ -3,7 +3,8 @@ extends SceneTree
 const PLAYER_SCENE := preload("res://scenes/player/player.tscn")
 const PLAYER_SCRIPT := preload("res://scripts/player/player.gd")
 const NATIVE_CUTOUT_RIG := preload("res://scripts/player/native_cutout_rig.gd")
-## The hero fights with its bionic forearm: these sword/bow nodes must stay gone.
+## The prototype sword/bow equipment was replaced by HeroArsenal (energy ball /
+## energy sword from the bionic wrist): these legacy nodes must stay gone.
 const REMOVED_EQUIPMENT_NODES := [
 	"PlayerEquipmentVisualController",
 	"BowBackRenderer",
@@ -38,9 +39,12 @@ func _validate() -> void:
 		if visual.has_node(NodePath(node_path)):
 			_fail("Equipement retire encore present : %s" % node_path, 117)
 			return
-	for action in ["draw_sword", "toggle_weapon"]:
-		if InputMap.has_action(action):
-			_fail("Action d'equipement retiree encore presente : %s" % action, 118)
+	if InputMap.has_action("draw_sword"):
+		_fail("L'ancienne action draw_sword est encore presente.", 118)
+		return
+	for binding in [["toggle_weapon", KEY_Q], ["attack", KEY_E]]:
+		if not _action_uses_key(binding[0], binding[1]):
+			_fail("L'action %s n'est pas liee a la bonne touche." % binding[0], 119)
 			return
 	var rig := visual.get_node("Rig") as NATIVE_CUTOUT_RIG
 	var renderer := visual.get_node("Renderer") as CutoutCharacterRenderer
@@ -133,6 +137,9 @@ func _validate() -> void:
 		return
 	if player.can_enter_locomotion_state(PLAYER_SCRIPT.LocomotionState.SLIDE):
 		_fail("SLIDE doit rester reserve et inaccessible.", 108)
+		return
+
+	if not await _validate_arsenal(player, visual):
 		return
 
 	player.set_physics_process(true)
@@ -267,7 +274,8 @@ func _validate() -> void:
 	print(
 		(
 			"BTGAME_PRODUCTION_IDLE_OK "
-			+ "parts=%d/%d equipment=none movement=left_right "
+			+ "parts=%d/%d weapons=energy_ball,energy_sword toggle=Q attack=E "
+			+ "movement=left_right "
 			+ "jump_idle=true "
 			+ (
 				"run_level1=true running_jump=jump_run "
@@ -279,6 +287,124 @@ func _validate() -> void:
 	player.free()
 	floor_body.free()
 	quit(0)
+
+
+func _validate_arsenal(player: CharacterBody2D, visual: CharacterVisual) -> bool:
+	var arsenal := visual.get_arsenal()
+	if arsenal == null or not arsenal.is_valid():
+		_fail(
+			"Arsenal du heros absent ou invalide : %s"
+			% (arsenal.load_errors if arsenal != null else "absent"),
+			120,
+		)
+		return false
+	var sword := arsenal.sword_sprite()
+	var hand := sword.get_parent().get_node_or_null(^"POSE_HandNear") as Sprite2D
+	if (
+		arsenal.mode() != HeroArsenal.Mode.ENERGY
+		or sword.visible
+		or hand == null
+		or sword.z_index <= hand.z_index
+	):
+		_fail("L'arsenal doit demarrer en mode boule, lame rentree devant le poing.", 121)
+		return false
+	var upper_body := visual.get_node_or_null(
+		^"Rig/UpperBodyAnimationPlayer"
+	) as AnimationPlayer
+	if (
+		upper_body == null
+		or not upper_body.is_playing()
+		or upper_body.current_animation != &"aim_energy"
+	):
+		_fail("Le mode boule ne tend pas le bras (aim_energy).", 128)
+		return false
+
+	# Energy mode: E fires one ball into the level, then cools down.
+	var balls_before := _energy_balls().size()
+	Input.action_press("attack")
+	await physics_frame
+	Input.action_release("attack")
+	await _wait_physics_frames(3)
+	var balls := _energy_balls()
+	if balls.size() != balls_before + 1:
+		_fail("E en mode boule ne tire pas exactement une boule.", 122)
+		return false
+	var ball := balls.back() as EnergyBall
+	var fired_x := ball.global_position.x
+	await _wait_physics_frames(3)
+	if ball.shooter != player or ball.global_position.x <= fired_x:
+		_fail("La boule ne part pas vers l'avant depuis le joueur.", 123)
+		return false
+	if arsenal.attack():
+		_fail("Le tir ignore le temps de recharge.", 124)
+		return false
+
+	# Q deploys the energy sword; E then strikes instead of firing.
+	Input.action_press("toggle_weapon")
+	await physics_frame
+	Input.action_release("toggle_weapon")
+	await create_timer(0.3).timeout
+	if (
+		arsenal.mode() != HeroArsenal.Mode.SWORD
+		or not sword.visible
+		or sword.scale.y <= 0.0
+	):
+		_fail("Q ne deploie pas l'epee d'energie.", 125)
+		return false
+	if upper_body.is_playing():
+		_fail("Le mode epee garde le bras tendu au lieu de la garde.", 129)
+		return false
+	var balls_in_sword_mode := _energy_balls().size()
+	var struck := [false]
+	arsenal.sword_strike_started.connect(func() -> void: struck[0] = true, CONNECT_ONE_SHOT)
+	Input.action_press("attack")
+	await physics_frame
+	Input.action_release("attack")
+	await physics_frame
+	if not struck[0] or _energy_balls().size() > balls_in_sword_mode:
+		_fail("E en mode epee doit frapper sans tirer.", 126)
+		return false
+	if upper_body.current_animation != &"sword_slash":
+		_fail("E en mode epee ne joue pas sword_slash.", 130)
+		return false
+	await create_timer(upper_body.current_animation_length + 0.1).timeout
+	if upper_body.is_playing():
+		_fail("Le bras ne revient pas en garde apres le coup d'epee.", 131)
+		return false
+
+	# Q again retracts the blade: back to energy mode, no neutral state.
+	Input.action_press("toggle_weapon")
+	await physics_frame
+	Input.action_release("toggle_weapon")
+	await create_timer(0.3).timeout
+	if (
+		arsenal.mode() != HeroArsenal.Mode.ENERGY
+		or sword.visible
+		or upper_body.current_animation != &"aim_energy"
+	):
+		_fail("Le second Q ne revient pas en mode boule bras tendu.", 127)
+		return false
+	return true
+
+
+func _energy_balls() -> Array[Node]:
+	var balls: Array[Node] = []
+	for child in root.get_children():
+		if child is EnergyBall and not child.is_queued_for_deletion():
+			balls.append(child)
+	return balls
+
+
+func _action_uses_key(action: StringName, key: Key) -> bool:
+	if not InputMap.has_action(action):
+		return false
+	for event in InputMap.action_get_events(action):
+		var key_event := event as InputEventKey
+		if key_event != null and (
+			key_event.keycode == key or key_event.physical_keycode == key
+		):
+			return true
+	return false
 
 
 func _wait_physics_frames(count: int) -> void:
@@ -302,5 +428,7 @@ func _fail(message: String, code: int) -> void:
 	Input.action_release("move_left")
 	Input.action_release("move_right")
 	Input.action_release("jump")
+	Input.action_release("attack")
+	Input.action_release("toggle_weapon")
 	push_error(message)
 	quit(code)

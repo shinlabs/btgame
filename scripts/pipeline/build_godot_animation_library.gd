@@ -143,6 +143,9 @@ func _build_animation(
 		animation_data.get("authored_tracks_only", false),
 	)
 	var frame_count := ceili(duration * float(fps))
+	# "smooth" passes through every key pose without stopping (cubic Hermite,
+	# Catmull-Rom tangents); the default eases in and out of each key.
+	var smooth := String(animation_data.get("interpolation", "")) == "smooth"
 	for value in definitions:
 		var definition := value as Dictionary
 		var preview_name := String(definition.get("name", ""))
@@ -181,7 +184,7 @@ func _build_animation(
 		for frame in range(frame_count + 1):
 			var time := minf(float(frame) / float(fps), duration)
 			var progress := time / duration
-			var sample := _sample_track(source_track, progress)
+			var sample := _sample_track(source_track, progress, smooth)
 			var translation := sample["translation"] as Vector2
 			if preview_name == "Root":
 				translation = Vector2.ZERO
@@ -212,7 +215,11 @@ func _base_position(
 	return pivot - _vector_from_array(parent.get("pivot", []))
 
 
-func _sample_track(keyframes: Array, progress: float) -> Dictionary:
+func _sample_track(
+	keyframes: Array,
+	progress: float,
+	smooth: bool = false,
+) -> Dictionary:
 	if keyframes.is_empty():
 		return {
 			"rotation_degrees": 0.0,
@@ -239,6 +246,8 @@ func _sample_track(keyframes: Array, progress: float) -> Dictionary:
 			if segment_duration <= 0.0
 			else (progress - start_time) / segment_duration
 		)
+		if smooth:
+			return _sample_hermite(keyframes, index, weight)
 		weight = _smoothstep(weight)
 		var start_sample := _sample_from_keyframe(start)
 		var finish_sample := _sample_from_keyframe(finish)
@@ -257,6 +266,48 @@ func _sample_track(keyframes: Array, progress: float) -> Dictionary:
 		}
 
 	return _sample_from_keyframe(last)
+
+
+## Cubic Hermite between keys `index` and `index + 1`. Inner keys get a
+## Catmull-Rom tangent (non-uniform times); the first and last keys a zero
+## tangent, so the move still starts and ends at rest.
+func _sample_hermite(keyframes: Array, index: int, weight: float) -> Dictionary:
+	var samples: Array[Dictionary] = []
+	var times := PackedFloat32Array()
+	for keyframe in keyframes:
+		samples.append(_sample_from_keyframe(keyframe as Dictionary))
+		times.append(float((keyframe as Dictionary).get("time", 0.0)))
+	var span := times[index + 1] - times[index]
+	var h00 := 2.0 * weight * weight * weight - 3.0 * weight * weight + 1.0
+	var h10 := weight * weight * weight - 2.0 * weight * weight + weight
+	var h01 := -2.0 * weight * weight * weight + 3.0 * weight * weight
+	var h11 := weight * weight * weight - weight * weight
+	var result := {}
+	for field in ["rotation_degrees", "translation"]:
+		var start: Variant = samples[index][field]
+		var finish: Variant = samples[index + 1][field]
+		var start_tangent: Variant = _hermite_tangent(samples, times, index, field)
+		var finish_tangent: Variant = _hermite_tangent(samples, times, index + 1, field)
+		result[field] = (
+			start * h00 + start_tangent * (span * h10)
+			+ finish * h01 + finish_tangent * (span * h11)
+		)
+	return result
+
+
+func _hermite_tangent(
+	samples: Array[Dictionary],
+	times: PackedFloat32Array,
+	index: int,
+	field: String,
+) -> Variant:
+	var zero: Variant = 0.0 if field == "rotation_degrees" else Vector2.ZERO
+	if index <= 0 or index >= samples.size() - 1:
+		return zero
+	var span := times[index + 1] - times[index - 1]
+	if span <= 0.0:
+		return zero
+	return (samples[index + 1][field] - samples[index - 1][field]) / span
 
 
 func _sample_from_keyframe(keyframe: Dictionary) -> Dictionary:

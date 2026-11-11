@@ -12,7 +12,9 @@
     "idle_combat": "assets/characters/stickman_v001/animations/idle_combat.animation.json",
     "jump_idle": "assets/characters/stickman_v001/animations/jump_idle.animation.json",
     "jump_run": "assets/characters/stickman_v001/animations/jump_run.animation.json",
-    "run_level1": "assets/characters/stickman_v001/animations/run_level1.animation.json"
+    "run_level1": "assets/characters/stickman_v001/animations/run_level1.animation.json",
+    "aim_energy": "assets/characters/hero_v001/animations/aim_energy.animation.json",
+    "sword_slash": "assets/characters/hero_v001/animations/sword_slash.animation.json"
   },
   "parts": [
     {
@@ -100,7 +102,7 @@
         65.0,
         45.0
       ],
-      "rotation_degrees": 20.467,
+      "rotation_degrees": 20.471,
       "z_index": 8
     },
     {
@@ -108,8 +110,8 @@
       "file": "PiedAvant.png",
       "bone": "Hips/LegFrontUpper/LegFrontLower/FootFront",
       "pivot": [
-        40.0,
-        18.0
+        45.0,
+        25.0
       ],
       "rotation_degrees": 0.0,
       "z_index": 9
@@ -169,5 +171,32 @@
       "rotation_degrees": -97.753,
       "z_index": 14
     }
-  ]
+  ],
+  "weapons": {
+    "EnergySword": {
+      "file": "weapons/EnergySword.png",
+      "scale": 1.0,
+      "bone": "Hips/Spine/ArmFrontUpper/ArmFrontFore/HandFront",
+      "pivot": [
+        46.5,
+        528.0
+      ],
+      "rotation_degrees": 60.689,
+      "deploy_seconds": 0.2
+    },
+    "EnergyBall": {
+      "file": "weapons/EnergyBall.png",
+      "scale": 1.0,
+      "muzzle": "Hips/Spine/ArmFrontUpper/ArmFrontFore/HandFront/End",
+      "pivot": [
+        19.5,
+        18.0
+      ],
+      "travel_rotation_degrees": 90.0,
+      "radius": 19.5,
+      "speed": 700.0,
+      "range": 900.0,
+      "cooldown_seconds": 0.25
+    }
+  }
 }
